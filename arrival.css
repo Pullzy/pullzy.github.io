@@ -1,24 +1,42 @@
-/* The opening film and the 3D zipper it leaves behind. Until it starts the screen stays dark; if it never does, the drawn zipper appears. */
+/* The opening film and the picture of the zipper it ends on. Until it starts the screen stays dark; if it never does, the drawn zipper appears. */
 @font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1EFF}
 @font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
-#entry {--arrived:0}
-#arrival-canvas {position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
-#entry.is-arriving {background:#050103}
-#entry.is-arriving>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {opacity:0;animation:arrival-late 0s 12s forwards}
+#entry {--arrived:0;--shade:0}
+#entry:is(.is-arriving,.is-arrived) {background:#070204}
+/* Wider than a phone, so it is cut off here and never makes the page itself scroll. */
+#arrival-stage {position:absolute;inset:0;z-index:0;overflow:hidden;overflow:clip;pointer-events:none}
+#arrival-picture {position:absolute;overflow:hidden;transform-origin:50% 42%}
+#arrival-picture>* {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill}
+#arrival-picture.is-wide {-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000);mask:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000)}
+#arrival-picture video {transition:opacity .45s linear}
+#arrival-picture.is-still video {opacity:0}
+#arrival-canvas {opacity:0}
+#arrival-canvas.is-on {opacity:1}
+/* A second light on the same picture comes and goes: the metal breathes, nothing moves. */
+.arrival-glint {opacity:0;animation:arrival-breath 7s 1.2s ease-in-out infinite alternate}
+#arrival-picture.is-pulled .arrival-glint {animation:none}
+@keyframes arrival-breath {to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.arrival-glint {animation:none}}
+#entry.is-arriving>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {opacity:0;animation:arrival-late 0s 14s forwards}
 /* Once the film runs, the way out for a missing script must not go off in the middle of it. */
 #entry.is-filming>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {animation:none}
 @keyframes arrival-late {to{opacity:1}}
 #entry.is-arrived>.entry-light,#entry.is-arrived #entry-canvas,#entry.is-arrived .zip-inner-hearts,#entry.is-arrived .entry-zip::before {display:none}
-/* The logo rests on the dark that gathers at the top. */
-#entry.is-arrived:not(.zip-diving)::after {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--arrived);background:linear-gradient(#0d0308 3%,#0d0308d9 11%,#0d030800 27%),radial-gradient(ellipse 75% 62% at 50% 52%,#0d030800 55%,#0d0308b3)}
+/* The last line and then the logo rest on the dark that gathers at the top. */
+#entry:is(.is-arriving,.is-arrived)::after {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--shade);background:linear-gradient(#070204 9%,#070204eb 15%,#07020400 32%),linear-gradient(0deg,#070204d9,#07020400 20%)}
 #entry.is-arrived>.entry-zip {position:relative;z-index:1}
 #entry.is-arrived:not(.zip-diving)>.entry-brand {opacity:var(--arrived)}
-#entry.is-arrived:not(.zip-diving)>.entry-gesture {z-index:2;opacity:var(--arrived);background:#2a0a18b8;border-color:#e9a58a66;color:#ffe9d6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#entry.is-arrived:not(.zip-diving)>.entry-gesture {z-index:2;opacity:var(--arrived);background:#14070cb8;border-color:#e9b59a4d;color:#ffe9d6;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #arrival {position:absolute;inset:0;z-index:3;overflow:hidden;cursor:pointer}
 #arrival[hidden],#arrival.is-over #arrival-skip {display:none}
 #arrival.is-over {pointer-events:none}
-#entry #arrival-line {position:absolute;left:0;right:0;margin:0;padding:0 5vw;text-align:center;opacity:0;font:400 clamp(2.7rem,min(15.5vw,8.4svh),6rem)/1.05 'Imperial Script','Playfair Display',cursive;color:#ffe4cf;text-shadow:0 0 26px #ff5f8a80,0 2px 22px #1b0410cc;pointer-events:none;text-wrap:balance}
-/* The last line stands between the two open rows. */
-#entry #arrival-line[data-line="2"] {width:min(50vw,25svh);margin-inline:auto;padding:0}
-#arrival-cover {position:absolute;inset:0;z-index:2;background:#050103;opacity:0;pointer-events:none}
+#entry #arrival-line {position:absolute;left:0;right:0;margin:0;padding:0 5vw;text-align:center;opacity:0;font:400 clamp(2.7rem,min(15.5vw,8.4svh),6rem)/1.05 'Imperial Script','Playfair Display',cursive;color:#ffe9d8;text-shadow:0 2px 22px #070204cc;pointer-events:none;text-wrap:balance}
+/* What it is all for: said plainly, in the letters of the app itself. */
+#entry #arrival-line[data-line="2"] {font:500 clamp(1.7rem,min(9.1vw,6.6svh),4.6rem)/1.1 "Playfair Display",Georgia,serif;color:#fff1e4}
+#arrival-line em {font-style:italic;color:#f6cdb9}
+#arrival-cover {position:absolute;inset:0;z-index:2;background:#070204;opacity:0;pointer-events:none}
+/* While the film is on its way: one breathing hairline in the dark. */
+#entry.is-arriving:not(.is-filming)>#arrival-cover {opacity:1}
+#entry.is-arriving:not(.is-filming)>#arrival-cover::after {content:"";position:absolute;left:50%;top:50%;width:1px;height:58px;translate:-50% -50%;background:linear-gradient(#0000,#e9b59a,#0000);opacity:0;animation:arrival-wait 1.5s .7s ease-in-out infinite alternate}
+@keyframes arrival-wait {to{opacity:.9;scale:1 1.5}}
 #arrival-skip {position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-width:56px;min-height:44px;padding:.3rem .9rem;border:0;border-radius:30px;background:none;color:#f3d3c4b8;font-size:.92rem}

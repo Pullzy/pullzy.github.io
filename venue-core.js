@@ -61,7 +61,7 @@ globalThis.PullzyVenueCore=(()=>{
     const {venue,when,couple,person="me"}=wish;
     let halves;
     do halves={me:half(random),bot:half(random)}; while(book.some(pass=>pass.halves.me+pass.halves.bot===halves.me+halves.bot));
-    const pass={couple,person,venue:venue.key,name:venue.name,offer:structuredClone(venue.offer),when,from:at(when,venue.offer.from),until:Math.max(when+hour,at(when,venue.offer.to)),halves,here:{},joined:false,state:"waiting",usedAt:null};
+    const pass={couple,person,venue:venue.key,name:venue.name,offer:structuredClone(venue.offer),when,...span(venue.offer,when),halves,here:{},joined:false,state:"waiting",usedAt:null};
     book.push(pass);
     return {pass};
   }
@@ -81,8 +81,11 @@ globalThis.PullzyVenueCore=(()=>{
   }
   function cancel(pass){if(!["waiting","ready"].includes(pass.state)) return false;pass.state="cancelled";return true;}
   const code=pass=>pass.joined ? pass.halves.me+"-"+pass.halves.bot : null;
-  const payload=pass=>pass.joined ? "PULLZY/"+pass.venue.toUpperCase()+"/"+code(pass) : null;
-  const tidy=text=>String(text || "").toUpperCase().split("/").pop().replace(/[^0-9A-Z]/g,"");
+  // A sample venue's square opens the till page on any phone; a draft lives on this device only and stays plain text.
+  const keys=samples.map(venue=>venue.key);
+  const payload=pass=>pass.joined ? globalThis.PullzyEveningCore?.link({venue:pass.venue,when:pass.when,code:code(pass),jumped:Boolean(pass.shift)},keys) || "PULLZY/"+pass.venue.toUpperCase()+"/"+code(pass) : null;
+  const tidy=text=>{const clean=String(text || "").toUpperCase(),last=clean.split("/").pop().replace(/[^0-9A-Z]/g,"");return clean.includes("#") ? last.slice(-8) : last;};
+  const span=(offer,when)=>({from:at(when,offer.from),until:Math.max(when+hour,at(when,offer.to))});
   // What the till sees: yes or no and why. No names, no photos.
   function check(book,text,venueKey,now,{use=false}={}){
     const typed=tidy(text),pass=typed.length===8 && book.find(entry=>entry.halves.me+entry.halves.bot===typed);
@@ -96,5 +99,5 @@ globalThis.PullzyVenueCore=(()=>{
     if(use){pass.state="used";pass.usedAt=now;}
     return {ok:true,offer:pass.offer,when:pass.when,used:use};
   }
-  return {samples,venues,kinds,problem,covers,refusal,issue,settle,arrive,join,cancel,code,payload,check,perMonth};
+  return {samples,venues,kinds,problem,covers,refusal,issue,settle,arrive,join,cancel,code,payload,check,span,keys,perMonth};
 })();

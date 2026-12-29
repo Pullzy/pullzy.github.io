@@ -2,13 +2,13 @@
 
 // Tables for two on screen: the city's venues, the couple's shared code and the small desk a venue uses. Rules live in venue-core.js.
 for(const [locale,copy] of Object.entries({
-  tr:{tbNav:"Masalar",tbTitle:"İki kişilik masalar",tbLead:"Eşleşmen de aynısını seçerse açılır. Rezervasyon yok.",tbSample:"Örnek mekân",tbDraft:"Taslak · yalnızca bu cihazda",tbOwner:"Mekân sahibi misin?",tbOff:"indirim",
+  tr:{tbNav:"Masalar",tbTitle:"İki kişilik masalar",tbLead:"Masanı seç, eşleşmene sor. Rezervasyon yok.",tbSample:"Örnek mekân",tbDraft:"Taslak · yalnızca bu cihazda",tbOwner:"Mekân sahibi misin?",tbOff:"indirim",
     tbSet:"Menü",tbTreat:"İkram",tbSetWord:"Mekânın belirlediği tek fiyat",tbTreatWord:"Mekânın ikramı",
-    tbWho:"Kiminle gitmek istersin?",tbWhoLead:"Seçimin gizli kalır. O da bu masayı seçerse plan açılır.",tbNobody:"Önce biriyle eşleşmen gerekiyor.",tbMeet:"Keşfet’e git",
+    tbWho:"Kiminle gitmek istersin?",tbWhoLead:"Gün ve saat seçip sorarsın. Uymazsa sana başkasını önerir.",tbNobody:"Önce biriyle eşleşmen gerekiyor.",tbMeet:"Keşfet’e git",
     tbRules:["Masa ayrılmaz, mekân sizi beklemez. Gelirseniz teklif sizin.","Gelemezseniz bir şey yapmanız gerekmez","Haftada gelen ilk {} çifte","Aynı mekânda çift başına ayda bir","Alkollü içecek dahil değildir"],tbDays:"Günler",tbHours:"Saatler",tbTake:"Teklif",
     tbNext:name=>name+" ile",tbCodeTitle:"Ortak kodunuz",tbApart:"Yarısı sende, yarısı onda. Kod ancak yan yana gelince birleşir.",tbSoon:when=>"Saate bağlı değilsiniz: "+when+" arası ne zaman gelirseniz geçer.",tbDrop:"Vazgeçtik, iptal et",tbDropAsk:name=>"İptal edilsin mi? Masa tutulmadığı için mekâna haber gerekmez. "+name+" planın iptal olduğunu görür.",tbDropYes:"Evet, iptal et",tbDropNo:"Kalsın",tbDropped:"İptal edildi. Aylık hakkınızdan düşmedi.",tbOther:"Başka masaya bak",tbFullNow:"Bu haftanın indirimleri bitti. İsterseniz indirimsiz oturun, isterseniz başka bir gün gelin. Hakkınız duruyor.",tbJump:"Demo · buluşma saatine geç",
     tbHere:"Masadayız",tbWaiting:name=>name+" de kendi telefonunda dokununca kodunuz birleşir",tbBoth:"İkiniz de buradasınız. Fermuarı yukarı çek, kodu birleştir.",tbPull:"Fermuarı yukarı çek ve kodu birleştir",tbTap:"Dokunarak birleştir",
-    tbShow:"Kasada gösterin. Bir kez geçer.",tbUntil:time=>"Bugün "+time+"’e kadar geçerli",tbDemoCode:"Demo kodu. Gerçek bir mekânda indirim sağlamaz.",tbTry:"Demo · mekânın ekranında dene",
+    tbShow:"Kasada gösterin. Görevli telefon kamerasıyla okutur, indirimi onaylar. Bir kez geçer.",tbUntil:time=>"Bugün "+time+"’e kadar geçerli",tbDemoCode:"Demo kodu, gerçek mekânda geçmez. İkinci bir telefonla okutup kasanın gördüğünü deneyebilirsin.",tbTry:"Demo · mekânın ekranında dene",
     tbUsed:"Kullanıldı. Afiyet olsun.",tbUsedLead:"Bu kod kapandı, yeniden kullanılamaz.",tbExpired:"Bu kodun süresi doldu.",tbCancelled:"Plan değişti, bu kod iptal oldu.",tbYou:"Sen",tbTheirs:name=>name,
     tbWhy:{past:"Bu saat geçti.",closed:"Teklif bu gün veya saatte geçmiyor.",again:"Bu mekânı son bir ayda birlikte kullandınız.",month:"Bu ay dört masa teklifini de kullandın.",full:"Bu haftanın kontenjanı doldu. Başka bir gün seçin."},
     tbNoCode:why=>"Planınız duruyor ama teklif kodu açılamadı: "+why,
@@ -20,13 +20,13 @@ for(const [locale,copy] of Object.entries({
     dsBad:{name:"Mekânın adını yaz.",type:"Teklif türünü seç.",percent:"İndirim yüzde 5 ile 50 arasında olmalı.",items:"Teklifin hangi ürünleri kapsadığını yaz.",alcohol:"Alkollü içecek teklife konamaz. Yemek, kahve veya tatlı yaz.",days:"En az bir gün seç.",hours:"Bitiş saati başlangıçtan sonra olmalı.",weekly:"Haftada 1 ile 200 arasında bir sayı yaz."},
     afTitle:"Nasıl geçti?",afLead:name=>"Yanıtını "+name+" görmez. İkiniz de yeniden görüşmek isterseniz söyleriz.",afAgain:"Yeniden görüşelim",afFriends:"Arkadaş kalalım",afNo:"Bana göre değildi",afUneasy:"Kendimi rahat hissetmedim",
     afBoth:"İkiniz de yeniden görüşmek istiyorsunuz.",afKept:"Yanıtın saklı. Karşılıklı olursa burada görürsün.",afQuiet:"Teşekkürler. Yanıtın kimseye gösterilmez.",afSafe:"Bunu yazman önemli. İstersen kişiyi sohbet menüsünden engelleyebilir veya bildirebilirsin. Tehlikedeysen 112’yi ara."},
-  en:{tbNav:"Tables",tbTitle:"Tables for two",tbLead:"It opens if your match picks it too. No booking.",tbSample:"Sample venue",tbDraft:"Draft · only on this device",tbOwner:"Do you run a venue?",tbOff:"off",
+  en:{tbNav:"Tables",tbTitle:"Tables for two",tbLead:"Pick a table and ask your match. No booking.",tbSample:"Sample venue",tbDraft:"Draft · only on this device",tbOwner:"Do you run a venue?",tbOff:"off",
     tbSet:"Menu",tbTreat:"Treat",tbSetWord:"One price set by the venue",tbTreatWord:"A treat from the venue",
-    tbWho:"Who would you like to go with?",tbWhoLead:"Your choice stays secret. If they pick this table too, the plan opens.",tbNobody:"You need a match first.",tbMeet:"Go to Discover",
+    tbWho:"Who would you like to go with?",tbWhoLead:"Pick a day and time, then ask. If it doesn’t suit them, they’ll suggest another.",tbNobody:"You need a match first.",tbMeet:"Go to Discover",
     tbRules:["No table is held and nobody waits. If you come, the offer is yours.","If you can’t make it, there’s nothing to do","For the first {} couples who come each week","Once a month per couple at the same venue","Alcohol is not included"],tbDays:"Days",tbHours:"Hours",tbTake:"Offer",
     tbNext:name=>"With "+name,tbCodeTitle:"Your shared code",tbApart:"You hold one half, they hold the other. It only joins when you are together.",tbSoon:when=>"You’re not tied to the hour: any time "+when+" works.",tbDrop:"Changed our minds, cancel",tbDropAsk:name=>"Cancel it? No table is held, so the venue needs no notice. "+name+" will see that the plan is off.",tbDropYes:"Yes, cancel",tbDropNo:"Keep it",tbDropped:"Cancelled. It didn’t use up your monthly offers.",tbOther:"See other tables",tbFullNow:"This week’s offers have run out. Stay without it, or come another day. You keep your turn.",tbJump:"Demo · jump to the date",
     tbHere:"We’re here",tbWaiting:name=>"Your code joins when "+name+" taps too",tbBoth:"You’re both here. Pull the zipper up to join the code.",tbPull:"Pull the zipper up to join the code",tbTap:"Tap to join",
-    tbShow:"Show it at the till. It works once.",tbUntil:time=>"Valid until "+time+" today",tbDemoCode:"Demo code. It gives no discount at a real venue.",tbTry:"Demo · try it on the venue’s screen",
+    tbShow:"Show it at the till. Staff scan it with a phone camera and approve the offer. It works once.",tbUntil:time=>"Valid until "+time+" today",tbDemoCode:"Demo code, no real venue takes it. Scan it with a second phone to see what the till sees.",tbTry:"Demo · try it on the venue’s screen",
     tbUsed:"Used. Enjoy.",tbUsedLead:"This code is closed and cannot be used again.",tbExpired:"This code has expired.",tbCancelled:"The plan changed, so this code was cancelled.",tbYou:"You",tbTheirs:name=>name,
     tbWhy:{past:"That time has passed.",closed:"The offer doesn’t run on that day or time.",again:"You two used this venue within the last month.",month:"You’ve used all four table offers this month.",full:"This week is full. Choose another day."},
     tbNoCode:why=>"Your plan stands, but the offer code couldn’t open: "+why,
@@ -320,6 +320,6 @@ window.PullzyTables=(()=>{
   new MutationObserver(()=>pages.first()).observe(desk,{attributes:true,attributeFilter:["open","data-view"]});
   for(const tab of desk.querySelectorAll("[data-desk-view]")) tab.addEventListener("click",()=>openDesk(tab.dataset.deskView));
   el("tables-owner").addEventListener("click",()=>openDesk("build"));
-  return {list:venues,render,badge,items,hours,words,covers:(venue,when)=>core.covers(venue.offer,when),refusal,sync,passOf,trouble,after,open:openPass,desk:openDesk};
+  return {list:venues,render,badge,items,hours,words,covers:(venue,when)=>core.covers(venue.offer,when),refusal,sync,passOf,trouble,after,open:openPass,desk:openDesk,peek:id=>{const pass=passOf(id);return pass ? halves(pass,getProfile(id)) : null;}};
 })();
 updateLanguage();

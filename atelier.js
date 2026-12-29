@@ -295,14 +295,15 @@ function renderEntrySparks(now){
   entrySparkFrame = entrySparkDots.length ? requestAnimationFrame(renderEntrySparks) : 0;
 }
 function sparkEntry(progress,amount){
-  if(motion.matches || !entrySparkContext || amount===0) return;
+  // The filmed zipper needs no sparks: its own light runs over the metal.
+  if(motion.matches || !entrySparkContext || amount===0 || window.PullzyArrival?.on) return;
   const count = Math.min(34,5+Math.floor(amount*190));
   for(let i=0;i<count;i++){
     const contact=i%3===1;
     const heart=!contact && i%6===0;
     const side=i%12===0 ? -1 : 1;
     entrySparkDots.push({
-      y:(window.PullzyArrival?.on ? .77 : .83)-.64*progress-(contact ? .008 : (i%5)*.026),
+      y:.83-.64*progress-(contact ? .008 : (i%5)*.026),
       offset:(Math.random()-.5)*(contact ? 9 : heart ? 12 : 42),heart,
       edge:heart ? .5+side*(.32+Math.random()*.1) : null,
       dx:contact ? (i%2 ? -1 : 1)*(40+Math.random()*87) : heart ? side*(7+Math.random()*10) : (Math.random()-.5)*260,
@@ -336,7 +337,7 @@ function finishEntry(){
   const open=()=>{
     entryOpening=false;
     if(activeScreen!=="entry") return;
-    if(motion.matches || !window.ZippyJourney) show("intro");
+    if(motion.matches || !window.ZippyJourney) show(window.ZippyJourney?.beyond() || "intro");
     else window.ZippyJourney.enter();
   };
   if(initial>=entryThreshold || motion.matches){open();return;}
@@ -355,7 +356,7 @@ entryPull.addEventListener("pointerdown",event=>{
   unlockAudio();
   // Match the renderer's top-to-bottom pull travel (.83 − .19).
   entryDrag = {id:event.pointerId,y:event.clientY,progress:entryProgress,
-    distance:Math.max(1,el("entry-zip").clientHeight*.64)};
+    distance:Math.max(1,window.PullzyArrival?.reach || el("entry-zip").clientHeight*.64)};
   entryPull.setPointerCapture(event.pointerId);
 });
 function trackEntry(event){

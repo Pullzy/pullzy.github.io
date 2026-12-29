@@ -1,5 +1,5 @@
-/* Home: a table for two by candlelight. Light, bubbles and petals are placed in the photo's own percentages. */
-#home .hero {position:relative;grid-template-columns:minmax(0,1fr);background:#1a0710;border-color:#d9a98357;border-radius:20px}
+/* Home: a table for two from the studio of the opening film (araclar/acilis/masa.py). Light is placed in the picture's own percentages. */
+#home .hero {position:relative;grid-template-columns:minmax(0,1fr);background:#0a0305;border-color:#d9a98357;border-radius:20px}
 #home .hero .hero-scene {
   position:absolute;inset:0 0 0 auto;width:63%;height:100%;grid-column:1;background:none;transform:none;clip-path:none;
   container-type:size;overflow:hidden;
@@ -7,30 +7,18 @@
 }
 #home .dine {
   --wide:max(104cqw,76.5cqh);
-  position:absolute;left:50%;top:min(0px,calc(50cqh - var(--wide)*.5));width:var(--wide);aspect-ratio:1024/1400;
+  position:absolute;left:50%;top:min(0px,calc(50cqh - var(--wide)*.45));width:var(--wide);aspect-ratio:1152/1575;
   transform:translateX(-50%) translate(var(--depth-x,0),var(--depth-y,0)) scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1);
 }
 .dine img {display:block;width:100%;height:100%}
 .dine i {position:absolute;pointer-events:none}
-.dine-glow {left:51.2%;top:19.6%;width:92%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;
-  background:radial-gradient(#ffb25a5c,#ff7a4a26 26%,#d8345a12 48%,transparent 68%);animation:dine-flicker 3.7s infinite}
-.dine-pool {left:51%;top:48.5%;width:70%;height:9%;translate:-50% -50%;mix-blend-mode:screen;
-  background:radial-gradient(ellipse,#ffc08a59,#ff8a6a1f 45%,transparent 70%);animation:dine-flicker 3.7s -.12s infinite}
-.dine-flame {left:51.17%;top:19.2%;width:3.6%;height:6.6%;translate:-50% -50%;mix-blend-mode:screen;border-radius:50% 50% 46% 46%/70% 70% 30% 30%;
-  background:radial-gradient(ellipse at 50% 68%,#fff3c9b0,#ffbe5a80 38%,transparent 72%);transform-origin:50% 90%;animation:dine-dance 2.9s infinite}
-.dine-lamp {left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;
-  background:radial-gradient(#ffcf8f52,transparent 62%);animation:dine-breathe 6s var(--d) ease-in-out infinite}
-.dine-bubble {left:var(--x);top:38.2%;width:2px;height:2px;border-radius:50%;background:#fff6dc;opacity:0;animation:dine-rise var(--p) var(--d) linear infinite}
-.dine-glint {left:var(--x);top:var(--y);width:16px;height:16px;translate:-50% -50%;opacity:0;
-  background:radial-gradient(circle,#fff 0 7%,#ffe8c44d 20%,transparent 45%),linear-gradient(90deg,transparent,#fff4dccc 50%,transparent) 50%/100% 1px no-repeat,linear-gradient(transparent,#fff4dccc 50%,transparent) 50%/1px 100% no-repeat;
-  animation:dine-twinkle var(--p) var(--d) infinite}
-.dine-petal {left:var(--x);top:4%;width:9px;height:7px;border-radius:80% 12% 80% 30%;opacity:0;background:linear-gradient(130deg,#ffd9de,#d9718c);animation:dine-fall var(--p) var(--d) linear infinite}
+/* Only the candle lives: its flame, the warmth it throws, and now and then a slow shine on the metal. */
+.dine-glow {left:50%;top:9%;width:78%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(#ff9a4a4d,#d8553a1f 24%,#7a1c301a 46%,transparent 68%);animation:dine-flicker 4.3s infinite}
+.dine-flame {left:50%;top:7.4%;width:3.4%;height:6.6%;translate:-50% -50%;mix-blend-mode:screen;border-radius:50% 50% 46% 46%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 66%,#fff0c4b0,#ffb14f80 40%,transparent 72%);transform-origin:50% 92%;animation:dine-dance 3.4s infinite}
+.dine-shine {left:var(--x);top:var(--y);width:13%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;opacity:0;background:radial-gradient(#ffd9bd4a,transparent 62%);animation:dine-shine var(--p) var(--d) ease-in-out infinite}
 @keyframes dine-flicker {0%,100%{opacity:.82}9%{opacity:1}17%{opacity:.76}31%{opacity:.95}44%{opacity:.86}58%{opacity:1}69%{opacity:.8}84%{opacity:.93}}
-@keyframes dine-dance {0%,100%{transform:scale(1) skewX(0)}13%{transform:scale(.96,1.08) skewX(-2deg)}29%{transform:scale(1.04,.95) skewX(2deg)}47%{transform:scale(.97,1.12) skewX(1deg)}66%{transform:scale(1.03,.97) skewX(-3deg)}83%{transform:scale(.98,1.05) skewX(1.5deg)}}
-@keyframes dine-breathe {0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes dine-rise {0%{opacity:0;transform:none}15%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(var(--w),calc(var(--wide)*-.036))}}
-@keyframes dine-twinkle {0%,78%,100%{opacity:0;transform:scale(.3) rotate(0)}88%{opacity:.95;transform:scale(1) rotate(24deg)}}
-@keyframes dine-fall {0%{opacity:0;transform:translate(0,0) rotate(0) rotateX(0)}8%{opacity:.85}80%{opacity:.7}100%{opacity:0;transform:translate(calc(var(--w)*3),calc(var(--wide)*.62)) rotate(420deg) rotateX(620deg)}}
+@keyframes dine-dance {0%,100%{transform:none}13%{transform:scale(.96,1.07) skewX(-1.5deg)}29%{transform:scale(1.04,.95) skewX(1.5deg)}47%{transform:scale(.97,1.1) skewX(1deg)}66%{transform:scale(1.03,.97) skewX(-2deg)}83%{transform:scale(.98,1.05) skewX(1deg)}}
+@keyframes dine-shine {0%,55%,100%{opacity:0}78%{opacity:1}}
 #home .hero-depth-frame {inset:12px;left:12px;height:auto;z-index:1;border:1px solid #f1c9a045;border-radius:12px;box-shadow:none}
 #home .hero .hero-copy {background:none;border:0;max-width:min(54%,640px);padding:clamp(34px,5.4vw,84px)}
 #home .hero::after {content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 90% at 12% 40%,#4b152d8a,transparent 70%)}
@@ -43,14 +31,16 @@
 #home .hero .hero-copy .primary:hover {background:linear-gradient(180deg,#fff0de,#eec3a8 62%,#e2ad92);filter:none}
 @media(max-width:740px){
   #home .hero {grid-template-rows:1fr;min-height:clamp(405px,calc(100svh - 196px),680px)}
-  #home .hero .hero-scene {width:100%;grid-row:1;mask-image:linear-gradient(#000 62%,transparent 96%)}
-  #home .dine {--wide:max(108cqw,56cqh);top:-6cqw}
+  #home .hero .hero-scene {width:100%;grid-row:1;mask-image:linear-gradient(#000 60%,transparent 94%)}
+  #home .dine {--wide:max(100cqw,60cqh);top:0}
   #home .hero .hero-copy {grid-row:1;max-width:none;justify-content:flex-end;padding:0 1.2rem 1.9rem;border:0}
-  #home .hero::after {background:linear-gradient(transparent 48%,#1a0710b8 70%,#1a0710)}
+  #home .hero::after {background:linear-gradient(transparent 48%,#0a0305c4 66%,#0a0305 88%)}
   #home .hero .hero-copy h1 {font-size:clamp(2.6rem,11.6vw,4.4rem);margin-bottom:.5rem}
 }
-@media(max-width:740px) and (max-height:640px){#home .hero .hero-copy h1 {font-size:2.35rem}#home .hero-copy p {font-size:.82rem}#home .hero .hero-copy {padding-bottom:1.3rem}#home .hero-center-action {margin-top:.7rem}#home .dine {top:-22cqw}}
+@media(max-width:740px) and (max-height:640px){#home .hero .hero-copy h1 {font-size:2.35rem}#home .hero-copy p {font-size:.82rem}#home .hero .hero-copy {padding-bottom:1.3rem}#home .hero-center-action {margin-top:.7rem}#home .dine {--wide:66cqw;top:-1cqw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+/* A phone on its side: everything in one low strip, the button included. */
+@media(min-width:741px) and (max-height:480px){#home .hero .hero-copy {padding-block:0}#home .hero .hero-copy h1 {margin:0;font-size:1.75rem;line-height:1.08}#home .hero-copy p {margin:.4rem 0 0;font-size:.82rem;line-height:1.35}#home .hero .hero-copy .hero-center-action {display:flex;flex-flow:row nowrap;align-items:center;gap:.6rem;margin-top:.6rem;padding:0}#home .hero-center-action>* {margin:0;white-space:nowrap}#home .hero .hero-copy {max-width:none;width:52%}#home .hero-center-action .primary {min-height:46px;padding:.5rem 1.1rem;font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){
-  .dine i {animation:none!important}.dine-bubble,.dine-petal {opacity:0}.dine-glint {opacity:.4}
+  .dine i {animation:none!important}.dine-shine {opacity:0}
   #home .dine {transform:translateX(-50%) scale(1.02)}
 }

@@ -25,6 +25,9 @@
   routeMarker.observe(dock,{subtree:true,attributes:true,attributeFilter:["aria-current"]});
   addEventListener("resize",updateMarker);
 
+  // Once someone has been inside, the opening leads back home instead of through the introduction again.
+  let inside=false;
+  const beyond=()=>inside && hasCompleteProfile() ? "home" : "intro";
   let tapOrigin;
   document.addEventListener("click",event=>{
     const control=event.target.closest("button, a[href], summary");
@@ -92,6 +95,7 @@
     routing=true;
     try{nativeShow(name,focus);}
     finally{routing=false;}
+    if(!["entry","intro","quick","setup"].includes(activeScreen)) inside=true;
     if(before!==activeScreen && before==="entry"){window.ZippyBrandIntro?.stop();window.PullzyArrival?.stop();}
     if(before!==activeScreen && activeScreen==="entry"){window.PullzyArrival?.start();window.ZippyBrandIntro?.start();}
     if(before===activeScreen || motion.matches) return;
@@ -122,6 +126,8 @@
     depthFlight?.cancel();
     // Measured where it will stay, so nothing jumps when the curtain is gone.
     // The page on top steps out of the flow instead of being hidden: hiding would replay its entrance.
+    // Home stands under the page's own header, which the opening otherwise hides.
+    if(to==="home"){document.body.classList.remove("entry-open");document.body.classList.add("home-open");source.classList.add("is-over-home");}
     source.style.setProperty("position","absolute","important");destination.style.setProperty("animation","none");destination.hidden=false;
     const place=destination.getBoundingClientRect();
     for(const [key,value] of [["left",place.left],["top",place.top],["width",place.width],["height",place.height]]) destination.style[key]=value+"px";
@@ -131,7 +137,7 @@
     const edge=document.createElementNS("http://www.w3.org/2000/svg","svg"),lines=[0,1,2,3].map(()=>document.createElementNS(edge.namespaceURI,"path"));
     edge.id="parting-edge";edge.setAttribute("aria-hidden","true");edge.append(...lines);document.body.append(edge);
     // The zipper earns the full moment; a button is answered sooner.
-    const pace=from==="entry" ? 1 : 1.4,easing="cubic-bezier(.2,.7,.2,1)",rising=[...destination.querySelectorAll(to==="intro" ? "#intro-title,.first-steps>li,#intro-next,.first-note" : ".quick-card")];
+    const pace=from==="entry" ? 1 : 1.4,easing="cubic-bezier(.2,.7,.2,1)",rising=[...destination.querySelectorAll(to==="intro" ? "#intro-title,.first-steps>li,#intro-next,.first-note" : to==="home" ? "#hero-title,.hero-copy>p,.hero-actions" : ".quick-card")];
     const scene=destination.querySelector(".first-scene img");
     scene?.animate([{transform:"scale(1.09)"},{transform:"none"}],{duration:core.total+500,easing,fill:"both"});
     rising.forEach((node,index)=>node.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}],{duration:560/pace,delay:(260+index*70)/pace,easing,fill:"both"}));
@@ -152,7 +158,7 @@
       const arrived=activeScreen===from;
       edge.remove();
       if(arrived && from==="entry") window.PullzyArrival?.stop();
-      source.classList.remove("zip-diving","is-parting");source.style.removeProperty("clip-path");source.style.removeProperty("translate");
+      source.classList.remove("zip-diving","is-parting","is-over-home");source.style.removeProperty("clip-path");source.style.removeProperty("translate");
       destination.classList.remove("is-under");destination.inert=false;
       for(const key of ["left","top","width","height"]) destination.style.removeProperty(key);
       if(!arrived){destination.hidden=activeScreen!==to;return;}
@@ -161,7 +167,7 @@
     }
     paint(began);
   }
-  window.ZippyJourney={enter:()=>reveal("entry","intro"),openQuick,scatter};
+  window.ZippyJourney={enter:()=>reveal("entry",beyond()),beyond,openQuick,scatter};
 
   const galleryPhoto=el("profile-view-photo");
   for(const id of ["gallery-prev","gallery-next"]){

@@ -55,7 +55,7 @@ const strings = {
     footer:"ETKİLEŞİM PROTOTİPİ · KURGUSAL PROFİLLER",reset:"Demoyu sıfırla",soundOn:"Sesi aç",soundOff:"Sesi kapat",close:"Kapat",
     helpOne:"Beğenmek için sapı yukarı, geçmek için aşağı çek. Düğmeleri de kullanabilirsin.",
     helpTwo:"İlgi karşılıklıysa meşale yanar. Yedekte Tut seçeneği profili 24 saat sonra tekrar incelemene izin verir.",
-    helpThree:"Eşleşince doğrudan sohbete geçebilir ya da isteğe bağlı tanışma sorularına göz atabilirsin.",
+    helpThree:"Sohbet edin, planı birlikte kesinleştirin. Masada iki telefondaki yarım QR birleşir; mekân okutur ve indirimi onaylar.",
     chooseLanguage:"Uygulama dili",changeCity:"Şehir değiştir",travelMode:"ÜCRETSİZ SEYAHAT MODU",
     travelHeading:"Bir şehir seç.",travelAccent:"Ufku değiştir.",
     travelLead:"Konum izni gerekmeden başka bir şehirdeki profilleri keşfet. Şehir değiştirmek her zaman ücretsiz.",
@@ -85,7 +85,7 @@ const strings = {
     footer:"INTERACTION PROTOTYPE · FICTIONAL PROFILES",reset:"Reset demo",soundOn:"Turn sound on",soundOff:"Turn sound off",close:"Close",
     helpOne:"Pull the tab up to like or down to pass. The buttons work too.",
     helpTwo:"When interest is mutual, the torch lights. Use Save for later to take another look at a profile in 24 hours.",
-    helpThree:"After a match, go straight to chat or try the optional icebreaker questions.",
+    helpThree:"Chat, then settle the plan together. At the table the half QR on each phone joins into one; the venue scans it and approves the offer.",
     chooseLanguage:"App language",changeCity:"Change city",travelMode:"FREE TRAVEL MODE",
     travelHeading:"Pick a city.",travelAccent:"See who’s there.",
     travelLead:"Discover people in another city without sharing your location. You can switch cities for free at any time.",
@@ -291,7 +291,7 @@ function updateLanguage() {
   for(const node of document.querySelectorAll("[data-aria]")) node.setAttribute("aria-label",t(node.dataset.aria));
   el("city-search").placeholder = t("cityPlaceholder");
   for(const option of document.querySelectorAll("[data-language]")) option.setAttribute("aria-pressed",String(option.dataset.language === (state.localeMode==="auto" ? "auto" : state.locale)));
-  document.querySelector(".wordmark").setAttribute("aria-label","Pullzy, "+t("home"));
+  document.querySelector(".wordmark").setAttribute("aria-label",t("toOpening"));
   handle.setAttribute("aria-label",t("pullLabel"));
   el("answer").placeholder = t("answerHint");
   el("message").placeholder = t("messageHint");

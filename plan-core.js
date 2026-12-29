@@ -55,7 +55,8 @@
     if(sides.every(key=>plan.picks[key])){
       plan.common=intersect(plan.picks.me,plan.picks.bot);
       plan.stage=plan.common ? "overlap" : "nomatch";
-      // The private choices have done their job. Only the shared part is kept.
+      // Nothing shared: both have chosen, so both may now see the two lists side by side and give way to each other.
+      if(!plan.common) plan.wishes=plan.picks;
       plan.picks={};
     }
     return true;
@@ -70,6 +71,43 @@
     plan.opened[side]=true;
     return true;
   }
+  // Asking openly instead of guessing: from here on either side may suggest anything on `options`.
+  function meet(plan,side,options){
+    if(!["picking","nomatch","overlap","proposed","confirmed"].includes(plan.stage)) return false;
+    plan.common=Object.fromEntries(fields.map(field=>[field,[...(options[field] || [])]]));
+    plan.free=true;plan.opened={me:true,bot:true};plan.picks={};
+    if(!plan.proposal) plan.stage="overlap";
+    return true;
+  }
+  // The plan closest to both lists: what they share, and the other side's wish wherever they differ.
+  // `tables` are the city's venues: {key,kind,area,covers(when)}.
+  function near(mine,theirs,now,tables=[]){
+    const both=field=>(theirs[field] || []).filter(value=>(mine[field] || []).includes(value));
+    const order=field=>[...both(field),...(theirs[field] || []).filter(value=>!both(field).includes(value))];
+    const kind=order("kinds").find(kind=>isOnline(kind) || order("areas").length) || order("kinds")[0];
+    const days=order("days"),times=order("parts").flatMap(part=>{const all=slotsFor([part]);return [...all.slice(2),...all.slice(0,2)];});
+    const spot=fits=>{for(const day of days) for(const time of times) if(whenOf(day,time)>now && fits(whenOf(day,time))) return {day,time};return null;};
+    const wanted=order("venues").map(key=>tables.find(venue=>venue.key===key && venue.kind===kind)).filter(Boolean);
+    const venue=wanted.find(venue=>spot(when=>venue.covers(when))) || null,when=spot(when=>!venue || venue.covers(when));
+    if(!kind || !when) return null;
+    const part=Object.keys(parts).find(key=>slotsFor([key]).includes(when.time)),area=isOnline(kind) ? null : venue?.area ?? order("areas")[0] ?? null;
+    return {choice:{kind,area,venue:venue?.key ?? null,...when},
+      differs:[["kinds",kind],["areas",area],["days",when.day],["parts",part]].filter(([field,value])=>value && !(mine[field] || []).includes(value)).map(([field])=>field)};
+  }
+  // How the demo partner answers a suggestion: yes, or once per plan another day or hour for the same thing.
+  function answer(plan,wishes,now,covers=()=>true){
+    const {proposal}=plan,inPart=time=>wishes.parts.some(part=>slotsFor([part]).includes(time));
+    if(!proposal || proposal.by!=="me") return null;
+    if(plan.countered || wishes.days.includes(proposal.day) && inPart(proposal.time)) return {say:"approve"};
+    const days=[...wishes.days].sort((a,b)=>Math.abs(whenOf(a,"12:00")-whenOf(proposal.day,"12:00"))-Math.abs(whenOf(b,"12:00")-whenOf(proposal.day,"12:00")));
+    const hours=slotsFor(wishes.parts).sort((a,b)=>Math.abs(whenOf(proposal.day,a)-whenOf(proposal.day,proposal.time))-Math.abs(whenOf(proposal.day,b)-whenOf(proposal.day,proposal.time)));
+    for(const day of days) for(const time of hours){
+      const when=whenOf(day,time);
+      if(when>now && (day!==proposal.day || time!==proposal.time) && plan.common.days.includes(day) && slotsFor(plan.common.parts).includes(time) && covers(when))
+        return {say:"counter",choice:{kind:proposal.kind,area:proposal.area,venue:proposal.venue,place:proposal.place,cost:proposal.cost,day,time}};
+    }
+    return {say:"approve"};
+  }
   function canPropose(plan){
     return Boolean(plan.common) && ["overlap","proposed","confirmed"].includes(plan.stage);
   }
@@ -81,10 +119,13 @@
     const when=whenOf(day,time);
     if(!allowed || !(when>now)) return false;
     const previous=plan.stage==="confirmed" || (plan.stage==="proposed" && plan.proposal.changed);
+    const last=plan.proposal && plan.proposal.by!==side ? plan.proposal : null;
     plan.version++;
     plan.proposal={version:plan.version,by:side,kind,area:isOnline(kind) ? null : area,venue,day,time,when,
       place:isOnline(kind) ? "" : String(choice.place||"").trim().slice(0,60),
-      cost:String(choice.cost||"").trim().slice(0,24),changed:previous};
+      cost:String(choice.cost||"").trim().slice(0,24),changed:previous,
+      // What the other side had asked for, so an answer can name it.
+      was:last && {kind:last.kind,area:last.area,venue:last.venue,place:last.place,day:last.day,time:last.time}};
     plan.approvals={[side]:plan.version};
     plan.declinedBy=null;
     plan.stage="proposed";
@@ -130,7 +171,8 @@
     return plan.stage==="overlap" && !openDays(plan,now).length;
   }
   function viewFor(plan,side,now){
-    const view={side,stage:plan.stage,round:plan.round,
+    const view={side,stage:plan.stage,round:plan.round,free:Boolean(plan.free),
+      wishes:plan.stage==="nomatch" && plan.wishes ? {mine:plan.wishes[side],theirs:plan.wishes[other(side)]} : null,
       myPick:plan.picks[side] || null,
       myKey:plan.stage!=="picking" || Boolean(plan.picks[side]),
       theirKey:plan.stage!=="picking" || Boolean(plan.picks[other(side)]),
@@ -163,5 +205,5 @@
     return pick;
   }
   root.PullzyPlanCore={sides,parts,localKinds,onlineKinds,isOnline,other,upcomingDays,whenOf,slotsFor,create,missingPick,
-    turnKey,takeBack,open,canPropose,propose,approve,decline,cancel,restart,viewFor,botPick};
+    turnKey,takeBack,open,meet,near,answer,canPropose,propose,approve,decline,cancel,restart,viewFor,botPick};
 })(typeof window==="undefined" ? globalThis : window);

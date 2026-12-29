@@ -930,7 +930,12 @@ function scheduleIncomingLike(profile,now,enhanced=false){
   if(liked) setTimeout(processSocialTimers,Math.max(0,readyAt-Date.now())+40);
 }
 
+// Nobody can like a visitor they have not seen: the first unasked heart waits for a finished profile and a few choices in Discover.
+function mayBeLiked(){
+  return hasCompleteProfile() && Object.keys(state.likes).length+Object.keys(state.passed).length>=4;
+}
 function seedIncomingLike(visible,now){
+  if(!mayBeLiked()) return;
   if(visible.filter(profile=>state.incoming[profile.id]).length>=2) return;
   const candidate=visible.find(profile=>profile.mutual && profile.id!==currentId && !state.incoming[profile.id] && !state.held[profile.id]);
   if(candidate) scheduleIncomingLike(candidate,now);
@@ -944,7 +949,7 @@ function canShowProfile(id,now=Date.now()){
 }
 
 function renderHeartBadge(now=Date.now()){
-  const hearts = Object.entries(state.incoming).filter(([id,like])=>like.notifyAt<=now).length;
+  const hearts = Object.entries(state.incoming).filter(([,like])=>like.announced).length;
   const matches=Object.entries(state.matches)
     .filter(([id])=>!state.blocked[id] && !state.unmatched[id])
     .map(([,match])=>match);
@@ -1034,7 +1039,7 @@ function processIncomingLikes(now){
   let matched = false;
   for(const [id,like] of Object.entries(state.incoming)){
     if(state.blocked[id] || state.unmatched[id]) continue;
-    if(!like.announced && like.notifyAt<=now){
+    if(!like.announced && like.notifyAt<=now && (state.likes[id] || mayBeLiked()) && !["entry","intro","quick"].includes(activeScreen)){
       like.announced = true;
       changed = true;
       recordNotice(t("heartReceived"));

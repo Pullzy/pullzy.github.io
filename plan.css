@@ -87,3 +87,19 @@
 #reset-menu {width:min(400px,calc(100vw - 28px))}
 #reset-menu h2 {margin:0 0 1.2rem;font-size:1.5rem;line-height:1.25}
 @media(prefers-reduced-motion:reduce){.plan-keys svg {transition:none}}
+
+/* Both lists side by side, the shared answers lit. */
+.plan-both {display:grid;gap:.1rem;margin:0 0 .8rem;font-size:.84rem;line-height:1.35}
+.plan-both>div {display:grid;grid-template-columns:minmax(0,4.1rem) repeat(2,minmax(0,1fr));gap:.6rem;padding:.42rem 0;border-top:1px solid #d5a18c33}
+.plan-both>.is-head {padding-top:0;border:0;font-weight:750;color:#ffe5d1}
+.plan-both dt {color:#d9aaa2}
+.plan-both dd {display:flex;flex-wrap:wrap;gap:.1rem .55rem;margin:0;min-width:0;color:#c79f9b;overflow-wrap:anywhere}
+.plan-both .is-shared {color:#ffe3ca;font-weight:750;text-shadow:0 0 12px #ff9a7a66}
+.plan-ticket.is-near {margin-bottom:.8rem;padding:.75rem .95rem}
+.plan-ticket.is-near small {font-size:.78rem;color:#f0b9a4}
+.plan-ticket.is-near h3 {margin:.15rem 0 .3rem;font-size:1.2rem;line-height:1.25}
+.plan-ticket.is-near p {margin:0;font-size:.84rem;line-height:1.4;color:#ecd2ca}
+#dual-plan-body>.plan-main+.plan-actions {margin-top:.5rem}
+.plan-event.is-ask {display:grid;gap:.35rem;justify-items:center;padding:.65rem 1rem;border:1px solid #f0a7a380;border-radius:14px;background:linear-gradient(120deg,#5a2238,#2f1320);color:#ffe3ca;cursor:pointer}
+.plan-event.is-ask b {padding:.3rem .9rem;border-radius:20px;background:#f0cdb6;color:#3a1424;font-size:.8rem}
+.plan-lead.is-both {margin:.9rem 0 .5rem}
