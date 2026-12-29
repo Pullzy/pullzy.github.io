@@ -1,0 +1,61 @@
+/* Photos in a chat, and the velvet one that opens for ten seconds. */
+#chat #chat-log .chat-bubble.has-photo {padding:0;background:none;box-shadow:none}
+.chat-photo {position:relative;margin:0;width:min(228px,56vw)}
+.chat-photo-open {display:block;width:100%;padding:0;border:0;border-radius:18px;background:none;cursor:zoom-in}
+.chat-photo img {display:block}
+.chat-photo-open>img,.veil>img {width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:18px;box-shadow:0 0 0 1px #e4b18c57,0 12px 26px #0b030873}
+.from-me .chat-photo-open>img {aspect-ratio:auto;max-height:290px}
+.chat-photo figcaption {margin-top:.35rem;padding:.55rem .85rem;border-radius:7px 18px 18px 18px;background:linear-gradient(160deg,#4a2034,#3b1829);box-shadow:inset 0 0 0 1px #e4b18c24;color:#fdeee6}
+.from-me .chat-photo figcaption {border-radius:18px;font-size:.82rem;opacity:.85}
+.chat-photo-love {position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:#1c0811a6;color:#ffe3d2;cursor:pointer}
+.chat-photo-love svg {display:block;width:22px;height:22px;transition:transform .25s}
+.chat-photo-love[aria-pressed="true"] {color:#ff93a4}
+.chat-photo-love[aria-pressed="true"] svg {transform:scale(1.14)}
+.chat-photo-love[aria-pressed="true"] path {fill:#ff93a43d}
+/* A quiet heart from them on your message. */
+.chat-react {position:absolute;bottom:-9px;left:-7px;width:24px;height:24px;padding:4px;border-radius:50%;background:#41182b;box-shadow:0 0 0 1px #e4b18c8f;color:#ffa9b2;animation:talk-in .3s both}
+.chat-react svg {display:block;width:16px;height:16px}
+.veil {position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
+.veil>img {box-shadow:none;filter:blur(calc((1 - var(--shown,0))*14px));transition:filter .4s}
+.veil.is-open {--shown:1}
+.veil:is(.is-open)>img {filter:none}
+.veil-half {
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 20%,#c24a6a40,transparent),repeating-linear-gradient(93deg,#37091c 0,#7d1d3d 11px,#a53252 16px,#6b1733 23px,#37091c 34px);
+}
+.veil-half.is-left {clip-path:polygon(0 0,calc(50% - var(--wide,0%)) 0,50% var(--deep,6%),50% 100%,0 100%)}
+.veil-half.is-right {clip-path:polygon(100% 0,calc(50% + var(--wide,0%)) 0,50% var(--deep,6%),50% 100%,100% 100%)}
+.veil-teeth {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f0c39b;stroke-width:5;stroke-dasharray:1.5 1.3}
+.veil-teeth path {vector-effect:non-scaling-stroke;stroke-width:9px;stroke-dasharray:3 2.4}
+.veil-teeth .is-tape {stroke:#1d0510;stroke-width:15px;stroke-dasharray:none}
+.veil-pull {position:absolute;z-index:2;left:50%;top:calc(var(--deep,6%) - 8px);width:56px;height:56px;margin-left:-28px;padding:4px;border:0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 8px #12030acc)}
+.veil-pull img {width:100%;height:100%}
+.veil-pull:focus-visible {outline:2px solid #ffd9bd;border-radius:50%}
+.veil-note {position:absolute;z-index:1;inset:auto 14px 14px;padding:.4rem .6rem;border-radius:12px;background:#1c0811b8;color:#fbe1d0;font-size:.8rem;line-height:1.3;text-align:center;pointer-events:none}
+.veil-note:empty {display:none}
+.veil.is-seen .veil-half {filter:saturate(.55) brightness(.8)}
+.veil-time {position:absolute;z-index:2;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#c97a5f,#ffe2c6);opacity:0}
+.veil.is-open .veil-time {opacity:1;animation:veil-time var(--left,10s) linear both}
+@keyframes veil-time {to{transform:scaleX(0)}}
+.chat-mood {padding:.1rem .5rem;border-radius:99px;background:#e4b18c1f;color:#ffd9c4;font-size:.72rem;white-space:nowrap}
+#chat #chat-form #chat-photo svg {width:23px;height:23px}
+#photo-menu h3 {margin:1.1rem 0 .5rem;font-size:.95rem;color:#f3d3bf}
+#photo-menu p {margin:.7rem 0 0;font-size:.85rem;color:#dcbab2}
+.photo-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:.5rem}
+.photo-choices button {min-height:48px;margin:0}
+#photo-large {width:min(94vw,560px);max-height:94svh;padding:0;border:0;background:none;overflow:visible}
+#photo-large img {display:block;width:100%;max-height:88svh;object-fit:contain;border-radius:20px}
+#photo-large form {position:absolute;z-index:2;top:8px;right:8px;margin:0}
+#photo-large .close {position:static;background:#1c0811c9;color:#ffe9dc}
+@media(prefers-reduced-motion:reduce){.veil>img,.chat-photo-love svg {transition:none}.veil.is-open .veil-time {animation:none}.chat-react {animation:none}}
+/* Nothing to like before the zipper has been opened. */
+.veil:not(.is-open):not(.is-seen)~.chat-photo-love {display:none}
+#photo-menu {background:linear-gradient(160deg,#3a1a2c,#200e19);border-color:#d3a18a6b}
+#media-menu[data-media-kind="gif"] #media-tabs {display:flex;flex-wrap:wrap;gap:.35rem}
+#media-menu[data-media-kind="gif"] #media-tabs button {flex:1 1 auto;min-height:44px;padding:.3rem .6rem;border-radius:99px;font-size:.86rem}
+/* Fully open: the velvet is drawn aside so the whole photo shows. */
+.veil-half,.veil-teeth {transition:transform .55s .25s cubic-bezier(.4,0,.2,1),opacity .3s .2s}
+.veil.is-open .is-left {transform:translateX(-70%)}
+.veil.is-open .is-right {transform:translateX(70%)}
+.veil.is-open .veil-teeth {opacity:0}
+@media(prefers-reduced-motion:reduce){.veil-half,.veil-teeth {transition:none}}

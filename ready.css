@@ -1,0 +1,41 @@
+/* Ready screen: a velvet theatre with candle bokeh and tonight's portraits circling above the panel. */
+#ready:not([hidden]) {background:#1a0710;padding:clamp(.9rem,3.5vw,2.4rem);align-items:end}
+.ready-stage {position:absolute;inset:0;z-index:-1;overflow:hidden;touch-action:pan-y;cursor:grab;
+  background:radial-gradient(ellipse 62% 40% at 50% 26%,#ff9f7a73,#c4324f52 42%,transparent 74%),radial-gradient(ellipse 90% 40% at 50% 108%,#d14a5a70,transparent 72%),
+    repeating-linear-gradient(90deg,#2b0716 0,#5d1230 22px,#8b2346 38px,#51102a 58px,#2b0716 84px);
+}
+.ready-stage::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 88% 66% at 50% 34%,transparent 40%,#12040ce8),linear-gradient(0deg,#16060ef2,transparent 55%)}
+/* Side curtains part as the screen opens. */
+.ready-stage i {position:absolute;z-index:2;top:-2%;bottom:-2%;width:17%;pointer-events:none;
+  background:linear-gradient(90deg,#0000 82%,#0006),repeating-linear-gradient(90deg,#3b081c 0,#8e1f43 13px,#c0375c 20px,#6d1532 31px,#3b081c 44px);box-shadow:0 0 34px #0c0207}
+.ready-stage i:nth-of-type(1) {left:-3%;border-right:2px solid #eab98f;border-radius:0 0 90% 0/0 0 42% 0}
+.ready-stage i:nth-of-type(2) {right:-3%;border-left:2px solid #eab98f;border-radius:0 0 0 90%/0 0 0 42%;transform:none}
+#ready-lights {position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+#ready-ring {position:absolute;inset:0}
+.ready-card {position:absolute;left:0;top:0;width:var(--ready-card,150px);aspect-ratio:4/5;padding:3px;border-radius:18px;border:1.6px solid transparent;will-change:transform;
+  background:linear-gradient(#3b1025,#1b0710) padding-box,linear-gradient(145deg,#fff3e0,#c98a6b 26%,#7a3f3a 50%,#f0c1a0 74%,#fff6e8) border-box;box-shadow:0 18px 36px #0c0308a6,0 0 34px #ff9d7d33}
+/* A golden thread up into the dark, with a small loop. */
+.ready-card::before {content:"";position:absolute;left:50%;bottom:100%;width:1.4px;height:70vh;background:linear-gradient(0deg,#ffe2bf,#d99a78 30%,#a8604a66)}
+.ready-card::after {content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(112deg,transparent 38%,#fff8ef38 50%,transparent 62%) var(--sheen,0%) 0/220% 100% no-repeat,rgb(26 6 15/var(--dim,0))}
+.ready-card img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:14px;user-select:none}
+#ready .ready-scene {
+  position:relative;width:min(100%,540px);padding:clamp(1.1rem,4.5vw,2rem);border-radius:26px;border:1.4px solid transparent;
+  background:linear-gradient(165deg,#4a1a30f0,#1f0b16f7 72%) padding-box,linear-gradient(145deg,#fff0db,#c0806a 28%,#5d2a33 58%,#f0bd9b) border-box;
+  box-shadow:0 -8px 70px #ff7d6b2e,0 26px 70px #090307c9,inset 0 1px #ffe6cf3d;
+}
+#ready .ready-clasp {width:70px;height:70px;margin:calc(-1*clamp(1.1rem,4.5vw,2rem) - 30px) auto 0;display:block}
+#ready .ready-scene h1 {font-size:clamp(2.3rem,8.6vw,3.7rem);margin:.35rem 0 .3rem;color:#fbe7d1}
+#ready .ready-scene p {margin:.2rem auto .7rem}
+#ready-tonight {color:#f3c4a2;font-size:.9rem}
+.ready-moves {display:flex;justify-content:center;gap:1.2rem;margin:0 0 1rem}
+.ready-moves figure {margin:0;display:grid;justify-items:center;gap:.3rem;font-size:.84rem;color:#f0d8cb}
+.ready-moves img {width:84px;height:84px;object-fit:cover;border-radius:50%;border:2px solid #efc09a;box-shadow:0 8px 18px #0a0307a8}
+@media(prefers-reduced-motion:no-preference){
+  #ready:not([hidden]) .ready-stage i:nth-of-type(1) {animation:ready-left 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+  #ready:not([hidden]) .ready-stage i:nth-of-type(2) {animation:ready-right 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes ready-left {from {width:54%}}
+  @keyframes ready-right {from {width:54%}}
+}
+@media(max-height:700px){.ready-moves img {width:60px;height:60px}}
+#ready .ready-scene p {text-wrap:balance}
+@media(max-height:620px){.ready-moves {display:none}}

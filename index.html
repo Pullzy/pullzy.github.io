@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d11">
+<meta name="application-name" content="Pullzy">
+<meta name="apple-mobile-web-app-title" content="Pullzy">
+<meta property="og:site_name" content="Pullzy">
+<meta property="og:title" content="Pullzy">
+<meta name="description" content="Birlikte karar verin, masanız hazır olsun. Fermuarla çalışan tanışma uygulamasının deneme sürümü."><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:url" content="https://pullzy.github.io/"><meta property="og:description" content="Birlikte karar verin, masanız hazır olsun. Fermuarla çalışan tanışma uygulamasının deneme sürümü."><meta property="og:image" content="https://pullzy.github.io/demo/paylasim.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Pullzy</title><link rel="icon" href="assets/ruby-clasp.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="social.css?v=87"><link rel="stylesheet" href="atelier.css?v=87"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="studio.css?v=87"><link rel="stylesheet" href="support.css?v=87"><link rel="stylesheet" href="discovery.css"><link rel="stylesheet" href="trust.css?v=87"><link rel="stylesheet" href="spark.css?v=87"><link rel="stylesheet" href="flare.css?v=80"><link rel="stylesheet" href="refresh.css?v=87"><link rel="stylesheet" href="home.css">
+<script defer src="zipper.js?v=85"></script><script defer src="fire.js"></script><script defer src="cities.js"></script><script defer src="population.js?v=63"></script><script defer src="social-data.js?v=60"></script><script defer src="cast-bios.js?v=84"></script><script defer src="talk-threads.js?v=84"></script><script defer src="travel-core.js?v=86"></script><script defer src="cast-core.js?v=84"></script><script defer src="voices-core.js?v=87"></script><script defer src="voices-lines.js?v=87"></script><script defer src="app.js?v=87"></script><script defer src="social.js?v=87"></script><script defer src="voices.js?v=84"></script><script defer src="atelier.js?v=87"></script><script defer src="atlas-data.js"></script><script defer src="atlas.js?v=86"></script><script defer src="studio.js?v=87"></script><script defer src="connections.js?v=87"></script><script defer src="support-core.js?v=83"></script><script defer src="counsel-core.js?v=83"></script><script defer src="counsel.js?v=83"></script><script defer src="support.js?v=87"></script><script defer src="keepsake.js?v=87"></script><script defer src="discovery.js?v=87"></script><script defer src="trust.js?v=87"></script><script defer src="spark.js?v=87"></script><script defer src="flare.js?v=87"></script><script defer src="refresh.js?v=84"></script>
+<link rel="stylesheet" href="release.css?v=87"><script defer src="balloon-core.js?v=81"></script><script defer src="balloon.js?v=81"></script><script defer src="release.js?v=87"></script><script defer src="talk-core.js?v=84"></script><script defer src="invite-core.js?v=87"></script><script defer src="flirt-core.js?v=86"></script><script defer src="photo-chat.js?v=79"></script><script defer src="talk.js?v=87"></script><script defer src="travel-access.js?v=79"></script><script defer src="face.js?v=87"></script><script defer src="profile-controls.js?v=64"></script>
+<link rel="stylesheet" href="edition.css?v=87"><script defer src="pull-core.js?v=87"></script><script defer src="edition.js?v=87"></script>
+<link rel="stylesheet" href="refinement.css?v=87"><script defer src="refinement.js?v=75"></script>
+<link rel="stylesheet" href="cinematic.css?v=87"><script defer src="cinematic.js?v=87"></script>
+<link rel="stylesheet" href="comment-feedback.css?v=41">
+<link rel="stylesheet" href="depth.css?v=87"><script defer src="depth.js?v=32"></script>
+<link rel="stylesheet" href="studio-edition.css?v=87">
+<link rel="stylesheet" href="rack.css?v=82"><script defer src="rack-core.js?v=82"></script><script defer src="rack.js?v=85"></script><script defer src="pull.js?v=77"></script>
+<link rel="stylesheet" href="plan.css?v=72"><script defer src="plan-core.js?v=87"></script><script defer src="venue-core.js?v=87"></script><script defer src="qr-core.js?v=87"></script><script defer src="plan.js?v=87"></script>
+<link rel="stylesheet" href="match.css?v=87"><link rel="stylesheet" href="opening.css?v=78"><link rel="stylesheet" href="home-scene.css?v=78"><link rel="stylesheet" href="counsel.css?v=83"><link rel="stylesheet" href="talk.css?v=83"><link rel="stylesheet" href="photo-chat.css?v=79"><link rel="stylesheet" href="quick.css?v=87"><link rel="stylesheet" href="ready.css?v=79"><link rel="stylesheet" href="balance.css?v=84"><script defer src="match-core.js?v=75"></script><script defer src="match.js?v=85"></script>
+<script defer src="journey.js?v=87"></script>
+<script defer src="brand-core.js?v=78"></script><script defer src="entry-brand.js?v=78"></script><script defer src="moves.js?v=80"></script><script defer src="quick-core.js?v=87"></script><script defer src="quick.js?v=87"></script><script defer src="ready.js?v=79"></script><script defer src="credits.js?v=84"></script><link rel="stylesheet" href="scene.css?v=84"><script defer src="scene-core.js?v=84"></script><script defer src="scene.js?v=84"></script>
+<link rel="stylesheet" href="fit.css?v=87"><link rel="stylesheet" href="travel.css?v=86">
+<link rel="stylesheet" href="first.css?v=87"><link rel="stylesheet" href="venue.css?v=87"><script defer src="fit-core.js?v=85"></script><script defer src="fit.js?v=87"></script><script defer src="legal.js?v=87"></script><script defer src="first.js?v=87"></script><script defer src="venue.js?v=87"></script><script defer src="hello.js?v=87"></script>
+</head>
+<body class="entry-open">
+<div id="zip-portal-glow" aria-hidden="true"></div>
+<div class="shell">
+<header class="top">
+  <button class="wordmark" type="button" data-nav="home" aria-label="Pullzy, ana menü"><img src="assets/pullzy-wordmark.svg?v=66" alt="" width="2400" height="1050"></button>
+  <button type="button" id="premium-seal" class="premium-seal" data-premium-open data-aria="premiumOpen" aria-haspopup="dialog" hidden>
+    <img src="assets/ruby-clasp.svg" alt=""><span aria-hidden="true">Premium</span>
+  </button>
+  <button class="icon header-notice" id="notice-open" type="button" data-aria="noticeTitle" aria-haspopup="dialog"><i class="tab-mark mark-notice" aria-hidden="true"></i></button>
+</header>
+<div id="chat-top-notice" role="status" hidden></div>
+<main id="main">
+<section id="entry" aria-labelledby="entry-title" hidden>
+  <div class="entry-light" aria-hidden="true"></div>
+  <h1 id="entry-title" class="entry-brand" tabindex="-1" aria-label="Pullzy"><svg viewBox="96 -15 2400 1050" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="entry-halo-light"><stop stop-color="#ffe3cf" stop-opacity=".75"/><stop offset=".35" stop-color="#ff8f8c" stop-opacity=".34"/><stop offset="1" stop-color="#e85a7c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="entry-thread-ink" gradientUnits="userSpaceOnUse" x1="2077" y1="962" x2="1302" y2="742"><stop stop-color="#ffc9c4"/><stop offset=".5" stop-color="#ffdcb8"/><stop offset="1" stop-color="#fff3dd"/></linearGradient>
+      <linearGradient id="entry-gleam-light" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="entry-gleam-area"><rect x="1199" y="2" width="205" height="741"/></clipPath>
+      <linearGradient id="entry-rail-closed-ink" x2="100%" y2="0%">
+        <stop stop-color="#b96e78"/><stop offset=".35" stop-color="#ffe0bd"/>
+        <stop offset=".5" stop-color="#d59985"/><stop offset=".68" stop-color="#f7d3b5"/>
+        <stop offset="1" stop-color="#b96e78"/>
+      </linearGradient>
+      <pattern id="entry-rail-teeth" width="39" height="30" patternUnits="userSpaceOnUse" x="1282">
+        <rect width="39" height="30" fill="url(#entry-rail-closed-ink)"/>
+        <path d="M0 1h25m-11 14h25" fill="none" stroke="#884855" stroke-opacity=".52" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <use href="assets/pullzy-wordmark.svg?v=66#wordmark-letters"/>
+    <g fill="#f8dac8">
+      <path id="entry-brand-l" d="M1199 743 V51 L1272 2 H1282 V743Z"/>
+      <use href="#entry-brand-l" transform="translate(2603 0) scale(-1 1)"/>
+    </g>
+    <rect class="entry-brand-rail" x="1293.5" y="742" width="16" height="0" fill="url(#entry-rail-teeth)"/>
+    <g clip-path="url(#entry-gleam-area)"><rect class="entry-brand-gleam" x="1199" y="760" width="205" height="260" fill="url(#entry-gleam-light)"/></g>
+    <path class="entry-brand-thread" pathLength="1"/>
+    <circle class="entry-brand-halo" r="230" fill="url(#entry-halo-light)"/>
+    <use class="entry-brand-clasp" href="assets/pullzy-wordmark.svg?v=66#wordmark-clasp"/>
+    <use class="entry-brand-heart-flight" href="assets/pullzy-wordmark.svg?v=66#wordmark-y-heart" transform="translate(2077.5 962)"/>
+  </svg></h1>
+  <div id="entry-zip" class="entry-zip">
+    <span class="zip-inner-hearts" aria-hidden="true"><i>♡</i><i>♡</i></span><canvas id="entry-canvas" aria-hidden="true"></canvas><canvas id="entry-sparks" aria-hidden="true"></canvas>
+    <button id="entry-pull" type="button" data-aria="entryPull"></button>
+  </div>
+  <p class="entry-gesture"><span aria-hidden="true">↑</span><span data-text="entryPull"></span></p>
+</section>
+<section id="intro" class="intro-panel" aria-labelledby="intro-title" hidden>
+  <div class="first-scene" aria-hidden="true"><img src="assets/table-for-two.webp" alt="" width="1024" height="1400" decoding="async"></div>
+  <div class="intro-inner">
+    <h1 id="intro-title" tabindex="-1" data-text="firstTitle"></h1>
+    <ol class="first-steps">
+      <li><i class="first-zip" aria-hidden="true"></i><div><strong data-text="firstPull"></strong><span data-text="firstPullCopy"></span></div></li>
+      <li><i class="first-keys" aria-hidden="true"></i><div><strong data-text="firstPlan"></strong><span data-text="firstPlanCopy"></span></div></li>
+      <li><i class="first-code" aria-hidden="true"></i><div><strong data-text="firstTable"></strong><span data-text="firstTableCopy"></span></div></li>
+    </ol>
+    <button type="button" id="intro-next" class="primary" data-text="firstStart"></button>
+    <p class="first-note" data-text="firstNote"></p>
+  </div>
+</section>
+<section id="quick" aria-labelledby="quick-title" hidden>
+  <form class="quick-card" id="quick-form" novalidate>
+    <span class="quick-zip" aria-hidden="true"><img src="assets/ruby-clasp.svg" alt=""></span>
+    <div class="quick-fan" id="quick-fan" aria-hidden="true"></div>
+    <p class="quick-place"><span id="quick-count" role="status"></span> <button type="button" class="text-link" id="quick-near" data-text="quickNear" aria-haspopup="dialog"></button></p>
+    <h1 id="quick-title" tabindex="-1" data-text="quickTitle"></h1>
+    <p class="quick-lead" data-text="quickCopy"></p>
+    <div id="quick-fields">
+    <div class="quick-basics">
+      <label class="quick-self"><b id="quick-self" aria-hidden="true"></b><i aria-hidden="true">+</i><span class="sr-only" id="quick-photo-label"></span><input id="quick-photo" type="file" accept="image/*"></label>
+      <div><label for="quick-name" data-text="quickName"></label><input id="quick-name" maxlength="30" autocomplete="given-name"></div>
+      <div><label for="quick-age" data-text="quickAge"></label><div class="quick-age"><button type="button" id="quick-younger" data-aria="quickYounger">−</button><input id="quick-age" type="number" min="18" inputmode="numeric" aria-describedby="quick-error"><button type="button" id="quick-older" data-aria="quickOlder">+</button></div></div>
+    </div>
+    <div class="quick-group"><span id="quick-me-label" data-text="quickMe"></span><div class="quick-chips" id="quick-identity" role="group" aria-labelledby="quick-me-label"></div></div>
+    <div class="quick-group"><span id="quick-see-label" data-text="quickSee"></span><div class="quick-chips" id="quick-audience" role="group" aria-labelledby="quick-see-label"></div></div>
+    <div class="quick-group"><span id="quick-intent-label" data-text="quickIntent"></span><div class="quick-chips" id="quick-intent" role="group" aria-labelledby="quick-intent-label"></div></div>
+    <div class="quick-group"><span id="quick-interests-label"><span data-text="quickInterests"></span> <small data-text="quickUpTo"></small></span><div class="quick-chips" id="quick-interests" role="group" aria-labelledby="quick-interests-label"></div></div>
+    </div>
+    <p id="quick-error" role="alert"></p>
+    <div class="quick-actions"><button type="submit" class="primary" data-text="quickGo"></button><button type="button" class="secondary" id="quick-skip" data-text="quickSkip"></button></div>
+    <p class="quick-foot"><span data-text="quickAdult"></span> <button type="button" class="text-link" data-legal="terms" data-text="legalTerms"></button> · <button type="button" class="text-link" data-legal="privacy" data-text="legalPrivacy"></button></p>
+    <button type="button" class="quiet" id="quick-back" data-text="back"></button>
+  </form>
+</section>
+<section id="ready" class="intro-panel" aria-labelledby="ready-title" hidden>
+  <div class="ready-stage" id="ready-stage" aria-hidden="true"><i></i><i></i><canvas id="ready-lights"></canvas><div id="ready-ring"></div></div>
+  <div class="ready-scene">
+    <img class="ready-clasp" src="assets/ruby-clasp.svg" alt="">
+    <h1 id="ready-title" tabindex="-1" data-text="readyTitle"></h1>
+    <p data-text="readyCopy"></p><p id="ready-tonight"></p>
+    <div class="ready-moves" aria-hidden="true"><figure><img id="ready-like" src="assets/gifs/like-still.webp" alt=""><figcaption data-text="readyUp"></figcaption></figure><figure><img id="ready-pass" src="assets/gifs/pass-still.webp" alt=""><figcaption data-text="readyDown"></figcaption></figure></div>
+    <button type="button" class="primary" data-nav="deck"><i class="tab-mark mark-zip" aria-hidden="true"></i><span data-text="readyStart"></span></button>
+    <div class="ready-links">
+      <button type="button" class="quiet" id="ready-return" data-text="back"></button>
+      <button type="button" class="quiet" data-nav="home" data-text="home"></button>
+    </div>
+  </div>
+</section>
+<section id="home" aria-labelledby="hero-title" hidden>
+  <div class="hero">
+    <div class="hero-scene" aria-hidden="true"><div class="dine"><img src="assets/table-for-two.webp" alt="" width="1024" height="1400" decoding="async"><i class="dine-lamp" style="--x:90.8%;--y:7.1%;--s:46%;--d:-1.2s"></i><i class="dine-lamp" style="--x:22.2%;--y:19.1%;--s:17%;--d:-3.1s"></i><i class="dine-lamp" style="--x:6.4%;--y:26.2%;--s:8%;--d:-0.4s"></i><i class="dine-lamp" style="--x:9.6%;--y:27.7%;--s:8%;--d:-2.2s"></i><i class="dine-lamp" style="--x:23.0%;--y:30.9%;--s:9%;--d:-1.7s"></i><i class="dine-lamp" style="--x:32.7%;--y:23.2%;--s:11%;--d:-4s"></i><i class="dine-glow"></i><i class="dine-pool"></i><i class="dine-flame"></i><i class="dine-bubble" style="--x:35.74%;--d:-0.9s;--p:3.5s;--w:2px"></i><i class="dine-bubble" style="--x:35.16%;--d:-0.3s;--p:2.2s;--w:1px"></i><i class="dine-bubble" style="--x:34.57%;--d:-0.7s;--p:3.2s;--w:1px"></i><i class="dine-bubble" style="--x:35.35%;--d:-2.5s;--p:2.7s;--w:-2px"></i><i class="dine-bubble" style="--x:35.84%;--d:-2.4s;--p:2.5s;--w:1px"></i><i class="dine-bubble" style="--x:36.04%;--d:-1.9s;--p:3.5s;--w:1px"></i><i class="dine-bubble" style="--x:64.65%;--d:-2.5s;--p:2.8s;--w:2px"></i><i class="dine-bubble" style="--x:67.29%;--d:-0.7s;--p:2.6s;--w:1px"></i><i class="dine-bubble" style="--x:64.65%;--d:-2.8s;--p:3.7s;--w:1px"></i><i class="dine-bubble" style="--x:64.16%;--d:-2.7s;--p:3.2s;--w:1px"></i><i class="dine-bubble" style="--x:67.29%;--d:-0.6s;--p:3.0s;--w:1px"></i><i class="dine-bubble" style="--x:66.80%;--d:-1.4s;--p:2.6s;--w:1px"></i><i class="dine-glint" style="--x:33.5%;--y:33.6%;--d:-0.5s;--p:5.2s"></i><i class="dine-glint" style="--x:68.9%;--y:32.5%;--d:-3s;--p:6.1s"></i><i class="dine-glint" style="--x:45.1%;--y:42.9%;--d:-1.8s;--p:4.6s"></i><i class="dine-glint" style="--x:51.2%;--y:40.0%;--d:-4s;--p:7s"></i><i class="dine-glint" style="--x:25.0%;--y:45.0%;--d:-2.6s;--p:6.6s"></i><i class="dine-glint" style="--x:76.8%;--y:45.1%;--d:-0.9s;--p:5.8s"></i><i class="dine-glint" style="--x:79.9%;--y:28.9%;--d:-3.6s;--p:7.4s"></i><i class="dine-petal" style="--x:8%;--d:-1s;--p:13s;--w:160%"></i><i class="dine-petal" style="--x:19%;--d:-7s;--p:16s;--w:240%"></i><i class="dine-petal" style="--x:30%;--d:-11s;--p:15s;--w:-120%"></i><i class="dine-petal" style="--x:12%;--d:-14s;--p:18s;--w:320%"></i></div></div><div class="hero-depth-frame" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="hero-title" tabindex="-1"><span data-text="heading1">Bazen bir</span><br><em data-text="heading2">kıvılcım yeter.</em></h1>
+      <p data-text="intro">Fermuarı çek, eşleş, aynı masada karar kılın. İndirim çift olarak sizin.</p>
+    <div class="hero-actions hero-center-action"><button type="button" class="primary" data-nav="ready"><i class="tab-mark mark-zip" aria-hidden="true"></i><span data-text="start"></span></button><button type="button" class="secondary" data-nav="tables"><i class="tab-mark mark-table" aria-hidden="true"></i><span data-text="homeTables"></span></button></div>
+    </div>
+  </div>
+  <div class="home-help"><button type="button" class="quiet" id="how" data-text="how">Nasıl çalışır?</button></div>
+</section>
+<section id="setup" class="setup" aria-labelledby="setup-title" hidden>
+  <div class="setup-art" aria-hidden="true">
+    <span class="setup-art-warmth"></span>
+    <i class="setup-art-ember" style="--x:55%;--y:73%;--drift:-20px;--delay:-1.2s;--pace:5.5s"></i>
+    <i class="setup-art-ember" style="--x:63%;--y:65%;--drift:13px;--delay:-4.1s;--pace:6.4s"></i>
+    <i class="setup-art-ember" style="--x:65%;--y:79%;--drift:27px;--delay:-3.2s;--pace:5.6s"></i>
+    <i class="setup-art-ember" style="--x:72%;--y:62%;--drift:21px;--delay:-2.8s;--pace:7.3s"></i>
+    <i class="setup-art-ember" style="--x:49%;--y:71%;--drift:-26px;--delay:-.6s;--pace:7s"></i>
+    <i class="setup-art-ember" style="--x:58%;--y:56%;--drift:14px;--delay:-3.5s;--pace:6.7s"></i>
+    <i class="setup-art-heart" style="--x:56%;--y:68%;--drift:-29px;--delay:-2.2s;--pace:8.5s">♡</i>
+    <i class="setup-art-heart" style="--x:66%;--y:76%;--drift:20px;--delay:-6.4s;--pace:9.4s">♥</i>
+  </div>
+  <div class="setup-panel">
+    <div class="eyebrow"><i></i><span id="setup-step"></span></div>
+    <div class="setup-progress" id="setup-progress" aria-hidden="true"></div>
+    <h1 id="setup-title" tabindex="-1"></h1>
+    <div id="profile-edit-tabs" class="profile-edit-tabs" role="group" data-aria="editProfile" hidden>
+      <button type="button" class="secondary" data-edit-step="0" data-text="editBasics"></button>
+      <button type="button" class="secondary" data-edit-step="1" data-text="editPreferences"></button>
+      <button type="button" class="secondary" data-edit-step="2" data-text="editInterests"></button>
+    </div>
+    <form id="setup-form" autocomplete="off" novalidate>
+      <div class="setup-page" data-page="0" hidden>
+        <p data-text="setupIntro"></p>
+        <div class="setup-fields">
+          <label><span data-text="aliasLabel"></span><input id="setup-name" maxlength="32" autocomplete="off"></label>
+          <label><span data-text="age"></span><input id="setup-age" type="number" min="18" max="99" inputmode="numeric"></label>
+        </div>
+        <div class="setup-group"><span data-text="identity"></span><div class="choice-grid small" id="setup-identity"></div></div>
+        <fieldset class="setup-photo-panel">
+          <legend data-text="setupPhotos"></legend>
+          <p data-text="setupPhotosHint"></p>
+          <div class="setup-photos" id="setup-photos"></div>
+          <div class="setup-photo-actions">
+            <button class="secondary" id="setup-photo-add" type="button" data-text="setupPhotoAdd"></button>
+            <button class="secondary" id="setup-camera-open" type="button" data-text="setupCameraOpen" aria-haspopup="dialog"></button>
+          </div>
+          <input id="setup-photo-upload" type="file" accept="image/*" multiple hidden>
+          <input id="setup-camera-file" type="file" accept="image/*" capture="user" hidden>
+          <small id="setup-photo-status" role="status"></small>
+        </fieldset>
+        <div class="profile-meters">
+          <fieldset class="measure-card">
+            <legend data-text="profileHeight"></legend>
+            <div class="measure-head"><output id="setup-height-value" for="setup-height"></output><button type="button" id="setup-height-clear" class="quiet" data-text="measureClear"></button></div>
+            <input type="range" id="setup-height" min="120" max="230" value="170" data-aria="profileHeight">
+          </fieldset>
+          <fieldset class="measure-card">
+            <legend data-text="profileBody"></legend><output id="setup-body-value" for="setup-body"></output>
+            <input type="range" id="setup-body" min="0" max="4" value="0" data-aria="profileBody">
+            <div class="measure-ticks" data-measure-ticks="setup-body"></div>
+          </fieldset>
+        </div>
+        <label class="setup-bio"><span data-text="shortBio"></span><input id="setup-bio" maxlength="140"></label>
+        <details class="profile-form-details" id="setup-details">
+          <summary data-text="profileMore"></summary>
+          <div class="discovery-fields">
+            <label id="locked-photo-field" hidden><span data-text="lockedPhotoAdd"></span><input id="locked-photo-upload" type="file" accept="image/jpeg,image/png,image/webp"><small id="locked-photo-upload-status" role="status"></small></label>
+            <label><span data-text="profileWork"></span><input id="setup-work" maxlength="55"></label>
+            <fieldset class="social-editor"><legend data-text="socialTitle"></legend><p data-text="socialHelp"></p>
+              <label>Instagram<input id="social-instagram" type="text" maxlength="170" autocomplete="off" spellcheck="false"></label>
+              <label>X<input id="social-x" type="text" maxlength="170" autocomplete="off" spellcheck="false"></label>
+              <label>Facebook<input id="social-facebook" type="text" maxlength="170" autocomplete="off" spellcheck="false"></label>
+            </fieldset>
+            <label><span data-text="profileFirstDate"></span><select id="setup-first-date"></select></label>
+            <div class="discovery-columns">
+              <label><span data-text="profileLanguage"></span><select id="setup-language-one"></select></label>
+              <label><span data-text="profileSecondLanguage"></span><select id="setup-language-two"></select></label>
+            </div>
+            <label><span data-text="profilePrompt"></span><select id="setup-prompt"></select></label>
+            <label><span data-text="profilePromptAnswer"></span><textarea id="setup-prompt-answer" rows="2" maxlength="180"></textarea></label>
+          </div>
+        </details>
+      </div>
+      <div class="setup-page" data-page="1" hidden>
+        <p data-text="setupIntentHelp"></p>
+        <div class="setup-group"><span data-text="showMe"></span><div class="choice-grid small" id="setup-audience"></div></div>
+        <div class="choice-grid" id="setup-intent"></div>
+        <button type="button" id="setup-filter-preferences" class="secondary" data-text="discoveryFilters" aria-haspopup="dialog"></button>
+      </div>
+      <div class="setup-page" data-page="2" hidden>
+        <p data-text="setupStyleHelp"></p>
+        <div class="choice-grid" id="setup-interests"></div>
+        <label class="setup-storage"><input id="setup-remember" type="checkbox" autocomplete="off" aria-describedby="setup-remember-copy">
+          <span><strong data-text="setupRemember"></strong><small id="setup-remember-copy" data-text="setupRememberCopy"></small></span>
+        </label>
+      </div>
+      <p id="setup-error" class="form-error" role="alert"></p>
+      <div class="setup-actions"><button type="button" id="setup-back" class="secondary" data-text="back"></button><button type="submit" id="setup-next" class="primary"></button></div>
+    </form>
+  </div>
+</section>
+<section id="deck" class="deck" aria-labelledby="deck-title" hidden>
+  <div class="deck-layout">
+    <div class="deck-copy">
+      <div class="eyebrow"><i></i><span data-text="deckLabel">KEŞFET</span></div>
+      <h1 id="deck-title" tabindex="-1"><span data-text="deckTitleOne">İlk hareket</span><br><em data-text="deckTitleTwo">sende.</em></h1>
+      <p data-text="deckDescription">İlgini çeken birine kıvılcım göndermek için metal sapı yukarı çek. Karşılıklıysa gerisini ateş söyler.</p>
+      <div class="deck-key"><i aria-hidden="true">↟</i><span data-text="gesture">Yukarı çek ve bırak</span></div>
+    </div>
+    <div class="profile-stage">
+      <div class="rating-tools" id="rating-tools" hidden>
+        <button class="quiet" type="button" id="rating-board-open" data-text="ratingTop" aria-haspopup="dialog"></button>
+      </div>
+
+      <div class="deck-tools">
+        <button type="button" class="city-button" data-nav="travel" id="deck-city"><span aria-hidden="true">◎</span><span id="selected-city"></span><small data-text="changeCity">Şehir değiştir</small></button>
+        <button type="button" class="secondary discovery-filter-button" id="discovery-filter" aria-haspopup="dialog"><i aria-hidden="true"></i><span data-text="discoveryFilters"></span><b id="discovery-filter-count" hidden></b></button>
+        <button type="button" class="secondary" id="deck-more-open" data-aria="moreTitle" aria-haspopup="dialog"><i class="more-dots" aria-hidden="true"></i><span class="count-dot" id="reserve-count" hidden></span></button>
+      </div>
+      <div class="portrait-display">
+      <article class="profile" id="profile">
+        <div id="rack">
+          <div class="rack-drape" aria-hidden="true"></div><div class="rack-beam" aria-hidden="true"></div>
+          <svg class="rack-ring is-far" aria-hidden="true">
+            <defs>
+              <linearGradient id="rack-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8705a"/><stop offset=".3" stop-color="#ffe9d0"/><stop offset=".52" stop-color="#d99a78"/><stop offset=".74" stop-color="#fff3e2"/><stop offset="1" stop-color="#b57861"/></linearGradient>
+              <linearGradient id="rack-ruby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9fae"/><stop offset=".45" stop-color="#c22a4c"/><stop offset="1" stop-color="#5c0c22"/></linearGradient>
+              <linearGradient id="rack-light"><stop stop-color="#7c4038"/><stop offset=".22" stop-color="#d39a7f"/><stop offset=".4" stop-color="#ffe3c8"/><stop offset=".52" stop-color="#e9b697"/><stop offset=".68" stop-color="#ffdcc0"/><stop offset=".84" stop-color="#c78a70"/><stop offset="1" stop-color="#6f362f"/></linearGradient>
+              <linearGradient id="rack-velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8405c"/><stop offset=".35" stop-color="#6e1f38"/><stop offset="1" stop-color="#2f0a18"/></linearGradient>
+            </defs>
+            <path class="rack-tube is-edge"/><path class="rack-tube"/><path class="rack-tube is-shine"/>
+          </svg>
+          <svg class="rack-ring is-near" aria-hidden="true"><path class="rack-halo"/><path class="rack-tube is-edge"/><path class="rack-tube"/><path class="rack-tube is-shine"/><path id="rack-glint" pathLength="100"/></svg>
+        </div>
+        <div class="profile-pull-hearts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="profile-top"><div class="profile-state"><span id="profile-location"></span><span id="profile-presence" hidden></span></div><button type="button" id="photo-step" hidden></button><span data-text="botLabel"></span></div>
+        <div id="rack-hint" aria-hidden="true" hidden></div>
+        <div class="profile-details"><h2 id="profile-name"></h2><button type="button" id="view-profile" class="quiet" data-text="viewProfile"></button><p id="profile-bio"></p><div class="tags" id="profile-tags"></div><div class="bot-invite" id="bot-invite"></div><div class="profile-notes" id="profile-notes"><p class="common-ground-chip" id="common-ground-chip" hidden></p><div class="comment-action-row"><button type="button" class="quiet love-note-button" id="comment-open" data-aria="leaveNote" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="m3 7 6 5m12-5-6 5"/><path class="envelope-seal" d="M12 16.4 9.3 14a1.7 1.7 0 0 1 2.7-2 1.7 1.7 0 0 1 2.7 2Z"/></svg><span id="comment-action-label" data-text="leaveNote"></span></button></div></div></div>
+        <span id="profile-return" class="profile-return" data-text="returningHeart" hidden></span><div class="zipper-wrap" id="zipper-wrap">
+          <div class="zipper-fabric" aria-hidden="true"></div><span class="zip-inner-hearts" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M10.7 5.7a5.5 5.5 0 0 0-8 7.5l8.5 8.1 1.3-5.8-3.6-2.8 3.3-4.5Zm2.1 15.7 8.5-8.2a5.5 5.5 0 0 0-8.2-7.5l1.3 2.5-2.9 4.1 3.3 2.7Z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M10.7 5.7a5.5 5.5 0 0 0-8 7.5l8.5 8.1 1.3-5.8-3.6-2.8 3.3-4.5Zm2.1 15.7 8.5-8.2a5.5 5.5 0 0 0-8.2-7.5l1.3 2.5-2.9 4.1 3.3 2.7Z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M10.7 5.7a5.5 5.5 0 0 0-8 7.5l8.5 8.1 1.3-5.8-3.6-2.8 3.3-4.5Zm2.1 15.7 8.5-8.2a5.5 5.5 0 0 0-8.2-7.5l1.3 2.5-2.9 4.1 3.3 2.7Z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M10.7 5.7a5.5 5.5 0 0 0-8 7.5l8.5 8.1 1.3-5.8-3.6-2.8 3.3-4.5Zm2.1 15.7 8.5-8.2a5.5 5.5 0 0 0-8.2-7.5l1.3 2.5-2.9 4.1 3.3 2.7Z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M10.7 5.7a5.5 5.5 0 0 0-8 7.5l8.5 8.1 1.3-5.8-3.6-2.8 3.3-4.5Zm2.1 15.7 8.5-8.2a5.5 5.5 0 0 0-8.2-7.5l1.3 2.5-2.9 4.1 3.3 2.7Z" fill="currentColor"/></svg></i></span>
+          <canvas id="zipper-canvas" aria-hidden="true"></canvas>
+          <div class="rating-projection" id="rating-projection" hidden aria-hidden="true"><div class="rating-window"><div id="rating-wheel"></div></div><output id="rating-value"></output></div>
+          <button class="zipper-hit" id="zipper-hit" type="button" aria-label="Fermuarı çek ve kıvılcım gönder"></button>
+          <div id="pull-coach" aria-hidden="true" hidden><span class="coach-up" data-text="coachUp"></span><span class="coach-down" data-text="coachDown"></span></div><span class="zip-aura" aria-hidden="true"></span><span class="deck-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+      </div>
+      <p id="comment-feedback" role="status" hidden></p>
+      <button type="button" id="zip-repair" class="atelier-button repair" hidden><i aria-hidden="true">⟲</i><span data-text="undoPass"></span></button>
+      <div class="profile-actions deck-dock" id="profile-actions">
+        <button type="button" class="secondary" id="pass"><b aria-hidden="true">↪</b><span data-text="dislikeAction">Geç</span></button>
+        <button type="button" class="secondary hold" id="hold"><i class="stitch-icon" aria-hidden="true"></i><span id="hold-label" data-text="hold">İlmeğe Al</span></button>
+        <button type="button" class="secondary spark" id="spark"><b aria-hidden="true">♥</b><span data-text="likeAction">Beğen</span></button>
+      </div>
+      <p id="spotlight-status" class="spotlight-status" role="status" hidden></p>
+      <div class="deck-empty" id="deck-empty" hidden><span aria-hidden="true">✧</span><h2 data-text="emptyTitle">Şimdilik bu kadar.</h2><p data-text="emptyText">Yeni profiller için başka bir rota seçebilirsin.</p><button class="secondary" type="button" data-nav="inbox" data-text="inbox">Eşleşmeler</button></div>
+      <aside class="missed-spark" id="missed-spark" hidden>
+        <strong role="status" data-text="missedSpark"></strong>
+        <button type="button" class="secondary" id="missed-undo" data-text="undoPass"></button>
+        <button type="button" class="secondary" id="missed-hold" data-text="hold"></button>
+      </aside>
+      <p class="live" id="deck-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<section id="reserve" class="story" aria-labelledby="reserve-title" hidden>
+  <div class="story-art" aria-hidden="true"></div><div class="story-card">
+    <div class="eyebrow"><i></i><span data-text="reserveLabel"></span></div><h1 id="reserve-title" tabindex="-1" data-text="reserve"></h1>
+    <p data-text="reserveHelp"></p>
+    <div class="reserve-overview" id="reserve-overview" hidden><span id="reserve-waiting"></span><span id="reserve-ready"></span></div>
+    <p id="reserve-status" role="status"></p><div id="reserve-list"></div>
+  </div>
+</section>
+<section id="travel" class="travel" aria-labelledby="travel-title" hidden>
+  <div class="travel-copy">
+    <div class="eyebrow"><i></i><span data-text="travelMode">ÜCRETSİZ SEYAHAT MODU</span></div>
+    <h1 id="travel-title" tabindex="-1"><span data-text="travelHeading">Bir şehir seç.</span> <em data-text="travelAccent">Ufku değiştir.</em></h1>
+    <p data-text="travelLead">Konum izni gerekmeden dünyanın her yerinde keşfe çık. Şehir değiştirmek her zaman ücretsiz.</p>
+    <div class="hub-switch travel-switch"><button class="secondary" type="button" data-travel-view="globe" aria-pressed="true" data-text="travelGlobe"></button><button class="secondary" type="button" data-travel-view="cities" aria-pressed="false" data-text="travelCities"></button></div>
+  </div>
+  <div class="travel-panel travel-atlas">
+    <div class="atlas-globe">
+      <canvas id="atlas-world" tabindex="0" role="img" data-aria="atlasHelp"></canvas>
+      <div class="atlas-zoom"><button type="button" class="icon" id="atlas-in" data-aria="zoomIn">+</button><button type="button" class="icon" id="atlas-out" data-aria="zoomOut">−</button></div>
+      <button type="button" class="icon" id="atlas-reset" data-aria="atlasReset">◎</button>
+      <button type="button" id="atlas-scope" hidden></button>
+    </div>
+    <ul id="atlas-near" data-aria="atlasNear"></ul>
+    <div class="atlas-toolbar">
+      <label for="atlas-country-search" data-text="citySearch"></label>
+      <input id="atlas-country-search" type="search" autocomplete="off" enterkeyhint="search" maxlength="90">
+      <ul id="atlas-country-results" hidden></ul>
+    </div>
+    <p id="atlas-flight-status" role="status" hidden></p>
+  </div>
+  <div class="travel-panel travel-cities">
+    <label for="city-search" data-text="citySearch">Şehir veya ülke ara</label>
+    <input id="city-search" type="search" autocomplete="off" enterkeyhint="search" maxlength="90">
+    <div class="city-head"><div id="city-heading" class="eyebrow"></div><button type="button" id="city-scope-clear" data-text="placeWorld" hidden></button></div>
+    <ul id="city-results"></ul>
+    <p id="city-results-empty" data-text="cityNoResults" hidden></p>
+    <div class="travel-access"><p data-text="travelRules"></p></div>
+    <p class="travel-source"><span data-text="citySource">Şehir verileri</span> <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  </div>
+  <div id="atlas-destination">
+    <p role="status"><small id="atlas-destination-note"></small><strong id="atlas-destination-name"></strong></p>
+    <button type="button" class="primary" id="atlas-confirm" data-text="deck" aria-describedby="atlas-destination-name"></button>
+  </div>
+</section>
+<section id="tables" class="story" aria-labelledby="tables-title" hidden>
+  <div class="story-card">
+    <header class="tables-head"><h1 id="tables-title" tabindex="-1" data-text="tbTitle"></h1><button type="button" class="secondary" data-nav="travel" id="tables-city"></button></header>
+    <p class="tables-lead" data-text="tbLead"></p>
+    <div id="tables-next" hidden></div>
+    <div id="tables-list"></div>
+    <button type="button" class="quiet" id="tables-owner" data-text="tbOwner" aria-haspopup="dialog"></button>
+  </div>
+</section>
+<section id="cinema" class="cinematic" aria-labelledby="match-title" hidden>
+  <div class="cinema-image" aria-hidden="true"></div><div class="cinema-ignition" aria-hidden="true"></div><div id="match-flares" aria-hidden="true"></div><canvas id="match-fire" aria-hidden="true"></canvas><div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="match-stage" id="match-stage"></div>
+  <div class="cinema-copy" id="match-copy">
+    <div class="eyebrow"><i></i><span data-text="matchLabel">KARŞILIKLI EŞLEŞME</span></div>
+    <h1 id="match-title" tabindex="-1" data-text="matchTitle">Ateş yandı.</h1><p id="match-message"></p>
+    <div class="match-actions">
+      <button type="button" id="match-chat" class="primary" aria-describedby="match-title match-message" data-text="openChat"></button>
+      <button type="button" id="match-table" class="secondary" data-text="dkStart"></button>
+      <button type="button" id="begin-questions" class="quiet" data-text="optionalQuestions"></button>
+    </div>
+    <button type="button" class="quiet keep-zipping" data-nav="deck" data-text="keepZipping"></button>
+  </div>
+  <button type="button" class="match-skip" id="match-skip" hidden><span data-text="matchSkip"></span></button>
+</section>
+<section id="questions" class="story" aria-labelledby="question-title" hidden>
+  <div class="story-card">
+    <div class="eyebrow"><i></i><span id="question-counter"></span></div><div id="question-progress" aria-hidden="true"></div>
+    <h1 id="question-title" tabindex="-1"></h1><p data-text="optionalQuestionHelp"></p>
+    <form id="question-form"><label class="sr-only" for="answer" data-text="answer">Senin cevabın</label><textarea id="answer" rows="4" maxlength="500" required></textarea><div class="question-actions"><button type="submit" class="primary" id="question-next"></button><button type="button" id="question-chat" class="secondary" data-text="openChat"></button></div></form>
+  </div>
+</section>
+<section id="chat" class="story" aria-labelledby="chat-title" hidden>
+  <div class="story-card">
+    <header class="chat-header">
+      <button type="button" class="icon chat-back" data-nav="conversations" data-aria="backChats">‹</button>
+      <button type="button" class="open-person" id="chat-profile" data-aria="viewProfile" aria-haspopup="dialog"><img id="chat-avatar" alt=""></button>
+      <div><h1 id="chat-title" tabindex="-1"><button type="button" class="open-person" id="chat-name" aria-haspopup="dialog"></button></h1><div class="chat-heading-meta"><small data-text="botLabel"></small><span id="chat-mood" class="chat-mood" hidden></span><span id="chat-typing" role="status" hidden><em></em><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div></div>
+      <button type="button" class="icon" id="chat-menu-open" data-aria="chatOptions" aria-haspopup="dialog"><i aria-hidden="true"></i></button>
+    </header>
+    <button type="button" id="plan-strip" class="plan-strip" aria-haspopup="dialog" hidden><span class="plan-keys" aria-hidden="true"><svg class="key-me" viewBox="0 0 19 31" aria-hidden="true"><circle cx="9.5" cy="7.5" r="5.5"/><path d="M9.5 13v15M9.5 22h4.5M9.5 27.5h5.5"/></svg><svg class="key-them" viewBox="0 0 19 31" aria-hidden="true"><circle cx="9.5" cy="7.5" r="5.5"/><path d="M9.5 13v15M9.5 22h4.5M9.5 27.5h5.5"/></svg></span><span><strong id="plan-strip-title"></strong><small id="plan-strip-sub"></small></span><i aria-hidden="true"></i></button>
+    <div id="chat-log" role="log" aria-live="polite" tabindex="0" data-aria="chatHistory"></div>
+    <section id="chat-locked" class="premium-banner" aria-labelledby="chat-locked-title" hidden>
+      <img src="assets/ruby-clasp.svg" alt="">
+      <div><h2 id="chat-locked-title" data-text="chatLockedTitle"></h2><p data-text="chatLockedCopy"></p></div>
+      <button type="button" class="primary" data-premium-open data-text="premiumOpen"></button>
+    </section>
+    <section id="chat-face" aria-labelledby="chat-face-title" hidden>
+      <div id="chat-face-bubbles" aria-hidden="true"></div>
+      <h2 id="chat-face-title"></h2><p id="chat-face-copy"></p>
+      <button type="button" class="primary" id="chat-face-open" data-text="fcOpen" aria-haspopup="dialog"></button>
+    </section>
+    <div id="chat-compose">
+    <div id="chat-quick" class="chat-quick" role="group" data-aria="chatQuick" hidden></div>
+    <div id="chat-reply" class="chat-reply" hidden><span id="chat-reply-label"></span><button class="icon" type="button" id="chat-reply-cancel" data-aria="close">×</button></div>
+    <form id="chat-form"><label class="sr-only" for="message" data-text="message">Mesajın</label><input id="message" type="text" maxlength="500" required><button id="chat-gif" class="icon" type="button" data-aria="gifOpen" aria-haspopup="dialog">GIF</button><button id="chat-photo" class="icon" type="button" data-aria="photoOpenMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h3.4L9 5.8h6l1.6 2.4H20a1 1 0 0 1 1 1v8.6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button class="primary" type="submit"><span data-text="send">Gönder</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5M5.8 11 12 4.8 18.2 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+    <div class="chat-dock" role="group" data-aria="chatTools">
+      <button type="button" class="splash-button" id="chat-splash"><img src="assets/heart-balloon.webp" alt=""><span data-text="waterBalloon"></span></button>
+      <button type="button" class="keepsake-button" id="keepsake-pick"><img src="assets/love-letter.svg" alt=""><span data-text="keepsake"></span></button>
+      <button type="button" id="nudge"><i aria-hidden="true">≋</i><span id="nudge-label"></span></button>
+      <button type="button" class="coach-link" data-support-match><i class="tab-mark mark-support" aria-hidden="true"></i><span data-text="supportNav"></span></button>
+    </div>
+    </div>
+  </div>
+</section>
+<section id="conversations" class="story connection-screen" aria-labelledby="conversations-title" hidden>
+  <div class="story-card">
+    <h1 id="conversations-title" tabindex="-1" data-text="connectionHub"></h1>
+    <div class="hub-switch" aria-label="Pullzy"><button class="secondary" type="button" data-nav="inbox"><span data-text="inbox"></span><b class="hub-count" data-hub-count="inbox"></b></button><button class="secondary" type="button" data-nav="conversations" aria-current="page"><span data-text="conversations"></span><b class="hub-count" data-hub-count="conversations"></b></button><button class="secondary" type="button" data-hub-hearts><span data-text="heartsTab"></span><b class="hub-count" data-hub-count="hearts"></b></button></div>
+    <div id="conversation-list" class="match-list"></div>
+    <div class="not-yet" id="conversation-new" hidden><h2 data-text="notYet"></h2><div class="table-faces"></div></div>
+    <button type="button" class="secondary" id="conversation-matches" data-nav="inbox" data-text="inbox"></button>
+  </div>
+</section>
+<section id="inbox" class="story connection-screen" aria-labelledby="inbox-title" hidden>
+  <div class="story-card">
+    <div class="eyebrow"><i></i><span data-text="inboxLabel">KARŞILIKLI KIVILCIMLAR</span></div><h1 id="inbox-title" tabindex="-1" data-text="connectionHub"></h1>
+    <div class="hub-switch" aria-label="Pullzy"><button class="secondary" type="button" data-nav="inbox" aria-current="page"><span data-text="inbox"></span><b class="hub-count" data-hub-count="inbox"></b></button><button class="secondary" type="button" data-nav="conversations"><span data-text="conversations"></span><b class="hub-count" data-hub-count="conversations"></b></button><button class="secondary" type="button" data-hub-hearts><span data-text="heartsTab"></span><b class="hub-count" data-hub-count="hearts"></b></button></div>
+    <h2 class="match-list-title" data-text="mutualTitle"></h2><div id="inbox-list" class="match-list"></div><section class="incoming-panel" aria-labelledby="incoming-title"><h2 id="incoming-title"><span aria-hidden="true">♥</span> <span data-text="incomingTitle"></span></h2><p class="peek-balance" id="peek-balance"></p><div id="incoming-likes"></div></section>
+  </div>
+</section>
+<section id="profile-page" class="story" aria-labelledby="profile-page-title" hidden>
+  <div class="story-card">
+    <h1 id="profile-page-title" tabindex="-1" data-text="profileNav"></h1>
+    <button type="button" id="profile-avatar-button" class="own-card" data-aria="ownGalleryPreview" aria-haspopup="dialog">
+      <img id="profile-avatar" alt="" hidden><span id="profile-monogram" aria-hidden="true">P</span>
+      <span class="own-words"><strong id="profile-summary"></strong><span id="profile-page-bio"></span><span class="tags" id="own-tags"></span></span>
+      <small class="own-label" data-text="ownCardLabel"></small>
+    </button>
+    <p id="profile-trust-status"></p>
+    <div class="profile-page-actions">
+      <button type="button" id="my-profile" class="primary" data-text="editProfile"></button>
+      <button type="button" class="secondary" id="hello-open" data-text="heTitle" aria-haspopup="dialog"></button>
+      <button type="button" id="face-open" class="secondary" aria-haspopup="dialog"></button>
+      <button type="button" class="secondary" data-nav="support" data-text="supportNav"></button>
+      <button type="button" id="settings-open" class="secondary" data-text="settings" aria-haspopup="dialog"></button>
+    </div>
+  </div>
+</section>
+<section id="support" class="story support-room" aria-labelledby="support-title" hidden>
+  <div class="story-card">
+    <h1 id="support-title" tabindex="-1" data-text="supportTitle"></h1>
+    <div id="support-home">
+      <p data-text="supportIntro"></p>
+      <div id="support-about" hidden>
+        <h2 id="support-about-title" data-text="aboutLabel"></h2>
+        <div id="support-faces" role="group" aria-labelledby="support-about-title"></div>
+      </div>
+      <div id="support-pact" class="coach-card" hidden><small></small><p></p><div class="coach-pact-actions"><button type="button" class="secondary" id="pact-good" data-text="pactGood"></button><button type="button" class="secondary" id="pact-change" data-text="pactChange"></button></div></div>
+      <h2 id="support-situations-title" data-text="situationLabel"></h2>
+      <div id="support-situations" role="group" aria-labelledby="support-situations-title"></div>
+      <button type="button" id="support-together" hidden><strong></strong><small data-text="togetherHint"></small></button>
+      <button type="button" class="secondary" id="support-book" data-text="supportBook" aria-expanded="false" aria-controls="support-intake"></button>
+    <form id="support-intake" class="support-form" hidden>
+      <label><span data-text="supportMode"></span><select id="support-mode"><option value="solo" data-text="soloSupport"></option><option value="couple" data-text="coupleSupport"></option></select></label>
+      <label id="support-partner-wrap" hidden><span data-text="supportPartner"></span><select id="support-partner"></select></label>
+      <p id="support-consent" role="status" hidden></p>
+      <button type="button" id="support-invite" class="secondary" data-text="supportInvite" hidden></button>
+      <label><span data-text="supportTopic"></span><select id="support-topic"><option value="communication" data-text="topicTalk"></option><option value="trust" data-text="topicTrust"></option><option value="boundaries" data-text="topicBounds"></option><option value="first" data-text="topicFirst"></option><option value="conflict" data-text="topicConflict"></option></select></label>
+      <div id="support-slot" class="support-form">
+        <label><span data-text="supportDay"></span><input type="date" id="support-date"></label>
+        <label><span data-text="supportTime"></span><input type="time" id="support-time"></label>
+        <label><span data-text="supportChannel"></span><select id="support-channel"><option value="text" data-text="supportText"></option><option value="video" data-text="supportVideo"></option></select></label>
+      </div>
+      <button type="submit" class="primary" id="support-submit"></button>
+      <p id="support-status" role="status"></p>
+    </form>
+    <div id="support-appointments"></div>
+    </div>
+    <div id="coach-room" hidden>
+      <div class="coach-head"><button type="button" class="icon" id="coach-back" data-aria="coachTopics">‹</button><h2 id="coach-title"></h2></div>
+      <p id="coach-engine" role="status"></p>
+      <div id="coach-pending" hidden><span></span><button type="button" class="secondary"></button></div>
+      <div id="coach-log" role="log" aria-live="polite" tabindex="0"></div>
+      <div id="coach-choices" class="chat-quick" role="group" data-aria="coachStep" hidden></div>
+      <form id="coach-form" class="support-compose"><label class="sr-only" for="coach-message" data-text="message"></label><input id="coach-message" maxlength="500" required><button type="submit" class="primary" data-text="send"></button></form>
+    </div>
+    <div id="support-camera" hidden>
+      <h2 data-text="cameraPreview"></h2><p data-text="cameraNote"></p>
+      <video id="support-video" autoplay muted playsinline></video>
+      <button type="button" class="secondary" id="camera-toggle" data-text="cameraToggle"></button>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Pullzy">
+  <button type="button" data-nav="deck"><i class="tab-mark mark-zip" aria-hidden="true"></i><span data-text="deck"></span></button>
+  <button type="button" data-nav="travel"><i class="tab-mark mark-orbit" aria-hidden="true"></i><span data-text="travel"></span></button>
+  <button type="button" data-nav="tables"><i class="tab-mark mark-table" aria-hidden="true"></i><span data-text="tbNav"></span></button>
+  <button type="button" data-nav="inbox"><i class="tab-mark mark-connections" aria-hidden="true"></i><span data-text="connectionNav"></span><b id="connection-alert" data-aria="connectionNotice" hidden>♥</b></button>
+  <button type="button" data-nav="profile-page"><i class="tab-mark mark-profile" aria-hidden="true"></i><span data-text="profileNav"></span></button>
+</nav>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <form method="dialog"><button class="icon close" data-aria="close" aria-label="Kapat" value="close">×</button></form>
+  <div class="eyebrow"><i></i>PULLZY</div><h2 id="help-title" data-text="how">Nasıl çalışır?</h2>
+  <div class="tour" id="help-tour"><section class="tour-page"><ol><li data-text="helpOne"></li><li data-text="helpTwo"></li><li data-text="helpThree"></li></ol></section><section class="tour-page"><article><i aria-hidden="true">✦</i><h3 data-text="strengthSupport"></h3><p data-text="strengthSupportCopy"></p><button type="button" class="secondary" data-nav="support" data-text="supportNav"></button></article><article><i aria-hidden="true">◎</i><h3 data-text="strengthAtlas"></h3><p data-text="strengthAtlasCopy"></p><button type="button" class="secondary" data-nav="travel" data-text="travel"></button></article></section><section class="tour-page"><article><i aria-hidden="true">♡</i><h3 data-text="strengthPhoto"></h3><p data-text="strengthPhotoCopy"></p></article><article><i aria-hidden="true">≈</i><h3 data-text="strengthPlay"></h3><p data-text="strengthPlayCopy"></p></article></section><section class="tour-page"><article><i aria-hidden="true">⟲</i><h3 data-text="strengthUndo"></h3><p data-text="strengthUndoCopy"></p></article><article><i aria-hidden="true">✧</i><h3 data-text="strengthPrivate"></h3><p data-text="strengthPrivateCopy"></p></article></section></div>
+  <button type="button" class="primary" id="help-start"><span data-text="start">Keşfetmeye başla</span><b aria-hidden="true">↗</b></button>
+</dialog>
+<dialog id="notice-menu" aria-labelledby="notice-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="notice-title" data-text="noticeTitle"></h2><p data-text="noticeCopy"></p>
+  <p id="notice-latest"></p>
+  <div class="inbox-alerts"><button type="button" class="secondary" id="enable-notify" data-text="enableAlerts"></button><button type="button" class="quiet" id="test-notify" data-text="testReminder"></button></div><p id="notify-status" role="status"></p>
+</dialog>
+<dialog id="entry-location" aria-labelledby="entry-location-title" aria-describedby="entry-location-copy">
+  <span class="tab-mark mark-orbit" aria-hidden="true"></span>
+  <h2 id="entry-location-title" data-text="entryLocationTitle"></h2>
+  <p id="entry-location-copy" data-text="entryLocationCopy"></p>
+  <p id="entry-location-status" role="status"></p>
+  <div class="entry-location-actions">
+    <button type="button" class="secondary" id="entry-location-skip" data-text="entryLocationSkip"></button>
+    <button type="button" class="primary" id="entry-location-allow" data-text="entryLocationAllow"></button>
+  </div>
+</dialog>
+<dialog id="setup-camera" aria-labelledby="setup-camera-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="setup-camera-title" data-text="setupCameraOpen"></h2>
+  <div class="setup-camera-frame" id="setup-camera-frame" hidden>
+    <video id="setup-camera-video" autoplay muted playsinline hidden></video>
+    <img id="setup-camera-preview" role="img" alt="" data-aria="setupCameraPreview" hidden>
+  </div>
+  <p id="setup-camera-status" role="status"></p>
+  <div class="setup-camera-actions">
+    <button class="secondary" id="setup-camera-native" type="button" data-text="setupCameraNative" hidden></button>
+    <button class="secondary" id="setup-camera-retake" type="button" data-text="setupCameraRetake" hidden></button>
+    <button class="primary" id="setup-camera-capture" type="button" data-text="setupCameraCapture" hidden></button>
+    <button class="primary" id="setup-camera-use" type="button" data-text="setupCameraUse" hidden></button>
+  </div>
+</dialog>
+<dialog id="legal" aria-labelledby="legal-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="legal-title"></h2>
+  <div class="tour" id="legal-text"></div>
+</dialog>
+<dialog id="voice-hello" aria-labelledby="voice-hello-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="voice-hello-title" data-text="heTitle"></h2>
+  <p data-text="heLead"></p>
+  <div id="hello-dial" aria-hidden="true"><span id="hello-time"></span></div>
+  <button type="button" class="primary" id="hello-main"></button>
+  <div class="hello-more"><button type="button" class="secondary" id="hello-again" data-text="heAgain"></button><button type="button" class="secondary" id="hello-delete" data-text="heDelete"></button></div>
+  <p id="hello-note" role="status"></p>
+</dialog>
+<dialog id="face-check" aria-labelledby="face-check-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="face-check-title" data-text="fcTitle"></h2>
+  <div id="face-check-body"></div>
+</dialog>
+<dialog id="table-sheet" aria-labelledby="table-sheet-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="table-sheet-title"></h2>
+  <div id="table-sheet-body"></div>
+</dialog>
+<dialog id="table-pass" aria-labelledby="table-pass-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="table-pass-title" tabindex="-1"></h2>
+  <div id="table-pass-body"></div>
+</dialog>
+<dialog id="venue-desk" aria-labelledby="venue-desk-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="venue-desk-title" data-text="dsTitle"></h2>
+  <p class="desk-demo" data-text="dsDemo"></p>
+  <div class="hub-switch desk-switch"><button type="button" data-desk-view="build" data-text="dsBuild"></button><button type="button" data-desk-view="check" data-text="dsCheck"></button></div>
+  <form id="desk-check" autocomplete="off">
+    <label class="plan-field"><span data-text="dsVenue"></span><select id="desk-venue"></select></label>
+    <label class="plan-field"><span data-text="dsCode"></span><input id="desk-code" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="7KQM-4TRX"></label>
+    <div class="desk-actions"><button type="button" class="secondary" id="desk-read" data-text="dsRead"></button><button type="submit" class="primary" data-text="dsGo"></button></div>
+    <div id="desk-result" class="desk-result" role="status"></div>
+  </form>
+  <form id="desk-build" autocomplete="off" novalidate>
+    <div id="offer-pages">
+      <label class="plan-field"><span data-text="dsName"></span><input id="offer-name" maxlength="40"></label>
+      <div class="plan-group" role="group" aria-labelledby="offer-kind-label"><span id="offer-kind-label" data-text="dsKind"></span><div class="plan-chips" id="offer-kind"></div></div>
+      <div class="plan-group" role="group" aria-labelledby="offer-type-label"><span id="offer-type-label" data-text="dsType"></span><div class="plan-chips" id="offer-type"></div></div>
+      <label class="plan-field" id="offer-percent-field"><span><span data-text="dsPercent"></span> <output id="offer-percent-value"></output></span><input type="range" id="offer-percent" min="5" max="50" step="5"></label>
+      <label class="plan-field"><span data-text="dsItems"></span><input id="offer-items" maxlength="70"></label>
+      <div class="plan-group" role="group" aria-labelledby="offer-days-label"><span id="offer-days-label" data-text="dsDays"></span><div class="plan-chips" id="offer-days"></div></div>
+      <div class="desk-hours"><label class="plan-field"><span data-text="dsFrom"></span><select id="offer-from"></select></label><label class="plan-field"><span data-text="dsTo"></span><select id="offer-to"></select></label></div>
+      <label class="plan-field"><span data-text="dsWeekly"></span><input type="number" id="offer-weekly" min="1" max="200" inputmode="numeric"></label>
+    </div>
+    <p id="offer-note" class="plan-problem" role="alert"></p>
+    <div id="offer-preview"></div>
+    <button type="submit" class="primary" data-text="dsSave"></button>
+  </form>
+</dialog>
+<dialog id="discovery-filter-menu" aria-labelledby="discovery-filter-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="discovery-filter-title" data-text="discoveryFilters"></h2>
+  <form class="discovery-fields" id="discovery-filter-form">
+    <div id="filter-pages">
+    <fieldset class="measure-card">
+      <legend data-text="filterAgeRange"></legend><output id="filter-age-value" for="filter-min-age filter-max-age"></output>
+      <div class="measure-pair">
+        <label><span data-text="filterMinAge"></span><input type="range" id="filter-min-age" min="18" max="99" value="18"></label>
+        <label><span data-text="filterMaxAge"></span><input type="range" id="filter-max-age" min="18" max="99" value="99"></label>
+      </div>
+    </fieldset>
+    <fieldset class="measure-card">
+      <legend data-text="profileHeight"></legend><output id="filter-height-value" for="filter-min-height filter-max-height"></output>
+      <div class="measure-pair">
+        <label><span data-text="measureMin"></span><input type="range" id="filter-min-height" min="120" max="230" value="120"></label>
+        <label><span data-text="measureMax"></span><input type="range" id="filter-max-height" min="120" max="230" value="230"></label>
+      </div>
+    </fieldset>
+    <fieldset class="measure-card">
+      <legend data-text="profileBody"></legend><output id="filter-body-value" for="filter-body"></output>
+      <input type="range" id="filter-body" min="0" max="4" value="0" data-aria="profileBody">
+      <div class="measure-ticks" data-measure-ticks="filter-body"></div>
+    </fieldset>
+    <label><span data-text="filterIntent"></span><select id="filter-intent"></select></label>
+    <label><span data-text="filterInterest"></span><select id="filter-interest"></select></label>
+    <label><span data-text="filterLanguage"></span><select id="filter-language"></select></label>
+    <label><span data-text="profileFirstDate"></span><select id="filter-first-date"></select></label>
+    <label class="filter-boolean"><input type="checkbox" id="filter-common"><span data-text="filterCommon"></span></label>
+    </div>
+    <p id="discovery-filter-error" role="alert"></p>
+    <div class="discovery-columns"><button type="button" class="secondary" id="filter-clear" data-text="filterClear"></button><button type="submit" class="primary" data-text="filterApply"></button></div>
+  </form>
+</dialog>
+<dialog id="profile-view" aria-labelledby="profile-view-name">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="profile-view-name"></h2><p id="profile-view-city"></p><p id="profile-view-presence" hidden></p>
+  <div class="tour" id="profile-view-tour"><div class="tour-page">
+  <div class="profile-gallery">
+    <img id="profile-view-photo" alt="">
+    <div id="locked-photo-card" hidden><img src="assets/love-letter.svg" alt=""><button type="button" class="primary" id="locked-photo-open" data-text="lockedPhotoOpen"></button><p id="locked-photo-status" role="status"></p></div>
+    <button type="button" class="icon" id="profile-photo-heart" data-aria="photoHeart" aria-pressed="false">♡</button><span id="profile-photo-heart-burst" aria-hidden="true" hidden>♥</span>
+    <button type="button" class="icon gallery-prev" id="gallery-prev" data-aria="galleryPrevious">‹</button>
+    <button type="button" class="icon gallery-next" id="gallery-next" data-aria="galleryNext">›</button>
+  </div>
+  <p id="profile-view-caption" role="status"></p>
+  <button type="button" id="gallery-edit" class="primary gallery-edit" data-text="editPhotos" hidden></button>
+  <p id="profile-view-bio"></p>
+  <div class="hello-line"><button type="button" class="secondary" id="hello-listen" data-text="heListen" hidden></button><small id="hello-said" role="status" hidden></small></div>
+  <div class="tags" id="profile-view-tags"></div></div>
+  <div class="tour-page"><div id="view-expanded-profile"></div><div id="view-common-ground"></div></div></div>
+</dialog>
+<dialog id="keepsake-send" aria-labelledby="keepsake-send-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="keepsake-send-title" data-text="keepsake"></h2><p data-text="keepsakeLimit"></p>
+  <p data-text="keepsakeDemo"></p>
+  <label for="keepsake-file" data-text="keepsakeFile"></label>
+  <input type="file" id="keepsake-file" accept="image/jpeg,image/png,image/webp">
+  <img id="keepsake-preview" alt="" hidden>
+  <p id="keepsake-status" role="status"></p>
+  <button class="primary" type="button" id="keepsake-submit" data-text="keepsakeSend" disabled></button>
+</dialog>
+<dialog id="keepsake-view" aria-labelledby="keepsake-view-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="keepsake-view-title" data-text="keepsake"></h2>
+  <img id="keepsake-photo" draggable="false" data-aria="keepsakePhoto">
+  <p data-text="keepsakeLimit"></p>
+</dialog>
+<dialog id="blocked-menu" aria-labelledby="blocked-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="blocked-title" data-text="blockedPeople"></h2><div id="blocked-list"></div>
+</dialog>
+<dialog id="connection-menu" aria-labelledby="connection-title">
+  <h2 id="connection-title"></h2><p id="connection-explanation"></p>
+  <form method="dialog" class="connection-actions">
+    <button class="secondary" value="cancel" data-text="cancelAction"></button>
+    <button class="primary" id="connection-confirm" value="confirm"></button>
+  </form>
+</dialog>
+<dialog id="counsel-menu" aria-labelledby="counsel-title" aria-describedby="counsel-text">
+  <h2 id="counsel-title"></h2><p id="counsel-text"></p>
+  <div class="counsel-answers">
+    <button type="button" class="primary" id="counsel-yes" data-text="counselYes"></button>
+    <button type="button" class="secondary" id="counsel-no" data-text="counselNo"></button>
+  </div>
+  <p id="counsel-safe" data-text="counselSafe"></p>
+</dialog>
+<dialog id="report-menu" aria-labelledby="report-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="report-title"></h2>
+  <form id="report-form">
+    <fieldset><legend data-text="reportWhy"></legend><div id="report-reasons"></div></fieldset>
+    <p id="report-urgent" role="status" hidden></p>
+    <label class="report-block"><input type="checkbox" id="report-block" checked><span data-text="reportBlock"></span></label>
+    <p id="report-local" data-text="reportLocal"></p>
+    <button type="submit" class="primary" data-text="reportSave"></button>
+  </form>
+</dialog>
+<dialog id="rating-guide-menu" aria-labelledby="rating-guide-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="rating-guide-title" data-text="ratingGuide"></h2><p data-text="ratingHelp"></p>
+</dialog>
+<dialog id="rating-board" aria-labelledby="rating-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="rating-title" data-text="ratingTop"></h2><button type="button" class="quiet" id="rating-guide" data-text="ratingGuide" aria-haspopup="dialog"></button><p id="rating-city"></p><p data-text="ratingDemoExplain"></p>
+  <h3 data-text="ratingCityAverages"></h3><ul id="rating-averages"></ul>
+  <h3 data-text="ratingHistory"></h3><ol id="rating-ranking"></ol><p id="rating-empty" data-text="ratingEmpty" hidden></p>
+</dialog>
+<dialog id="premium-menu" aria-labelledby="premium-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <img class="premium-ornament" src="assets/ruby-clasp.svg" alt="">
+  <h2 id="premium-title" data-text="premiumTitle"></h2>
+  <div class="tour" id="premium-tour"><div class="tour-page">
+  <p data-text="premiumHeading"></p>
+  <ul class="premium-benefits">
+    <li data-text="premiumChat"></li><li data-text="premiumPhoto"></li><li data-text="premiumRatings"></li>
+  </ul>
+  <div class="premium-prices">
+    <label><input type="radio" name="premium-plan" value="monthly" checked><span data-text="premiumMonthly"></span><strong id="premium-monthly-price"></strong></label>
+    <label><input type="radio" name="premium-plan" value="annual"><span data-text="premiumAnnual"></span><strong id="premium-annual-price"></strong></label>
+  </div>
+  <p class="premium-price-note" data-text="premiumPricingNote"></p>
+  <button type="button" class="primary" id="premium-toggle"></button>
+  </div><div class="tour-page"><section class="premium-addons" aria-labelledby="premium-addons-title">
+    <h3 id="premium-addons-title" data-text="premiumAddons"></h3>
+    <article class="premium-addon">
+      <i aria-hidden="true">♡</i>
+      <div><h4 data-text="premiumSealTitle"></h4><p data-text="premiumSealDescription"></p></div>
+      <div class="premium-addon-action"><strong id="premium-seal-price"></strong><button type="button" class="secondary" data-premium-addon="flare" data-text="premiumSealTry"></button></div>
+    </article>
+    <article class="premium-addon">
+      <i aria-hidden="true">✦</i>
+      <div><h4 data-text="premiumSpotlightTitle"></h4><p data-text="premiumSpotlightDescription"></p></div>
+      <div class="premium-addon-action"><strong id="premium-spotlight-price"></strong><button type="button" class="secondary" data-premium-addon="spotlight" data-text="premiumSpotlightTry"></button></div>
+    </article>
+    <p id="premium-addon-status" role="status" hidden></p>
+  </section></div></div>
+</dialog>
+<dialog id="premium-account" aria-labelledby="premium-account-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="premium-account-title" data-text="premiumMembership"></h2><p id="premium-account-status" role="status"></p>
+  <button type="button" id="premium-cancel" class="secondary" data-text="premiumDisable"></button>
+  <div id="premium-cancel-check" hidden>
+    <p data-text="premiumCancelConfirm"></p>
+    <button type="button" id="premium-cancel-back" class="secondary" data-text="back"></button>
+    <button type="button" id="premium-cancel-confirm" class="primary" data-text="premiumDisable"></button>
+  </div>
+</dialog>
+<dialog id="settings-menu" aria-labelledby="settings-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="settings-title" data-text="settings"></h2>
+  <div class="settings-list">
+    <h3 data-text="settingsAccount"></h3>
+    <button type="button" id="premium-manage" class="secondary settings-membership" aria-haspopup="dialog"><span data-text="premiumMembership"></span><small id="premium-settings-status"></small></button>
+    <h3 data-text="settingsProfile"></h3>
+    <button type="button" data-settings-route="profile" class="secondary" data-text="settingsProfileEdit"></button>
+    <button type="button" id="blocked-open" class="secondary" data-text="blockedPeople"></button>
+    <h3 data-text="settingsDiscovery"></h3>
+    <button type="button" data-settings-route="travel" class="secondary" data-text="changeCity"></button>
+    <button type="button" data-settings-route="filters" class="secondary" data-text="discoveryFilters"></button>
+    <h3 data-text="settingsExperience"></h3>
+    <button type="button" data-settings-route="notifications" class="secondary" data-text="noticeTitle"></button>
+    <button type="button" id="sound" class="secondary" aria-pressed="false"><span id="sound-setting"></span></button>
+    <button type="button" id="haptics" class="secondary" aria-pressed="false"><span id="haptics-setting"></span></button>
+    <button type="button" id="locale" class="secondary" aria-haspopup="dialog"></button>
+    <button type="button" id="chat-effects-toggle" class="secondary" aria-pressed="true"></button>
+    <label class="presence-setting"><span data-text="presenceSetting"></span><select id="presence-mode"><option value="hidden" data-text="presenceHidden"></option><option value="online" data-text="presenceOnlineOnly"></option><option value="recent" data-text="presenceWithRecent"></option></select></label>
+    <h3 data-text="settingsAbout"></h3>
+    <button type="button" data-legal="privacy" class="secondary" data-text="legalPrivacy" aria-haspopup="dialog"></button>
+    <button type="button" data-legal="terms" class="secondary" data-text="legalTerms" aria-haspopup="dialog"></button>
+    <button type="button" id="credits-open" class="secondary" data-text="credits" aria-haspopup="dialog"></button>
+    <button type="button" id="reset" class="secondary" data-text="resetAll">Demoyu sıfırla</button>
+    <p class="settings-note" data-text="demoFooter">PULLZY · ETKİLEŞİM PROTOTİPİ</p>
+  </div>
+</dialog>
+<dialog id="credits-menu" aria-labelledby="credits-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="credits-title" data-text="credits"></h2><p data-text="creditsText"></p>
+  <ul id="credits-list"></ul>
+</dialog>
+<dialog id="notification-settings" aria-labelledby="notification-settings-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="notification-settings-title" data-text="noticeTitle"></h2>
+  <div class="notification-rows">
+    <label><span data-text="notifyDevice"></span><input id="setting-push" type="checkbox" role="switch"></label>
+    <label><span data-text="notifyInApp"></span><input id="setting-in-app" type="checkbox" role="switch"></label>
+    <label><span data-text="notifyEmail"></span><input type="checkbox" role="switch" disabled></label>
+  </div>
+  <p data-text="notifyEmailDemo"></p>
+</dialog>
+<dialog id="media-menu" data-media-kind="gif" aria-labelledby="media-menu-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="media-menu-title" data-text="gifOpen"></h2>
+  <div id="media-tabs" role="group" data-aria="gifGroups"></div>
+  <div id="gif-tools"><input id="gif-search" type="search" autocomplete="off" aria-controls="media-options"></div>
+  <div id="media-options"></div>
+  <p id="gif-empty" role="status" data-text="gifEmpty" hidden></p>
+</dialog>
+<dialog id="photo-menu" aria-labelledby="photo-menu-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="photo-menu-title" data-text="photoWord"></h2>
+  <h3 data-text="photoAsk"></h3>
+  <div id="photo-asks" class="photo-choices"></div>
+  <p data-text="photoLimit"></p>
+  <h3 data-text="photoSend"></h3>
+  <div class="photo-choices"><button type="button" class="secondary" id="photo-pick" data-text="photoPick"></button><button type="button" class="secondary" id="photo-shoot" data-text="photoShoot"></button></div>
+  <input id="photo-file" type="file" accept="image/*" hidden><input id="photo-camera" type="file" accept="image/*" capture="environment" hidden>
+  <p data-text="photoPrivate"></p><p id="photo-status" role="status"></p>
+</dialog>
+<dialog id="photo-large" data-aria="photoWord"><form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form><img id="photo-large-image" alt=""></dialog>
+<dialog id="reset-menu" aria-labelledby="reset-title">
+  <h2 id="reset-title"></h2>
+  <form method="dialog" class="plan-actions"><button id="reset-cancel" class="secondary" value="cancel"></button><button id="reset-confirm" class="primary" value="confirm"></button></form>
+</dialog>
+<dialog id="dual-plan-menu" aria-labelledby="dual-plan-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <p id="dual-plan-banner" hidden></p>
+  <span class="plan-keys" aria-hidden="true"><svg class="key-me" viewBox="0 0 19 31" aria-hidden="true"><circle cx="9.5" cy="7.5" r="5.5"/><path d="M9.5 13v15M9.5 22h4.5M9.5 27.5h5.5"/></svg><svg class="key-them" viewBox="0 0 19 31" aria-hidden="true"><circle cx="9.5" cy="7.5" r="5.5"/><path d="M9.5 13v15M9.5 22h4.5M9.5 27.5h5.5"/></svg></span>
+  <h2 id="dual-plan-title" tabindex="-1"></h2>
+  <div id="dual-plan-body"></div>
+  <button type="button" id="dual-plan-switch"></button>
+</dialog>
+<dialog id="plan-menu" aria-labelledby="plan-menu-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="plan-menu-title" data-text="invitePlan"></h2>
+  <form id="invite-form">
+    <label><span data-text="planType"></span><select id="invite-kind" required></select></label>
+    <label><span data-text="planPlace"></span><input id="invite-place" required maxlength="70"></label>
+    <div class="invite-when">
+      <label><span data-text="planDay"></span><input id="invite-date" type="date" required></label>
+      <label><span data-text="planTime"></span><input id="invite-time" type="time" required></label>
+    </div>
+    <p id="invite-error" role="alert"></p>
+    <button class="primary" type="submit" data-text="sendPlan"></button>
+  </form>
+</dialog>
+<dialog id="chat-details" class="chat-sheet" aria-labelledby="chat-details-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="chat-details-title" data-text="chatOptions"></h2>
+  <div class="chat-more-grid" id="chat-more-grid">
+    <button class="secondary" type="button" id="plan-open" data-text="invitePlan"></button>
+    <button type="button" class="secondary" id="chat-questions" data-text="coupleQuestions"></button>
+    <button type="button" class="secondary" id="chat-profile-comment" data-text="chatComment"></button>
+    <button type="button" class="secondary" id="chat-notify" data-text="enableAlerts"></button>
+  </div>
+    <div id="chat-interaction-options">
+    <div class="chat-activity" id="chat-activity">
+      <span class="eyebrow" data-text="icebreaker"></span><p id="icebreaker-title"></p>
+      <button type="button" class="secondary" id="send-icebreaker" data-text="sendIcebreaker"></button>
+    </div>
+    <div id="chat-profile-note" class="chat-profile-note" hidden>
+      <span class="eyebrow" data-text="noteBeforeMatch"></span><strong id="chat-note-target"></strong><img id="chat-note-photo" alt="" hidden><p id="chat-note-message"></p>
+    </div>
+    
+    <p id="chat-status" role="status"></p>
+    </div>
+      <div class="chat-connection-actions" id="chat-connection-actions"></div>
+      <p class="chat-device-note" data-text="chatHelp"></p>
+</dialog>
+<dialog id="language-menu" aria-labelledby="language-title">
+  <form method="dialog"><button class="icon close" data-aria="close" aria-label="Kapat" value="close">×</button></form>
+  <h2 id="language-title" data-text="chooseLanguage">Dil seç</h2>
+  <div class="language-options">
+    <button type="button" class="secondary" data-language="tr" lang="tr">Türkçe</button>
+    <button type="button" class="secondary" data-language="en" lang="en">English</button>
+    <button type="button" class="secondary" data-language="de" lang="de">Deutsch</button>
+    <button type="button" class="secondary" data-language="fr" lang="fr">Français</button>
+    <button type="button" class="secondary" data-language="es" lang="es">Español</button>
+    <button type="button" class="secondary" data-language="auto" data-text="deviceLanguage"></button>
+  </div>
+</dialog>
+<dialog id="deck-more" aria-labelledby="deck-more-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="deck-more-title" data-text="moreTitle"></h2>
+  <div class="more-list">
+    <button type="button" id="heart-flare"><i aria-hidden="true">❦</i><span><strong data-text="flare"></strong><small data-text="moreFlare"></small></span><b id="flare-count"></b></button>
+    <button type="button" id="spotlight"><i aria-hidden="true">☼</i><span><strong data-text="spotlight"></strong><small data-text="moreSpotlight"></small></span><b id="spotlight-count"></b></button>
+    <button type="button" id="open-signal"><i aria-hidden="true">✧</i><span><strong data-text="mySignal"></strong><small data-text="moreSignal"></small></span></button>
+    <button type="button" data-nav="reserve" id="open-reserve"><i aria-hidden="true">∞</i><span><strong data-text="reserve"></strong><small data-text="moreReserve"></small></span></button>
+    <button type="button" id="deck-info" aria-haspopup="dialog"><i aria-hidden="true">?</i><span><strong data-text="deckInfo"></strong><small data-text="moreInfo"></small></span></button>
+  </div>
+</dialog>
+<dialog id="deck-help" aria-labelledby="deck-help-title">
+  <form method="dialog"><button class="icon close" data-aria="close" value="close">×</button></form>
+  <h2 id="deck-help-title" data-text="deckInfo"></h2>
+  <div class="tour" id="deck-help-tour">
+    <section class="tour-page"><article><i aria-hidden="true">↕</i><h3 data-text="gesture"></h3><p data-text="deckDescription"></p></article><article><i class="stitch-icon" aria-hidden="true"></i><h3 data-text="hold"></h3><p data-text="holdExplain"></p></article></section>
+    <section class="tour-page"><article><i aria-hidden="true">❦</i><h3 data-text="flare"></h3><p data-text="sealExplain"></p></article><article><i aria-hidden="true">☼</i><h3 data-text="spotlight"></h3><p data-text="spotlightExplain"></p></article></section>
+    <section class="tour-page"><article><i aria-hidden="true">♡</i><h3 data-text="loveNoteTitle"></h3><p data-text="loveNoteExplain"></p></article></section>
+  </div>
+</dialog>
+<dialog id="profile-note" aria-labelledby="profile-note-title">
+  <form method="dialog"><button class="icon close" data-aria="close" aria-label="Kapat" value="close">×</button></form>
+  <div class="eyebrow"><i></i><span data-text="profileNoteLabel"></span></div>
+  <h2 id="profile-note-title" tabindex="-1"></h2>
+  <div id="note-options" class="note-option-actions" hidden><button class="secondary" type="button" id="note-pick-photo" data-text="commentPhoto"></button><button class="secondary" type="button" id="note-pick-bio" data-text="noteDetail"></button></div>
+  <p role="status" id="note-sent-summary" hidden></p>
+  <div id="note-editor" hidden>
+  <div id="note-context" class="note-context"><img id="note-photo" alt="" hidden><p id="note-bio" hidden></p></div>
+  <p class="note-hint" id="note-help" role="status"></p>
+  <label class="reserve-note-field" id="reserve-note-target-wrap" hidden><span data-text="reserveNoteTarget"></span>
+    <select id="reserve-note-target">
+      <option value="photo" data-text="commentPhoto"></option>
+      <option value="bio" data-text="commentBio"></option>
+      <option value="signal" data-text="noteSignalLabel"></option>
+    </select>
+  </label>
+  <form id="profile-note-form" novalidate>
+    <label for="note-message" class="sr-only" data-text="noteMessage"></label>
+    <textarea id="note-message" rows="2" required aria-describedby="note-help note-count"></textarea><small id="note-count" aria-live="polite"></small>
+    <div class="note-actions">
+      <button type="button" class="quiet" id="note-back" data-text="back"></button>
+      <button type="submit" class="primary" id="note-send" data-text="sendNote"></button>
+    </div>
+  </form>
+  </div>
+</dialog>
+<dialog id="signal-menu" aria-labelledby="signal-title">
+  <form method="dialog"><button class="icon close" data-aria="close" aria-label="Kapat" value="close">×</button></form>
+  <div class="eyebrow"><i></i><span data-text="signalDay"></span></div><h2 id="signal-title" data-text="mySignal"></h2>
+  <p data-text="signalHelp"></p><div class="choice-grid" id="signal-options"></div>
+  <button type="button" class="quiet" id="clear-signal" data-text="clearSignal"></button>
+</dialog>
+<canvas id="interaction-embers" aria-hidden="true"></canvas><div id="app-toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="zippy-assets">{}</script>
+<script>window.PullzyAskAge=true</script><script defer src="demo/start.js?v=87"></script></body></html>

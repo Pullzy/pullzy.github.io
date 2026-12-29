@@ -1,0 +1,45 @@
+.home-strengths {margin:1rem 0}
+.home-strengths h2 {font-size:clamp(1.55rem,4vw,2.45rem);margin:.35rem 0 .7rem}
+.strength-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.strength-grid article {
+  padding:.9rem;border-radius:19px;background:linear-gradient(145deg,#4d2038,#281020);
+  border:1px solid #df9eb26b;
+}
+.strength-grid i {font-size:1.3rem;color:#ffafd0;font-style:normal}
+.strength-grid h3 {margin:.25rem 0;font-size:1.03rem;color:#fff1e7}
+.strength-grid p {margin:.35rem 0;color:#f6cfdd;font-size:.87rem}
+.strength-grid button {margin-top:.35rem;min-height:43px}
+.splash-button i {
+  display:inline-block;vertical-align:middle;width:12px;height:15px;margin-right:.28rem;
+  background:linear-gradient(120deg,#9adfff,#ca9ccd);border-radius:58% 48% 58% 48%;rotate:31deg;
+}
+#chat {position:relative}
+.water-splash {
+  position:absolute;pointer-events:none;z-index:8;left:50%;top:39%;
+  width:36px;height:36px;translate:-50% -50%;
+}
+.water-splash i {
+  position:absolute;width:34px;height:34px;border-radius:53% 47% 56% 44%;
+  background:radial-gradient(circle at 31% 23%,#e2faff,#70aee9 48%,#7b5dab);
+  box-shadow:0 0 20px #a7d9ff;
+  animation:balloon-flight .96s ease-out both;
+}
+.water-splash.from-their-side i {--side:-1}
+.water-splash b {
+  position:absolute;width:9px;height:13px;left:14px;top:13px;
+  background:#bef3ff;border-radius:55% 45% 54% 46%;box-shadow:0 0 8px #94ceff;
+  animation:balloon-drop .54s .36s ease-out both;
+}
+@keyframes balloon-flight {
+  0% {opacity:0;transform:translate(calc(var(--side,1)*140px),-75px) scale(.38)}
+  25% {opacity:1}
+  41% {transform:translate(0,0) scale(.94)}
+  52% {opacity:.6;transform:scale(1.55)}
+  100% {opacity:0;transform:scale(2.3)}
+}
+@keyframes balloon-drop {
+  0% {opacity:0;transform:none} 16% {opacity:.95}
+  100% {opacity:0;transform:translate(var(--drop-x),var(--drop-y)) scale(.17)}
+}
+@media(max-width:700px){.strength-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.strength-grid {grid-template-columns:minmax(0,1fr)}}

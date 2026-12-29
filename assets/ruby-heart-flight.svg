@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 368">
+  <defs>
+    <radialGradient id="rubylatex" cx=".31" cy=".25" r=".85">
+      <stop stop-color="#fff3ea"/><stop offset=".15" stop-color="#ffbbcc"/><stop offset=".41" stop-color="#f5578b"/><stop offset=".72" stop-color="#b01851"/><stop offset="1" stop-color="#5a102f"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff1dc"/><stop offset=".54" stop-color="#ffb1c8"/><stop offset="1" stop-color="#f6518b"/></linearGradient>
+    <radialGradient id="reflection"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#fff0e7" stop-opacity="0"/></radialGradient>
+    <clipPath id="mask"><path d="M200 329C163 298 13 211 13 107 13 13 141-14 200 82 259-14 387 13 387 107c0 104-150 191-187 222z"/></clipPath>
+  </defs>
+  <path d="m200 322 15 24-10 5 6 8-22 1 6-9-10-5Z" fill="#a92055" stroke="#f1a7bb" stroke-width="2"/>
+  <path d="M200 329C163 298 13 211 13 107 13 13 141-14 200 82 259-14 387 13 387 107c0 104-150 191-187 222z" fill="url(#rubylatex)" stroke="url(#rim)" stroke-width="4"/>
+  <g clip-path="url(#mask)">
+    <ellipse cx="87" cy="91" rx="65" ry="27" transform="rotate(-41 87 91)" fill="url(#reflection)" opacity=".84"/>
+    <path d="M37 100c10-38 32-53 63-58" fill="none" stroke="#fff5e7" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    <path d="M375 122c-15 74-114 153-174 181" fill="none" stroke="#ffc8cf" stroke-width="3" stroke-linecap="round" opacity=".44"/>
+    <path d="M245 57q41-32 85 0" fill="none" stroke="#ffe4df" stroke-width="4" stroke-linecap="round" opacity=".48"/>
+  </g>
+</svg>

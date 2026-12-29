@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs><linearGradient id="ruby" x2="1" y2="1"><stop stop-color="#de877f"/><stop offset=".38" stop-color="#a93945"/><stop offset="1" stop-color="#521323"/></linearGradient></defs>
+<path d="M20 8V5h8v3M12 15l7-6h10l7 6 3 20-6 8H15l-6-8Z" fill="url(#ruby)" stroke="#e0b38e" stroke-width="1.3"/>
+<path d="M12 15h24m-20 2-3 16m20 6H15" fill="none" stroke="#f6d6ad" stroke-opacity=".55"/>
+<path d="M24 32l-7-6c-4-4 3-8 7-4 4-4 11 0 7 4Z" fill="#220f16" stroke="#e5bc98" stroke-width="1.15"/>
+</svg>

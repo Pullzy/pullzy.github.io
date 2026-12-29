@@ -1,0 +1,25 @@
+#comment-feedback {
+  margin:.55rem 0 0;padding:.6rem .8rem;color:#fff0d8;background:#362b2a;
+  border:1px solid #c6a07885;border-radius:10px;text-align:center;font-size:.85rem;
+}
+#note-editor {animation:comment-editor-in .22s ease-out both}
+@keyframes comment-editor-in {from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#note-editor {animation:none}}
+.comment-action-row {display:flex;justify-content:flex-end;margin:.38rem 0 .5rem}
+.comment-action-row #comment-open {
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  min-height:44px;padding:.4rem .85rem;border:1px solid #c8959b98;border-radius:8px;
+  color:#fff0e5;background:#4b303f;touch-action:manipulation;font-weight:700;
+}
+.comment-action-row #comment-open svg {
+  width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.35;
+}
+.comment-action-row #comment-open .envelope-seal {fill:#efa5bd}
+#deck:has(.profile[hidden]) .comment-action-row {display:none}
+#note-sent-summary {padding:.8rem;background:#382732;border-radius:9px;overflow-wrap:anywhere}
+
+#profile-note {max-height:calc(100dvh - 1.25rem);overflow-y:auto;overscroll-behavior:contain}
+#profile-note .note-context img {height:clamp(76px,18dvh,145px)}
+#profile-note #note-message {scroll-margin-block:1rem}
+#profile-note button,#love-note-help button {touch-action:manipulation}
+#note-options button,#profile-note .note-actions button {min-height:44px}

@@ -1,0 +1,43 @@
+.discovery-filter-button {
+  min-height:43px;display:inline-flex;align-items:center;justify-content:center;
+  gap:.4rem;color:#ffe0ec;background:linear-gradient(145deg,#622747,#3c172d)!important;
+}
+.discovery-filter-button i {
+  width:15px;height:11px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:relative
+}
+.discovery-filter-button i::after {
+  content:"";width:11px;height:1.5px;background:currentColor;position:absolute;left:2px;top:3.5px;
+}
+#discovery-filter-count {font-size:.68rem;padding:.08em .42em;border-radius:20px;background:#fac3d6;color:#3b1730}
+#discovery-filter-count[hidden] {display:none}
+.discovery-fields {display:grid;gap:.65rem;margin:.65rem 0}
+.discovery-fields label {display:grid;gap:.28rem;font-size:.88rem;font-weight:700;color:#ffdfeb}
+.discovery-fields input:not([type="checkbox"]),.discovery-fields select,.discovery-fields textarea {
+  min-width:0;width:100%;min-height:43px;border:1px solid #e299b364;border-radius:13px;padding:.42rem .55rem;
+  background:#2f1127;color:#fff1e9;color-scheme:dark;
+}
+.discovery-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.discovery-fields .filter-boolean {display:flex;align-items:center;gap:.55rem}
+.filter-boolean input {width:20px;height:20px;accent-color:#efacbf}
+#discovery-filter-error {margin:0;color:#ffadbf}
+#discovery-filter-error:empty {display:none}
+.profile-form-details {border:1px solid #d897b26b;border-radius:16px;padding:.65rem;margin:.6rem 0}
+.profile-form-details summary {cursor:pointer;color:#ffe5eb;font-weight:700}
+.expanded-profile {
+  display:grid;grid-template-columns:minmax(7rem,.9fr) minmax(0,1.3fr);
+  gap:.65rem .8rem;margin:.75rem 0;padding:.8rem;border:1px solid #cb8da166;border-radius:17px;background:#431931;
+}
+.expanded-profile dt {color:#efbbd1;font-size:.82rem;font-weight:700}
+.expanded-profile dd {margin:0;color:#ffe7e9;overflow-wrap:anywhere;font-size:.88rem}
+.common-ground {
+  padding:.75rem;margin:.7rem 0;border-radius:16px;background:linear-gradient(145deg,#633149,#36172c);
+  border:1px solid #de9cb26d;
+}
+.common-ground h3,.common-ground p {margin:.15rem 0}
+.common-ground h3 {color:#fff2de;font-size:1.05rem}
+.common-ground p {color:#f4d1db;font-size:.9rem}
+.profile-details .common-ground-chip {
+  display:inline-block;color:#ffeddd;background:#6a2e4cdf;border:1px solid #fcc1cd69;border-radius:50px;
+  padding:.2rem .5rem;font-size:.72rem;margin:.4rem 0 0;
+}
+.profile-details .common-ground-chip[hidden] {display:none}
