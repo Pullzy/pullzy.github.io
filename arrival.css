@@ -5,6 +5,8 @@
 #arrival-canvas {position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
 #entry.is-arriving {background:#050103}
 #entry.is-arriving>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {opacity:0;animation:arrival-late 0s 12s forwards}
+/* Once the film runs, the way out for a missing script must not go off in the middle of it. */
+#entry.is-filming>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {animation:none}
 @keyframes arrival-late {to{opacity:1}}
 #entry.is-arrived>.entry-light,#entry.is-arrived #entry-canvas,#entry.is-arrived .zip-inner-hearts,#entry.is-arrived .entry-zip::before {display:none}
 /* The logo rests on the dark that gathers at the top. */

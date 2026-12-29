@@ -204,7 +204,7 @@ window.PullzyArrival=(()=>{
   }
   const run=()=>{if(!frame && world && held===null && here()) frame=requestAnimationFrame(tick);};
   // From here on the zipper is yours; the last line fades above it on its own.
-  function settle(){mode="live";film.classList.add("is-over");remember();entry.classList.remove("is-arriving");entry.classList.add("is-arrived");window.ZippyBrandIntro?.start();}
+  function settle(){mode="live";film.classList.add("is-over");remember();entry.classList.remove("is-arriving","is-filming");entry.classList.add("is-arrived");window.ZippyBrandIntro?.start();}
   function skip(){
     if(mode!=="film") return;
     const dark=film.animate ? cover.animate([{opacity:Number(cover.style.opacity) || 0},{opacity:1}],{duration:200,fill:"forwards"}) : null;
@@ -213,7 +213,7 @@ window.PullzyArrival=(()=>{
   }
   // The drawn zipper takes over.
   function giveUp(){
-    cancelAnimationFrame(frame);frame=0;mode="off";film.hidden=true;entry.classList.remove("is-arriving","is-arrived");entry.style.removeProperty("--arrived");
+    cancelAnimationFrame(frame);frame=0;mode="off";film.hidden=true;entry.classList.remove("is-arriving","is-arrived","is-filming");entry.style.removeProperty("--arrived");
     if(world){const old=world;world=null;old.drop();}
     if(activeScreen==="entry"){paintEntry(progress);window.ZippyBrandIntro?.start();}
   }
@@ -235,6 +235,7 @@ window.PullzyArrival=(()=>{
       world=build(window.PullzyThree,canvas);
       // Everything is drawn once in the dark, so no cut has to wait for the graphics chip.
       for(const time of [cut.turn+1,cut.live,0]) world.draw(time);
+      entry.classList.add("is-filming");
     }catch(problem){console.warn("Arrival",problem);giveUp();return;}
     progress=entryProgress;
     const from=motion.matches ? cut.end+.02 : seen() ? cut.fall : 0;
@@ -245,7 +246,7 @@ window.PullzyArrival=(()=>{
   }
   function stop(){
     if(!world) {if(mode==="film") mode="waiting";return;}
-    cancelAnimationFrame(frame);frame=0;const old=world;world=null;mode="gone";old.drop();el("arrival-canvas")?.remove();film.hidden=true;entry.classList.remove("is-arrived");
+    cancelAnimationFrame(frame);frame=0;const old=world;world=null;mode="gone";old.drop();el("arrival-canvas")?.remove();film.hidden=true;entry.classList.remove("is-arrived","is-filming");
   }
   film.addEventListener("click",skip);
   document.addEventListener("keydown",event=>{if(event.key==="Escape" && mode==="film") skip();});
@@ -266,6 +267,6 @@ window.PullzyArrival=(()=>{
     },
     get handle(){return world?.road(progress);},
     // Freezes one moment, for checks.
-    seek(time,value=0){held=time;progress=value;mode=time>=cut.live ? "live" : "film";film.hidden=false;film.classList.toggle("is-over",mode==="live");entry.classList.toggle("is-arrived",mode==="live");show(time);}
+    seek(time,value=0){held=time;progress=value;mode=time>=cut.live ? "live" : "film";film.hidden=false;film.classList.toggle("is-over",mode==="live");entry.classList.toggle("is-arrived",mode==="live");entry.classList.toggle("is-arriving",mode!=="live");show(time);}
   };
 })();
