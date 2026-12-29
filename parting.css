@@ -1,9 +1,0 @@
-/* The page behind the curtain. It lies exactly where it will stay; only the velvet in front of it goes up. */
-.is-parting {pointer-events:none}
-#main>section.is-parting:not([hidden]) {position:relative;z-index:61;background-color:#160c17;will-change:clip-path,translate}
-#main>section.is-under:not([hidden]) {position:fixed;z-index:60;box-sizing:border-box;margin:0;max-width:none;min-height:0;pointer-events:none;animation:none}
-#parting-edge {position:fixed;inset:0;z-index:62;width:100%;height:100%;pointer-events:none;overflow:visible}
-/* The hem casts a soft shadow; it has no line of its own. */
-#parting-edge path {fill:none;stroke:none}
-#parting-edge path:first-child {stroke:#0d0308;stroke-width:58;opacity:.42;transform:translateY(26px);filter:blur(18px)}
-#parting-edge path:nth-child(2) {stroke:#f0b49a;stroke-width:16;opacity:.07;filter:blur(7px)}
