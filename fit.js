@@ -67,7 +67,7 @@ window.PullzyFit=(()=>{
       let rows=measure(),room=space(),places=core.pages(rows,room);
       if(core.count(places)>1){
         control.nav.hidden=false;
-        room=space();
+        rows=measure();room=space();
         places=core.pages(rows,room);
       }
       total=core.count(places);

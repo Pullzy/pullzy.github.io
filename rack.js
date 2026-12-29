@@ -28,10 +28,10 @@ window.PullzyRack=(()=>{
     const {clientWidth:width,clientHeight:height}=profileElement;
     if(!width || !height) return;
     // The photo runs on behind the details and dissolves there; --rack-bottom is where the details begin.
-    const narrow=width<520,low=height<520,info=height<400 ? 112 : narrow ? 168 : 176,ry=low ? 27 : narrow ? 35 : 45,y=low ? 30 : narrow ? 40 : 56;
+    const narrow=width<520,low=height<520,info=height<400 ? 88 : 98,ry=low ? 27 : narrow ? 35 : 45,y=low ? 30 : narrow ? 40 : 56;
     // The photo hangs straight from the ring: its frame begins just under the cord.
     const wide=width*(narrow ? .775 : .66),drop=narrow ? 5 : 6,top=Math.round(y+ry+drop),cardWidth=Math.round(Math.min(wide,(height-top)/1.18));
-    const photo=Math.round(Math.min(height-top-14,cardWidth*1.56));
+    const photo=Math.round(Math.min(height-top-14,cardWidth*1.7));
     const cx=narrow ? cardWidth/2+width*.022 : Math.max(cardWidth/2+width*.04,width*.4),rx=narrow ? width*.45 : Math.min(width*.4,cardWidth*.8);
     size={cx,ry,y,rx};
     for(const [name,value] of Object.entries({"--rack-card":cardWidth,"--rack-photo":photo,"--rack-drop":drop,

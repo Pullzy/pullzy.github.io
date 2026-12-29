@@ -1,0 +1,36 @@
+/* The Discover card shows the person. One line says where they are, one who they are, one row holds the buttons; the rest lives in the profile. */
+#deck .profile-details>:is(#profile-bio,.tags,.bot-invite),#deck .profile-details .common-ground-chip {display:none!important}
+#deck .profile-details {display:flex;flex-wrap:wrap;align-items:center;gap:9px 8px;padding:0}
+#deck .profile-details #profile-name {order:0;max-width:calc(100% - 40px);font-size:clamp(1.65rem,7.4vw,2.2rem)}
+#deck .profile-details .ruby-mark {order:1;width:25px;height:25px}
+#deck .profile-details::after {content:"";order:2;flex:0 0 100%;height:0;margin-top:-9px}
+#deck .profile-details #view-profile {order:3;box-sizing:border-box;height:40px;min-height:40px;padding:0 .95rem;border-radius:20px;background:#1c0811b8;font-size:.86rem;white-space:nowrap}
+#deck .profile-details #deck-voice {position:relative;inset:auto;order:4;box-sizing:border-box;height:40px;min-height:40px;padding:0 .75rem 0 .25rem;gap:.4rem;font-size:.82rem;box-shadow:none}
+#deck #deck-voice .voice-key {width:31px;height:31px}
+#deck #deck-voice .voice-wave {display:none}
+#deck .profile-details .comment-action-row {order:5;margin:0}
+#deck .profile-notes .love-note-button {box-sizing:border-box;width:40px;height:40px;min-height:40px;flex-basis:40px;margin:0;padding:0;border-radius:50%;background:#1c0811b8}
+#deck .love-note-button svg {width:23px;height:23px}
+#deck .profile-details::before {inset:-40px -30px -30px;background:linear-gradient(180deg,transparent,#1a071094 46%,#1a0710d9)}
+#deck .profile-top {top:calc(var(--rack-bottom,400px) - 25px);left:16px;right:104px;width:auto;gap:.45rem;justify-content:flex-start;align-items:center}
+#deck .profile-top>span,#deck .profile-state>span:not([hidden]) {padding:0;min-height:0;border:0;background:none;box-shadow:none;font-size:.78rem;line-height:1.3;letter-spacing:.03em;text-transform:none;text-shadow:0 1px 3px #12040a,0 0 10px #12040a}
+#deck .profile-top>span:last-child {order:1;padding:.08rem .42rem;border:1px solid #f2c39c8c;border-radius:6px;background:#1c0811a8;font-size:.68rem;letter-spacing:.05em}
+#deck .profile-top .profile-state {order:0;display:flex;gap:.45rem;min-width:0}
+#deck .profile-top #photo-step {order:2;margin:0 0 0 auto;min-height:24px;min-width:40px;padding:.1rem .5rem;font-size:.74rem}
+/* Taking the last pass back is a small round button on the ring, never on a face. */
+#deck #zip-repair:not([hidden]) {left:10px;top:58px;display:grid;place-items:center;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;font-size:1.15rem}
+#deck #zip-repair>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#deck #zip-repair>i {margin:0}
+@media(min-width:560px){
+  #deck .profile-details {left:calc(var(--rack-left,20px) + 16px);right:auto;width:calc(var(--rack-card,300px) - 32px)}
+  #deck .profile-top {left:calc(var(--rack-left,20px) + 16px);right:auto;width:calc(var(--rack-card,300px) - 32px)}
+}
+@media(max-width:345px),(max-height:620px){
+  #deck .profile-top {top:calc(var(--rack-bottom,400px) - 25px)}
+  #deck .profile-details {gap:6px;right:86px}
+  #deck .profile-details::after {margin-top:-6px}
+  #deck .profile-details #profile-name {font-size:1.42rem}
+  #deck .profile-details #view-profile {padding:0 .7rem;font-size:.8rem}
+  #deck .profile-details #deck-voice {width:40px;padding:0 0 0 .22rem}
+  #deck #deck-voice b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

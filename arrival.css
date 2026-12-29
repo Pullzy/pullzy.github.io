@@ -1,6 +1,4 @@
 /* The opening film and the picture of the zipper it ends on. Until it starts the screen stays dark; if it never does, the drawn zipper appears. */
-@font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1EFF}
-@font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 #entry {--arrived:0;--shade:0}
 #entry:is(.is-arriving,.is-arrived) {background:#070204}
 /* Wider than a phone, so it is cut off here and never makes the page itself scroll. */
@@ -21,7 +19,7 @@
 /* Once the film runs, the way out for a missing script must not go off in the middle of it. */
 #entry.is-filming>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {animation:none}
 @keyframes arrival-late {to{opacity:1}}
-#entry.is-arrived>.entry-light,#entry.is-arrived #entry-canvas,#entry.is-arrived .zip-inner-hearts,#entry.is-arrived .entry-zip::before {display:none}
+#entry.is-arrived>.entry-light,#entry.is-arrived #entry-canvas,#entry.is-arrived .zip-inner-hearts,#entry.is-arrived .entry-zip:is(*,#entry *)::before,#entry.is-arrived .entry-zip:is(*,#entry *)::after {display:none}
 /* The last line and then the logo rest on the dark that gathers at the top. */
 #entry:is(.is-arriving,.is-arrived)::after {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--shade);background:linear-gradient(#070204 9%,#070204eb 15%,#07020400 32%),linear-gradient(0deg,#070204d9,#07020400 20%)}
 #entry.is-arrived>.entry-zip {position:relative;z-index:1}
@@ -30,13 +28,13 @@
 #arrival {position:absolute;inset:0;z-index:3;overflow:hidden;cursor:pointer}
 #arrival[hidden],#arrival.is-over #arrival-skip {display:none}
 #arrival.is-over {pointer-events:none}
-#entry #arrival-line {position:absolute;left:0;right:0;margin:0;padding:0 5vw;text-align:center;opacity:0;font:400 clamp(2.7rem,min(15.5vw,8.4svh),6rem)/1.05 'Imperial Script','Playfair Display',cursive;color:#ffe9d8;text-shadow:0 2px 22px #070204cc;pointer-events:none;text-wrap:balance}
-/* What it is all for: said plainly, in the letters of the app itself. */
-#entry #arrival-line[data-line="2"] {font:500 clamp(1.7rem,min(9.1vw,6.6svh),4.6rem)/1.1 "Playfair Display",Georgia,serif;color:#fff1e4}
+#entry #arrival-line {position:absolute;left:0;right:0;margin:0;padding:0 5vw;text-align:center;opacity:0;font:500 clamp(1.7rem,min(9.1vw,6.6svh),4.6rem)/1.1 "Playfair Display",Georgia,serif;color:#fff1e4;text-shadow:0 2px 22px #070204cc;pointer-events:none;text-wrap:balance}
+/* Between the two rows of teeth there is room for one word a line. */
+#entry #arrival-line[data-line="0"] {left:50%;right:auto;translate:-50% 0;width:min-content;padding:0;font-size:clamp(2rem,min(10.5vw,7svh),4.6rem);line-height:1.08}
 #arrival-line em {font-style:italic;color:#f6cdb9}
 #arrival-cover {position:absolute;inset:0;z-index:2;background:#070204;opacity:0;pointer-events:none}
 /* While the film is on its way: one breathing hairline in the dark. */
 #entry.is-arriving:not(.is-filming)>#arrival-cover {opacity:1}
 #entry.is-arriving:not(.is-filming)>#arrival-cover::after {content:"";position:absolute;left:50%;top:50%;width:1px;height:58px;translate:-50% -50%;background:linear-gradient(#0000,#e9b59a,#0000);opacity:0;animation:arrival-wait 1.5s .7s ease-in-out infinite alternate}
 @keyframes arrival-wait {to{opacity:.9;scale:1 1.5}}
-#arrival-skip {position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-width:56px;min-height:44px;padding:.3rem .9rem;border:0;border-radius:30px;background:none;color:#f3d3c4b8;font-size:.92rem}
+#arrival-skip {position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-width:56px;min-height:44px;padding:.3rem .9rem;border:0;border-radius:30px;background:#070204b8;color:#f3d3c4;font-size:.92rem}

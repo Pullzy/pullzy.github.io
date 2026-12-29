@@ -247,14 +247,14 @@ globalThis.PullzyFlirtCore=(()=>{
 
     // Everyday talk stays with talk-core; temperament adds its own lines and now and then a photo nobody asked for.
     const base=talk.reply({text,media,person:{...person,tells:nature.tells},memory:{...keep,used},seed});
-    if(media && ["love","kiss","hug","wink","shy","rose","flirt","hot","date","dance","miss-you","peek","coy","balloon"].includes(talk.moodOf(media.key))) warm(.8);
+    if(media && ["love","kiss","hug","wink","shy","rose","flirt","hot","date","dance","miss-you","peek","coy","balloon"].includes(media.kind==="balloon" ? "balloon" : talk.moodOf(media.key))) warm(.8);
     else warm(.2);
     const extras={...keep,...base.memory};
     const result={...base,mood,photo:null,react:Boolean(media) && roll(7)<.35 || /(haha|hehe|😂)/.test(said),memory:extras};
     const doing=/ne yapiyorsun|napiyorsun|neredesin|nerdesin|what are you (doing|up to)|where are you/.test(said);
     const quiet=cold.test(said) || keep.cool || word("rahatsiz etme|yazma artik|ilgilenmiyorum|kotuyum|uzgun|agladim|bot musun|gercek misin|leave me alone|sad\\b|are you (a )?(real|bot|human)").test(said) && !doing;
     // A photo out of nowhere never cuts into something you are telling or asking.
-    const talking=!doing && (/\?/.test(said) || said.split(/\s+/).length>3 || /^(mood|ill|breakup|good|family|busy)$/.test(extras.thread || ""));
+    const talking=/^(nudge|balloon)$/.test(media?.kind) || !doing && (/\?/.test(said) || said.split(/\s+/).length>3 || /^(mood|ill|breakup|good|family|busy)$/.test(extras.thread || ""));
     if(!quiet && !talking && turn-(keep.photoTurn || 0)>=(doing ? 2 : 4) && roll(9)<(nature.open+moods[mood].open)*(doing ? .9 : .28)+keep.heat*.02){
       const shot=choose(person,keep,doing ? "any" : roll(4)<.6 ? "selfie" : "any",now,roll(5));
       if(shot){

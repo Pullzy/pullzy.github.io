@@ -27,7 +27,7 @@ window.ZippySocial = {
     remaining:(h,m)=>h+" sa "+m+" dk kaldı", reminderDone:"24 saatlik hatırlatma tamamlandı.", conversationStarted:"Sohbet başladı.",
     demoFooter:"PULLZY · PROTOTİP · ETİKETLİ DEMO BOTLARI", emptyFiltered:"Tercihlerine uyan başka profil kalmadı.",
     emptyAll:"Bu şehirdeki herkesi gördün. Geçtiklerine yeniden bakabilir veya başka bir şehir seçebilirsin.",deckAgain:"Geçtiklerime yeniden bak",
-    resetAll:"Her şeyi sıfırla", startOverTitle:"Profilin ve bu cihazdaki deneme sohbetlerin silinsin mi?",
+    resetAll:"Her şeyi sıfırla", accountDelete:"Hesabı sil", accountTitle:"Hesabın silinsin mi?", accountCopy:"Profilin, fotoğrafların, eşleşmelerin ve sohbetlerin bu cihazdan silinir. Geri alınamaz.", accountKeep:"Vazgeç", accountDeleted:"Hesabın bu cihazdan silindi.", startOverTitle:"Profilin ve bu cihazdaki deneme sohbetlerin silinsin mi?",
     cityTemplateBio:"Yeni bir tanışma ve güzel bir sohbet için buradayım."
   },
   en:{
@@ -56,7 +56,7 @@ window.ZippySocial = {
     remaining:(h,m)=>h+" hr "+m+" min left", reminderDone:"The 24-hour reminder window has ended.", conversationStarted:"Conversation started.",
     demoFooter:"PULLZY · PROTOTYPE · LABELLED DEMO BOTS", emptyFiltered:"No other profiles match your preferences.",
     emptyAll:"You’ve seen everyone in this city. Look again at the ones you passed, or pick another city.",deckAgain:"See the ones I passed",
-    resetAll:"Reset everything", startOverTitle:"Clear your profile and demo conversations on this device?",
+    resetAll:"Reset everything", accountDelete:"Delete account", accountTitle:"Delete your account?", accountCopy:"Your profile, photos, matches and chats are deleted from this device. This can’t be undone.", accountKeep:"Keep it", accountDeleted:"Your account was deleted from this device.", startOverTitle:"Clear your profile and demo conversations on this device?",
     cityTemplateBio:"Here for a new connection and a good conversation."
   }
 };

@@ -37,7 +37,7 @@ globalThis.PullzyVoicesCore=(()=>{
   }).map(([tongue,words])=>[tongue,new Set(words.split(" "))]));
   // One of these is enough on its own: nobody writes them in another language.
   const sure=Object.fromEntries(Object.entries({
-    tr:"selam merhaba slm mrb naber nbr nasilsin iyiyim kotu kotuyum fena evet hayir gunaydin tesekkurler sagol canim guzelim tatlim yorgunum sikildim napiyorsun olur tamam",
+    tr:"selam merhaba slm mrb naber nbr nasilsin iyiyim kotu kotuyum fena evet hayir gunaydin tesekkurler sagol canim guzelim tatlim yorgunum sikildim napiyorsun napiyosun napiyon naapiyosun nasisin nasilsiniz nerdesin nerelisin yapiyorsun yapiyosun olur tamam peki tabii yok",
     de:"hallo danke schlecht",fr:"bonjour salut coucou merci",es:"hola gracias buenas",it:"grazie",pt:"obrigado obrigada tudo"
   }).map(([tongue,words])=>[tongue,new Set(words.split(" "))]));
   // The language of a message, when two of its everyday words, or one that belongs to that language alone, leave no doubt.

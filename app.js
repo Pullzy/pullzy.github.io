@@ -129,7 +129,7 @@ function preferredLanguage(){
     .map(locale=>locale?.toLowerCase().split("-")[0])
     .find(locale=>supportedLanguages.includes(locale)) || "en";
 }
-const blank = () => ({atelier:{}, rememberProfile:false, entryDemoChecked:false, chatEffects:true, revealedLikes:{}, support:{appointments:[],consent:{}}, blocked:{}, unmatched:{}, presenceMode:"hidden", lastPass:null,secondLook:{},passed:{}, held:{}, heldCities:{}, profileNotes:{}, discoverFilters:null, likes:{}, incoming:{}, matches:{}, locale:preferredLanguage(), localeMode:"auto", sound:true, haptics:true, city:{id:homeCity}, me:null, signal:null, lastNudge:null});
+const blank = () => ({atelier:{}, guests:{}, rememberProfile:false, entryDemoChecked:false, chatEffects:true, revealedLikes:{}, support:{appointments:[],consent:{}}, blocked:{}, unmatched:{}, presenceMode:"hidden", lastPass:null,secondLook:{},passed:{}, held:{}, heldCities:{}, profileNotes:{}, discoverFilters:null, likes:{}, incoming:{}, matches:{}, locale:preferredLanguage(), localeMode:"auto", sound:true, haptics:true, city:{id:homeCity}, me:null, signal:null, lastNudge:null});
 const featuredCities = [homeCity,2643743,2988507,1850147,5128581,292223,1880252,2147714,3448439];
 const cityDirectory = window.ZippyCities;
 const citiesById = new Map(cityDirectory.map(entry=>[entry[0],entry]));
@@ -246,7 +246,17 @@ function readState() {
   }
   catch { return blank(); }
 }
+// The demo starts over with everyone on each new visit. A page opened from a table code carries on where it was.
+const visit=(()=>{
+  const mark="pullzy-visit",leave=()=>{try{localStorage.setItem(mark,String(Date.now()));}catch{}};
+  let open=false,left=0;
+  try{open=sessionStorage.getItem(mark)==="1";left=Number(localStorage.getItem(mark)) || 0;sessionStorage.setItem(mark,"1");}catch{}
+  addEventListener("pagehide",leave);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden) leave();});
+  return {fresh:!/^#[a-z]/.test(location.hash) && window.PullzyVisitCore.fresh({open,left,now:Date.now()}),forget(){try{localStorage.removeItem(mark);}catch{}}};
+})();
 let state = readState();
+if(visit.fresh && state.me){state=window.PullzyVisitCore.restart(state);persist();}
 for(const city of Object.values(state.savedAtlasCities || {})){
   if(!citiesById.has(city[0])){
     citiesById.set(city[0],city);
@@ -385,16 +395,7 @@ function renderDeck() {
   seedIncomingLike(available,now);
   renderDeckTools();
   el("selected-city").textContent = selectedCityLabel();
-  const empty = el("deck-empty");
   renderDiscoveryFilterCount();
-  const filteredOut = !available.length && countDiscoveryFilters()>0 &&
-    audience.some(profile=>canShowProfile(profile.id,now));
-  empty.querySelector("p").textContent = filteredOut ? t("filterEmpty") : visible.length ? t("emptyAll") : t("emptyFiltered");
-  const again = el("deck-again");
-  again.hidden = filteredOut || Boolean(available.length) || !visible.some(person=>state.passed[person.id]);
-  const emptyAction = empty.querySelector("button:not(#deck-again)");
-  emptyAction.dataset.nav = filteredOut ? "discovery-filter-menu" : "travel";
-  emptyAction.textContent = t(filteredOut ? "discoveryFilters" : "pickCity");
   const profile = available.find(entry=>entry.id === currentId) || available[0];
   currentId = profile?.id || null;
   profileElement.hidden = !profile;
@@ -402,18 +403,16 @@ function renderDeck() {
   el("profile-notes").hidden = !profile;
   el("deck-empty").hidden = Boolean(profile);
   renderAtelierTools();
-  if(!profile) return;
+  if(!profile){
+    window.PullzyMore.paint({visible,filtered:countDiscoveryFilters() ? audience.filter(person=>!meetsDiscoverFilters(person,state.discoverFilters) && canShowProfile(person.id,now)) : []});
+    return;
+  }
   window.PullzyRack?.deal(profile,available);
   if(lastSeen.at(-1)?.id!==profile.id) lastSeen = [...lastSeen,profile].slice(-30);
   paintDeckProfile(profile);
   window.PullzyFirst?.paint();
   redrawZipper();
 }
-el("deck-again").addEventListener("click",()=>{
-  for(const person of demoPeople(state.city)) delete state.passed[person.id];
-  lastSeen = [];
-  persist();renderDeck();
-});
 function paintDeckProfile(profile){
   el("profile-return").hidden = !isIncomingReady(profile.id) || !state.revealedLikes[profile.id];
   const origin=document.createElement("span");
@@ -931,8 +930,20 @@ el("reset").addEventListener("click",()=>{
   el("reset-menu").returnValue="";
   el("reset-menu").showModal();
 });
-el("reset-menu").addEventListener("close",()=>{
-  if(el("reset-menu").returnValue!=="confirm") return;
+el("reset-menu").addEventListener("close",()=>{if(el("reset-menu").returnValue==="confirm") startOver();});
+el("account-delete").addEventListener("click",()=>{
+  el("account-menu").returnValue="";
+  el("account-menu").showModal();
+});
+el("account-menu").addEventListener("close",()=>{
+  if(el("account-menu").returnValue!=="confirm") return;
+  // Nothing about you stays: not the profile, not the people, not the first visit either.
+  for(const key of [saveKey,"pullzy-arrival"]) try{localStorage.removeItem(key);}catch{}
+  visit.forget();
+  startOver();
+  toast(t("accountDeleted"));
+});
+function startOver(){
   const {locale,localeMode,sound,haptics} = state;
   state = {...blank(),locale,localeMode,sound,haptics};
   resetEntryLocation();
@@ -948,7 +959,7 @@ el("reset-menu").addEventListener("close",()=>{
   renderHeartBadge();
   show("entry");
   paintEntry(0);
-});
+}
 window.addEventListener("resize",redrawZipper);
 motion.addEventListener("change",()=>{
   if(activeScreen === "cinema" && el("cinema").classList.contains("is-burning")) fire.start({reduced:motion.matches});

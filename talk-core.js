@@ -5,7 +5,13 @@
 globalThis.PullzyTalkCore=(()=>{
   // Follow-ups, reactions and everyday events live in talk-threads.js.
   const {threads}=globalThis.PullzyTalkThreads,events=Object.entries(threads).filter(([,thread])=>thread.match);
-  const plain=text=>String(text || "").toLocaleLowerCase("tr").replaceAll("ı","i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").trim();
+  // Everyday spelling is put back into full words, so "napıyosun" is understood like "ne yapıyorsun".
+  const spelling=[[/([a-z])\1{2,}/g,"$1"],[/\bn+a+[bp]+i?y+(o+|a+)(r?s[iu]?n|n|r?sunuz)?\b/g,"ne yapiyorsun"],[/\bn[eab]*pi?o?sun\b|\bnpyrsn\b|\bnapion\b/g,"ne yapiyorsun"],[/\bnapt[iu]n\b/g,"ne yaptin"],[/\bnap(i?ca|aca)[kn]?(s[iu]n|n)?\b/g,"ne yapacaksin"],[/\bnapa(yim|cam)\b/g,"ne yapayim"],
+    [/\bna+ber+\b|\bnbr\b|\bnaburun\b/g,"naber"],[/\bnoldu\b/g,"ne oldu"],[/\bnoluyo?r?\b/g,"ne oluyor"],[/\bn[ei]rdesin\b/g,"neredesin"],[/\bnassin\b|\bnasi(l)?sn?\b|\bnslsn\b/g,"nasilsin"],[/\bnasisin\b/g,"nasilsin"],[/\bnasi\b/g,"nasil"],[/\borda\b/g,"orada"],[/\bburda\b/g,"burada"],[/\bnerde\b/g,"nerede"],[/\bii+(y[iu]m)?\b/g,"iyi$1"],[/\biim\b/g,"iyiyim"],[/\bt[ae]?mm\b/g,"tamam"],[/\bt(e?s)k(ler)?\b/g,"tesekkurler"],
+    [/\bevt\b/g,"evet"],[/\bhyr\b/g,"hayir"],[/\bsaol+\b/g,"sagol"],[/\bdi+l\b|\bdeil\b/g,"degil"],[/\bbi\b/g,"bir"],[/\bbi(s|r s)e?i?y?\b/g,"bir sey"],[/\bbir sey(ler)?\b/g,"bir sey$1"],[/\bgorusrz\b/g,"gorusuruz"],[/\bcnm\b/g,"canim"],
+    [/([a-z][iu]yo)n\b/g,"$1rsun"],[/([a-z][iu]yo)(sun(uz)?|m|lar|z)?\b/g,(_,stem,end="")=>stem+"r"+(end==="m" ? "um" : end==="z" ? "uz" : end)],[/([a-z][iu]yorum|[a-z]iyorsun|(?:di|du|ti|tu)n|\bvar|\byok)(mi|mu)\b/g,"$1 $2"]];
+  const tidy=said=>spelling.reduce((text,[pattern,full])=>text.replace(pattern,full),said);
+  const plain=text=>tidy(String(text || "").toLocaleLowerCase("tr").replaceAll("ı","i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").trim());
   const word=list=>new RegExp("(^|[^a-z0-9])("+list+")");
   // say: something about themselves · ask: a question, quick answers, and what they say once it is answered
   const topics={
@@ -53,6 +59,16 @@ globalThis.PullzyTalkCore=(()=>{
     [["En son ne zaman planı bırakıp akışına uydun?","When did you last drop the plan and just go?"],[["Geçen hafta","Last week"],["Hatırlamıyorum","Can’t remember"]],["Bir gün birlikte planı unutalım o zaman.","Then let’s forget the plan together one day."],"self"],
     [["Bir ilk buluşmada seni ne rahatlatır?","What puts you at ease on a first date?"],[["Gülmek","Laughing"],["Güzel bir mekân","A nice place"],["Acele etmemek","No rush"]],["Benim için de aynı, ilk beş dakikayı atlatınca kolay.","Same here. After the first five minutes it’s easy."],"date"]
   ];
+  // What a question asks for. Only questions about liking or wanting get a cheerful yes; "is it?" and "did you?" get an honest maybe.
+  function questionKind(said){
+    if(/neden|niye|nicin|why/.test(said)) return "why";
+    if(/ne zaman|kacta\b|when/.test(said)) return "when";
+    if(/\b(kim(i|in|e|inle|ler)?)\b|\bwho/.test(said)) return "who";
+    if(/\bkac\b|ne kadar|how (many|much|long|often)/.test(said)) return "much";
+    if(/\b(ne(yi|ye|yin|ler|den)?|nasil|hangi(si)?|nere\w*|what|how|which|where)\b/.test(said)) return null;
+    if(/(sever|sevi(yor|r)|ister|istiyor|hoslan|olur|inanir|ozler) ?(mu|mi)|do you (like|love|want|enjoy)|would you/.test(said)) return "yesno";
+    return /\b(mi|mu)(sin|sun|yim|yum|yiz|yuz|ydi|ydu|ydin|ydun)?\b|\b(do|are|have|did|is|can|will|has|was) (you|it|he|she|they|we|there)\b/.test(said) ? "maybe" : null;
+  }
   // What the person does when the message is about the conversation itself.
   const intents=[
     ["real",word("bot musun|robot|gercek misin|gercek biri|yapay zeka|are you (a )?(bot|real|human)|ai\\b"),{say:[["Dürüst olayım: ben Pullzy’nin demo karakteriyim, gerçek bir kişi değilim. Ama sohbeti ciddiye alırım.","I’ll be honest: I’m a Pullzy demo character, not a real person. I still take our chat seriously."]]}],
@@ -61,15 +77,45 @@ globalThis.PullzyTalkCore=(()=>{
     ["intimate",word("ciplak|seks|sevis|nude|naked|sex\\b|sexy pic"),{say:[["Orası bana hızlı geldi. Önce birbirimizi tanıyalım.","That’s too fast for me. Let’s get to know each other first."],["O konuya girmeyeyim. Sana başka bir şey sorabilir miyim?","I’d rather not go there. Can I ask you something else?"]]}],
     ["contact",word("instagram|insta\\b|whatsapp|telefon numara|numaran|numarani|phone number|your number|snapchat|telegram"),{say:[["Şimdilik buradan yazışalım, biraz tanıyınca bakarız.","Let’s stay here for now and see once we know each other better."],["Numara için erken, ama sohbet için hiç geç değil.","Too early for numbers, never too late to talk."]],question:.8}],
     ["stop",word("rahatsiz etme|yazma artik|istemiyorum|ilgilenmiyorum|leave me alone|not interested|stop texting"),{say:[["Anladım, zorlamam. Konuşmak istersen buradayım.","Understood, no pressure. I’m here if you feel like talking."],["Tamam, burada bırakalım. Kendine iyi bak.","Okay, let’s leave it here. Take care."]]}],
+    ["money",word("para (gonder|yolla|at\\b|ver|lazim)|borc ver|iban|kripto|send (me )?money|crypto"),{say:threads.money.react}],
+    ["confused",word("anlamadim|ne demek|ne diyorsun|ne alaka|alakasiz|ne sacma|sacmal|sacma\\b|soruma cevap|(cevap|yanit) (vermedin|vermiyor)|onu sormadim|oyle demedim|(i )?(don't|didn't) (get|understand)|what do you mean|makes? no sense|didn't answer|not what i asked"),{say:threads.confused.react}],
+    ["presence",word("orada misin|burada misin|nereye kayboldun|neden yazmiyorsun|niye yazmiyorsun|cevap ver\\b|cevap yaz|online misin|musait misin|are you there|you there|still there"),{say:threads.presence.react}],
+    ["listen",word("(bir sey|soru) (sor|soyle|soyli|diyec|danis)|sorabilir mi|can i (ask|tell)|tell you something|a question"),{say:threads.listen.react}],
+    ["fine",word("neyin var|ne oldu( sana)?[ ?!.]*$|mutlu musun|iyi misin|keyfin nasil|what's wrong|are you (ok|okay|happy|alright)"),{say:threads.fine.react}],
+    ["sky",word("hava(lar)? nasil|how's the weather|what's the weather"),{say:threads.skyhere.react}],
+    ["colour",word("(hangi|sevdigin|favori) renk|rengin ne|favou?rite colou?r"),{say:threads.colour.react}],
+    ["name",word("(adin|ismin|isim|adiniz) (ne|nedir|neydi)|adini soyle|what's your name|your name\\?"),{name:true}],
+    ["about",word("(kendinden|kendini|kendin hakkinda|biraz sen)( biraz)?( de)?( bana)? ?(bahset|anlat|tanit)|(anlat|bahset)\\w* (bana )?kendin|seni tanimak|nasil birisin|about yourself|who are you|(hobi|ilgi alan)|bos zaman|neler(den hoslan| yaparsin| seversin)|ne yapmayi sev|ne yapmaktan|hobby|hobbies|free time|for fun"),{self:true}],
+    ["know",word("tanisalim|tanisabilir|tanismak ister|get to know"),{say:threads.know.react,question:1}],
+    ["today",word("(gunun|bugun(un)?|haftan|aksamin) (nasil|ne)|bugun ne(ler)? yap|ne(ler)? yaptin|aksam ne yap|how was your (day|week|evening)|what did you do"),{say:threads.today.react,back:[["Senin günün nasıl geçti?","How was your day?"]]}],
+    ["eaten",word("(yemek|bir sey|kahvalti|aksam yemegi)( ne)? (yedin|yaptin|ettin)|ne yedin|yedin mi|ac misin|karnin|(did|have) you (eat|eaten)|are you hungry|had (dinner|lunch|breakfast)"),{say:threads.eaten.react}],
+    ["awake",word("uyudun|uyuyor|uyanik|uyumadin|uyku tut|are you (awake|asleep|sleeping)|still up"),{say:threads.awake.react}],
+    ["athome",word("evde misin|disarida misin|disarda misin|yalniz misin|tek misin|kiminle(sin)?\\b|kimle(sin)?\\b|yaninda kim|are you (home|at home|alone|out)|who are you with"),{say:threads.athome.react}],
+    ["liked",word("(beni|bende|neyimi|neden|niye|profilim\\w*) (neden |niye |ne )?(begen|sectin|hoslan)|why did you (like|pick|match)|what do you like about me"),{say:threads.liked.react}],
+    ["thinking",word("ne dusunuyorsun|aklindan ne|aklinda ne|ne geciyor aklin|what are you thinking|on your mind"),{say:threads.thinking.react}],
+    ["wear",word("ne giy|ustunde ne|uzerinde ne|what are you wearing"),{say:threads.wear.react}],
+    ["siblings",word("kardesin (var|yok|kac)|kac kardes|(any|have) (brothers|sisters|siblings)"),{say:threads.siblings.react}],
+    ["drinks",word("sigara|alkol|icki|do you (smoke|drink)|smoke"),{say:threads.drinks.react}],
+    ["sign",word("burcun|hangi burc|your sign|star sign|zodiac"),{say:threads.sign.react}],
+    ["tall",word("boyun (kac|ne|uzun|kisa)|kac boy|kilon|kac kilo|how tall|your height"),{say:threads.tall.react}],
+    ["call",word("ara beni|beni ara\\b|arasana|arayayim|arayabilir|goruntulu|telefonda konus|sesini duy|call me|video call|can i call"),{say:threads.call.react}],
+    ["visit",word("bana gel|gelsene|gel yanima|yanima gel|sana gel(eyim|sem)|eve gel|come over|my place|your place"),{say:threads.visit.react}],
+    ["past",word("(son|eski|kac) (iliski|sevgili)|iliskin (ne|neden) |neden (ayrildin|bitti)|last relationship|your ex\\b|why did you break"),{say:threads.past.react}],
+    ["others",word("baska(siyla| biri| kimse| kac)|kac kisi(yle|le) |other people|talking to (anyone|others)"),{say:threads.others.react}],
+    ["team",word("hangi takim|takimin|kimi tutuyorsun|galatasaray|fenerbahce|besiktas|trabzonspor|which team|your team"),{say:threads.team.react}],
+    ["clock",word("saat kac(?! )|saat kac (oldu|simdi)|what time is it"),{say:threads.clock.react}],
+    ["really",/^(ciddi misin|cidden( mi)?|gercekten( mi)?|harbi( mi)?|valla( mi)?|yok artik|hadi canim|inanmiyorum|emin misin|yalan( soyluyorsun)?|really|seriously|for real|no way|are you serious|are you sure)[ ?!.]*$/,{say:threads.really.react}],
+    ["filler",/^(h+m+|e+h?|ee+ anlat|anlat( bakalim| hadi)?|devam( et)?|baska\??|go on|so\??|well\??)[ .!?…]*$/,{filler:true}],
+    ["nothing",/^(hic(bir sey)?( yapmiyorum)?|oturuyorum( oyle| evde| iste)*|(oyle )?takiliyorum|yatiyorum oyle|nothing( much)?|not much|just chilling)[ .!]*$/,{say:threads.nothing.react,question:.6}],
     ["down",word("yorgun|yoruldum|kotuyum|uzgun|moralim|zor bir gun|zor gun|bitkin|stres|agladim|tired|sad\\b|rough day|long day|stressed|exhausted"),{say:[["Zor bir gün geçmiş gibi. Anlatmak ister misin, yoksa kafanı mı dağıtayım?","Sounds like a hard day. Want to talk about it, or shall I distract you?"],["Üzüldüm. Bugün kendine yumuşak davran. İstersen anlat, dinlerim.","I’m sorry. Go easy on yourself today. Tell me if you like, I’ll listen."]],gif:"hug",asks:"mood",chips:[["Biraz anlatayım","I’ll tell you"],["Kafamı dağıt","Distract me"]]}],
     ["meet",word("bulusalim|bulusmak|bulusur|gorusmek ister|gorusebilir|musait mi|ne zaman gorus|disari cikalim|let's meet|meet up|go out|wanna meet|grab a|free (tonight|tomorrow|this)"),{say:[["Olur, isterim. “Buluşma öner”den gün ve yer seç, birlikte netleştirelim.","I’d like that. Pick a day and place with “Suggest a date” and we’ll settle it."],["Kalabalık, rahat konuşabileceğimiz bir yer olsun. “Buluşma öner”den gün seçer misin?","Somewhere public where we can talk. Will you pick a day with “Suggest a date”?"],["Bana hafta içi akşamları uyar. Sen ne dersin?","Weekday evenings work for me. You?"]],chips:[["Hafta içi olsun","A weekday"],["Hafta sonu daha iyi","Weekend is better"],["Önce biraz yazışalım","Let’s chat a bit first"]],asks:"meet"}],
     ["howareyou",word("nasilsin|nasil gidiyor|naber|ne haber|n'aber|nbr\\b|how are you|how's it going|how are things|what's up|wyd\\b"),{say:[["İyiyim, bugün biraz koşturmacalıydı ama akşamı güzel geliyor.","I’m good. Busy day, but the evening looks nice."],["Fena değilim, sen yazınca daha iyi oldum.","Not bad, better now that you wrote."],["İyiyim, çayımı koydum, sana bakıyorum.","Good. Tea’s ready and I’m all yours."]],back:[["Sen nasılsın?","How are you?"],["Senin günün nasıl geçti?","How was your day?"]],chips:[["İyiyim","I’m good"],["Yorucuydu","It was tiring"],["Şimdi daha iyi","Better now"]],asks:"mood"}],
-    ["doing",word("ne yapiyorsun|napiyorsun|napiyon|napiosun|ne yapiyosun|what are you doing|what are you up to"),{say:[["Müzik açtım, mutfağı topluyormuş gibi yapıyorum.","Music’s on and I’m pretending to tidy the kitchen."],["Balkonda oturuyorum, şehir sesi dinliyorum.","Sitting on the balcony, listening to the city."],["Günü kapatıyordum, sen yazdın.","I was wrapping up the day, then you wrote."]],back:[["Sen ne yapıyorsun?","What about you?"]],chips:[["Uzanıyorum","Lying down"],["Yoldayım","On my way"],["Seninle yazışıyorum","Texting you"]],asks:"doing"}],
+    ["doing",word("ne(ler)? yapiyorsun|napiyorsun|napiyon|napiosun|ne yapiyosun|what are you doing|what are you up to"),{say:[["Müzik açtım, mutfağı topluyormuş gibi yapıyorum.","Music’s on and I’m pretending to tidy the kitchen."],["Balkonda oturuyorum, şehir sesi dinliyorum.","Sitting on the balcony, listening to the city."],["Günü kapatıyordum, sen yazdın.","I was wrapping up the day, then you wrote."]],back:[["Sen ne yapıyorsun?","What about you?"]],chips:[["Uzanıyorum","Lying down"],["Yoldayım","On my way"],["Seninle yazışıyorum","Texting you"]],asks:"doing"}],
     ["work",word("ne is yap|isin ne|meslegin|ne is\\b|calisiyor musun|what do you do|your job|work as"),{work:true,back:[["Sen ne iş yapıyorsun?","What do you do?"],["Peki sen, gün boyu neyle uğraşıyorsun?","And you, what fills your days?"]],chips:[["Öğrenciyim","I’m a student"],["Ofiste çalışıyorum","I work in an office"],["Kendi işim var","I run my own thing"]],asks:"work"}],
-    ["where",word("nerede yasiyor|nerelisin|nerdesin|neredesin|hangi sehir|where do you live|where are you"),{city:true,back:[["Sen şehirde en çok nerede vakit geçiriyorsun?","Where do you spend most of your time?"]],chips:[["Sahilde","By the water"],["Merkezde","Downtown"],["Evde","At home"]],asks:"place"}],
+    ["where",word("nerede yasiyor|nerelisin|nerdesin|neredesin|nerdensin|neredensin|nereden yaz|nerde oturuyor|nerede otur|hangi sehir|where do you live|where are you"),{city:true,back:[["Sen şehirde en çok nerede vakit geçiriyorsun?","Where do you spend most of your time?"]],chips:[["Sahilde","By the water"],["Merkezde","Downtown"],["Evde","At home"]],asks:"place"}],
     ["roots",word("buyudum|dogdum|memleketim|tasindim|grew up|born in|moved (here|to)"),{say:[["Orada büyümek nasıldı? Bir gün bana sevdiğin sokağı gösterirsin.","What was growing up there like? Show me your favourite street one day."],["İnsan geldiği yeri biraz yanında taşıyor. Sende bunu görmek isterim.","We all carry where we’re from. I’d like to see that in you."]]}],
     ["age",word("kac yas|yasin kac|how old"),{age:true,asks:"age"}],
-    ["seeking",word("ne ariyorsun|ciddi (bir )?(iliski|misin)|iliski mi|what are you looking for|looking for something"),{say:[["Acele etmeden tanımak istiyorum. İyi giderse adını sonra koyarız.","I want to take my time. If it goes well, we’ll name it later."],["Güldüğüm ve rahat konuştuğum birini arıyorum. Gerisi kendiliğinden gelir.","Someone I laugh and talk easily with. The rest follows."]],back:[["Sen ne arıyorsun?","And you?"]],chips:[["Ciddi bir şey","Something serious"],["Bakalım, akışına","Let’s see"],["Önce arkadaşlık","Friends first"]],asks:"seeking"}],
+    ["seeking",word("ne ariyorsun|ciddi (bir )?iliski|iliski mi|what are you looking for|looking for something"),{say:[["Acele etmeden tanımak istiyorum. İyi giderse adını sonra koyarız.","I want to take my time. If it goes well, we’ll name it later."],["Güldüğüm ve rahat konuştuğum birini arıyorum. Gerisi kendiliğinden gelir.","Someone I laugh and talk easily with. The rest follows."]],back:[["Sen ne arıyorsun?","And you?"]],chips:[["Ciddi bir şey","Something serious"],["Bakalım, akışına","Let’s see"],["Önce arkadaşlık","Friends first"]],asks:"seeking"}],
     ["joke",word("saka yap|fikra|guldur|espri|tell me a joke|make me laugh"),{say:[["Fermuar fermuara ne demiş? “Seninle bir araya gelince kapanıyor konu.”","What did one zip say to the other? “We just clicked.”"],["İlk buluşmaya erken gittim, garsonla arkadaş oldum. Şimdi iki kişilik indirim var.","I got to a date so early I befriended the waiter. We get a discount now."]],gif:"laugh"}],
     ["single",word("evli misin|sevgilin (var|yok)|bekar misin|iliskin var|are you (single|married|seeing)|(have|got) a (boyfriend|girlfriend|partner)"),{say:[["Bekârım. Yoksa burada olmazdım.","I’m single. I wouldn’t be here otherwise."],["Hayatımda biri yok, gönül rahatlığıyla yazabilirsin.","There’s no one in my life, so write away."]]}],
     ["kids",word("cocugun var|cocuk var mi|cocuk ister|do you have (kids|children)|want (kids|children)"),{say:[["Çocuğum yok. O konuyu tanıdıkça konuşmayı severim.","I don’t have kids. That’s a talk for when we know each other better."]]}],
@@ -77,15 +123,15 @@ globalThis.PullzyTalkCore=(()=>{
     ["shotwhere",word("nerede cek|nerede bu|burasi nere|bu nerede|where (was|is) (this|that|it)"),{say:[["Buraya çok uzak değil. Bir gün gösteririm.","Not far from here. I’ll show you one day."]]}],
     ["unsure",/^((ya |valla |hic )?(bilmem|bilmiyorum|bilemedim|emin degilim|karar veremedim|fikrim yok)|no idea|not sure|(i )?(don't|dont) know|idk)( ki| ya)?[ .!,]*$/,{say:[["Olsun, hemen cevap şart değil.","That’s fine, no need to know right away."],["Düşün, ben beklerim.","Think about it, I can wait."]],question:.7}],
     ["bored",word("sikildim|canim sikil|bored"),{say:[["O zaman hızlı bir soru, düşünmeden cevapla.","Quick question then, answer without thinking."],["Sıkılmana izin veremem, hemen soruyorum.","I can’t allow that. Here’s a question."]],question:1}],
-    ["compliment",word("guzelsin|cok guzel(sin| gorun| cik)|cok guzel[.! ]*$|cok hos(sun)?\\b|tatlisin|yakisikli|harikasin|gozlerin|gulusun|beautiful|gorgeous|cute\\b|handsome|pretty\\b|your (eyes|smile)"),{say:[["Teşekkür ederim, yüzüm kızardı.","Thank you, I’m blushing."],["Güzel söyledin. Şimdi sıra bende: yazış tarzın hoşuma gidiyor.","That’s sweet. My turn: I like the way you write."],["Bunu kopyalayıp kötü günler için saklıyorum.","I’m saving that for a bad day."]],gif:"shy"}],
-    ["love",word("seni sev|senden hoslan|asik ol|ozledim|love you|i like you|miss you|crush"),{say:[["Biraz erken belki ama gülümsettin.","Maybe a little early, but you made me smile."],["Böyle yazınca ne diyeceğimi şaşırıyorum.","You leave me lost for words."]],gif:"shy",question:.5}],
+    ["compliment",word("guzelsin|cok guzel(sin| gorun| cik)|cok guzel[.! ]*$|cok hos(sun)?\\b|tatlisin|yakisikli|harikasin|gozlerin|gulusun|beautiful|gorgeous|komiksin|cute\\b|handsome|pretty\\b|your (eyes|smile)"),{say:[["Teşekkür ederim, yüzüm kızardı.","Thank you, I’m blushing."],["Güzel söyledin. Şimdi sıra bende: yazış tarzın hoşuma gidiyor.","That’s sweet. My turn: I like the way you write."],["Bunu kopyalayıp kötü günler için saklıyorum.","I’m saving that for a bad day."]],gif:"shy"}],
+    ["love",word("seni sev|senden hoslan|asik ol|ozledim|ozledin|love you|i like you|miss you|crush"),{say:[["Biraz erken belki ama gülümsettin.","Maybe a little early, but you made me smile."],["Böyle yazınca ne diyeceğimi şaşırıyorum.","You leave me lost for words."]],gif:"shy",question:.5}],
     ["night",word("iyi geceler|uyuyacagim|uykum|yatiyorum|good night|goodnight|going to bed"),{say:[["İyi geceler, güzel uyu. Yarın kaldığımız yerden devam ederiz.","Good night, sleep well. We’ll pick this up tomorrow."],["Tatlı rüyalar. Sabah ilk mesaj kimden gelecek bakalım.","Sweet dreams. Let’s see who texts first in the morning."]],gif:"sleepy"}],
     ["bye",word("gorusuruz|hadi ben|kacmam lazim|cikmam lazim|bye\\b|talk later|gotta go|see you"),{say:[["Görüşürüz! Aklımda yarım kalan bir soru var, sonra sorarım.","See you! I have one question left, I’ll save it."],["Tamam, kendine iyi bak. Yine yaz.","Okay, take care. Write again."]]}],
     ["morning",word("gunaydin|good morning"),{say:[["Günaydın! Kahven yanında mı?","Good morning! Got your coffee?"],["Günaydın, güne seninle başlamak iyi oldu.","Morning! Nice way to start the day."]],chips:[["Evet, hazır","Yes, ready"],["Daha uyanmadım","Not awake yet"]],asks:"morning"}],
     ["thanks",word("tesekkur|sag ol|sagol|eyvallah|thank|thx\\b"),{say:[["Rica ederim.","You’re welcome."],["Ne demek, keyifle.","Any time."]],question:.5}],
     ["laugh",/(haha|hehe|ahah|sjsj|asdf|:d\b|😂|🤣|\blol\b|cok komik|that's funny)/,{say:[["Güldürebildiysem bugünlük görevim tamam.","If I made you laugh, my work here is done."],["Gülüşünü duyar gibi oldum.","I could almost hear that laugh."]],question:.7}],
     ["sorry",word("pardon|ozur|kusura bakma|gec yaz|sorry"),{say:[["Sorun değil, hiç dert etme.","No worries at all."],["Önemli değil, buradayım.","It’s fine, I’m here."]],question:.6}],
-    ["hello",word("selam|merhaba|slm\\b|mrb\\b|hey\\b|heyy|hi\\b|hello|hola|bonjour|hallo"),{say:[["Selam! Yazmana sevindim.","Hey! Glad you wrote."],["Merhaba! Ben de tam ne yazsam diye düşünüyordum.","Hi! I was just wondering what to write."]],question:1}]
+    ["hello",word("selam|iyi (aksamlar|gunler)|merhaba|slm\\b|mrb\\b|hey\\b|heyy|hi\\b|hello|hola|bonjour|hallo"),{say:[["Selam! Yazmana sevindim.","Hey! Glad you wrote."],["Merhaba! Ben de tam ne yazsam diye düşünüyordum.","Hi! I was just wondering what to write."]],question:1}]
   ];
   // Subjects nobody jumps away from.
   const heavy=["mood","ill","breakup","trouble"];
@@ -221,6 +267,9 @@ globalThis.PullzyTalkCore=(()=>{
     const about=name=>{
       const plan=intents.find(([key])=>key===name)[2];
       if(plan.work) return person.work ? ["Kartvizitimde “"+person.work[0]+"” yazıyor, severek yapıyorum.","My business card says “"+person.work[1]+"”, and I enjoy it."] : ["Şu ara kendi projelerimle uğraşıyorum.","I’m busy with my own projects these days."];
+      if(plan.name) return ["Adım "+(person.name || "yok")+". Bir kere söyleyince akılda kalıyor.","I’m "+(person.name || "nobody")+". Easy to remember once you’ve said it."];
+      // What they do with their time comes from their own profile.
+      if(plan.self){const own=(person.interests || []).find(key=>topics[key]?.say.some(line=>!used.includes(line[0]))) || (person.interests || []).find(key=>topics[key]) || "coffee";thread=own;depth=1;return pick(topics[own].say);}
       if(plan.city) return ["Şu an "+(person.city || "şehir")+" çevresindeyim, yürüyerek gezmeyi seviyorum.","I’m around "+(person.city || "the city")+" and I like exploring on foot."];
       if(plan.thread){thread=plan.thread;depth=1;}
       if(plan.speak){
@@ -252,6 +301,12 @@ globalThis.PullzyTalkCore=(()=>{
     };
     const quick=Boolean(memory.asked && memory.chips?.some(chip=>chip===said || said.length>3 && (chip.includes(said) || said.includes(chip) && said.length<chip.length+14)));
 
+    // A buzz or a balloon is answered in words, like anything else.
+    if(media && threads[media.kind+(media.kind==="nudge" ? "d" : "ed")]){
+      lines.push(pick(threads[media.kind+(media.kind==="nudge" ? "d" : "ed")].react));
+      if(often(.35,2)) lines.push(forward());
+      return done();
+    }
     if(media){
       const mood=moodOf(media.key);
       lines.push(pick(moods[mood][1]));
@@ -260,7 +315,7 @@ globalThis.PullzyTalkCore=(()=>{
       else if(mood!=="sleepy" && mood!=="nope" && often(.4,2)) lines.push(forward());
       return done();
     }
-    const asks=/\?|(^|\s)(mi|mu|misin|musun|ne|neden|nasil|hangi|kim|what|why|how|which|who|do you|are you)(\s|$)/.test(said);
+    const asks=/\?|(^|\s)(mi|mu|misin|musun|miyim|miyiz|muyum|muyuz|midir|ne|neler|kac|nerede|niye|neden|nasil|hangi|kim|(what|why|how|which|who|where|when)('s)?|(do|are|have|did|can|would|will) (you|i|we))(\s|$)/.test(said);
     // Their question comes back to them.
     if(/(iyi|fena degil|idare|good|fine|okay|not bad)\w*[ ,.]+(ya )?(sen|you|and you|u)\b/.test(said) && memory.asked!=="mood"){lines.push(about("howareyou"));return done();}
     if(youToo.test(said) && /nasil|how are you/.test(said) && (memory.asked!=="mood" || !feeling(said))){lines.push(about("howareyou"));return done();}
@@ -307,6 +362,7 @@ globalThis.PullzyTalkCore=(()=>{
         lines.push(pick(greeted));asked="mood";thread="day";depth=0;chips=intents.find(([key])=>key==="howareyou")[2].chips;
         return done();
       }
+      if(plan.filler){lines.push(forward() || pick(generic.tell));return done();}
       lines.push(about(name));
       if(plan.gif && often(.6,1)) gif=plan.gif;
       if(plan.back) lines.push(pick(plan.back));
@@ -334,9 +390,10 @@ globalThis.PullzyTalkCore=(()=>{
     }
     if(asks){
       // No subject of its own: the question belongs to what you were already talking about.
-      const kind=/neden|niye|nicin|why/.test(said) ? "why" : /ne zaman|when|kacta/.test(said) ? "when" : /(^|\s)(mi|mu|misin|musun|miydi)(\s|\?|$)|(mi|mu|sin|sun)\?|(sever|ister|yapar|gider|var) m|do you|are you|have you|did you/.test(said) ? "yesno" : null;
-      lines.push(kind ? react(kind) : topics[thread] ? pick(topics[thread].say) : pick(generic.question));
-      if(kind && often(.5)) lines.push(thread ? on(thread) : null);
+      const kind=questionKind(said);
+      // Only a short "and which one?" still belongs to the subject; anything else gets an honest answer of its own.
+      lines.push(kind ? pick(threads[kind].react) : topics[thread] && /hangi|sence|sende|which|favou?rite|yours?\b/.test(said) && said.split(/\s+/).length<4 ? pick(topics[thread].say) : pick(generic.question));
+      if(kind && !lines[0][0].includes("?") && often(.5)) lines.push(thread ? on(thread) : null);
       return done();
     }
     if(thread && (depth<5 || heavy.includes(thread))){

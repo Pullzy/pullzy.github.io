@@ -59,7 +59,7 @@ window.PullzyTalk=(()=>{
       enqueueBotReply(match,{due:Math.round(due),typingFrom,talk:true,entry});
     });
     match.talkBefore=match.talk || {};
-    match.talkSize=items.length+(answer.react ? 1 : 0)+(answer.plan ? 1 : 0);
+    match.talkSize=match.replies.filter(reply=>reply.talk && reply.entry?.nudge).length+items.length+(answer.react ? 1 : 0)+(answer.plan ? 1 : 0);
     match.talk=answer.memory;
     match.quick=answer.chips;
     return due;
@@ -91,6 +91,8 @@ window.PullzyTalk=(()=>{
       match.talk=waiting.length===match.talkSize ? match.talkBefore : {...match.talk,asked:null,chips:[]};
     }
     match.quick=[];
+    // A buzz or a balloon is said with a word or two; now and then a buzz comes straight back.
+    const effect=entry.nudge ? "nudge" : entry.balloon ? "balloon" : "",media=effect ? {kind:effect} : entry.media;
     if(entry.invite){
       const hour=new Date(entry.invite.when).getHours(),accepted=entry.invite.when>Date.now() && hour>=9 && hour<22;
       const line=accepted ? [entry.invite.place+" güzel bir seçim. O saatte görüşmek bana uyar.",entry.invite.place+" sounds good. That time works for me."] :
@@ -103,17 +105,17 @@ window.PullzyTalk=(()=>{
     const text=entry.text || entry.profileComment?.text || "";
     follow(id,text);
     // Whatever you wrote while they were away is read together.
-    const unread=waiting.length && !entry.media && !entry.photo ? match.unheard || [] : [],all=[...unread,text].filter(Boolean).slice(-3);
+    const unread=waiting.length && !media && !entry.photo ? match.unheard || [] : [],all=[...unread,text].filter(Boolean).slice(-3);
     match.unheard=all;
     const heard=all.flatMap(said=>[said,voices.understand(said)]).filter(Boolean).join(" ");
     const who=persona(person),memory={...match.talk,met:match.messages.some(message=>message.side==="bot" && message.reply)};
     // An invitation is answered as one: which day, what time, and then the shared plan.
-    const invited=!entry.media && !entry.photo && window.PullzyInviteCore.reply({text:heard,memory,nature:person.nature,areas:window.PullzyPlan.areas(id),seed:seedOf(id)});
-    const reply=invited || flirt.reply({text:heard,media:entry.media,photo:entry.photo,person:who,memory,seed:seedOf(id)});
+    const invited=!media && !entry.photo && window.PullzyInviteCore.reply({text:heard,memory,nature:person.nature,areas:window.PullzyPlan.areas(id),seed:seedOf(id)});
+    const reply=invited || flirt.reply({text:heard,media,photo:entry.photo,person:who,memory,seed:seedOf(id)});
     if(reply.spoke) match.speaks=reply.spoke;
     const intent=core.intents.find(([,pattern])=>pattern.test(core.plain(heard)))?.[0] || "",turn=reply.memory?.turn || 1,now=Date.now();
     // Nobody disappears for minutes after bad news, a question about being a bot, or a boundary.
-    const calm=/^(bot|down|stop|rude|meet|night|bye|photo|speak)$/.test(intent) || /^(mood|ill|breakup)$/.test(reply.memory?.thread || "") || Boolean(reply.photo);
+    const calm=/^(bot|down|stop|rude|meet|night|bye|photo|speak)$/.test(intent) || /^(mood|ill|breakup)$/.test(reply.memory?.thread || "") || Boolean(reply.photo || effect);
     let wait=(match.awayUntil || 0)-now;
     if(calm || wait<=0){
       const pace=window.PullzyTalkCore.pace({seed:seedOf(id),turn,last:match.lastAway || 0,calm});
@@ -121,6 +123,8 @@ window.PullzyTalk=(()=>{
       if(pace.kind==="away") match.lastAway=turn;
       match.awayUntil=pace.kind==="here" ? 0 : now+wait;
     }
+    if(effect==="balloon" && state.chatEffects && !motion.matches) wait=Math.max(wait,3000);
+    if(effect==="nudge" && (turn+seedOf(id))%4===0) enqueueBotReply(match,{due:Math.round(now+wait),talk:true,entry:{side:"bot",nudge:true}});
     const due=queue(match,person,{...reply,heardMedia:entry.media?.key},wait,text);
     if(reply.plan) enqueueBotReply(match,{due:Math.round(due)+900,talk:true,entry:window.PullzyPlan.offered(id,reply.plan)});
     const goodbye=/^(night|bye|stop|rude)$/.test(intent);

@@ -11,7 +11,7 @@
         bio:"",photos:[photo],matchPhoto:photo,details:{languages:["tr","en"]}};
       state.rememberProfile=true;
       seed(now);
-    }
+    }else if(visit.fresh && state.me.quick) seed(now);
     // Earlier preview visits saved a guest who saw everyone; bring that saved guest in line.
     if(state.me.name==="Misafir" && state.me.identity==="private" && !state.me.quick){
       state.me.identity="man";

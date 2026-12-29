@@ -10,9 +10,9 @@ function localChoice(group,id){
   const option = window.ZippyChoices[group].find(row=>row[0]===id);
   return option ? option[langIndex()+2] : "";
 }
-function demoPeople(destination){
-  const cityId = destination.id ?? "x-"+normalize(destination.name);
-  if(generated.has(cityId)) return generated.get(cityId);
+function demoPeople(destination,all=Boolean(state.guests?.[destination.id ?? "x-"+normalize(destination.name)])){
+  const cityId = destination.id ?? "x-"+normalize(destination.name),kept=cityId+(all ? "+" : "");
+  if(generated.has(kept)) return generated.get(kept);
   const curated = profiles.filter(profile=>profile.cityId === cityId).map(profile=>({
     ...profile,identity:identityById[profile.id]
   }));
@@ -25,7 +25,7 @@ function demoPeople(destination){
     if(known) Object.assign(profile,{castKey:known.key,home:known.home,nature:known.nature,photos:known.photos,snaps:known.snaps,...told(known)});
   }
   const exclude=curated.map(profile=>profile.id);
-  const crowd=Object.keys(people).map(identity=>settle(cast(seed,identity,{exclude}),home=>window.PullzyVoicesCore.closeness(home,country)));
+  const crowd=Object.keys(people).map(identity=>settle(cast(seed,identity,{exclude}),home=>window.PullzyVoicesCore.closeness(home,country),all));
   // Deal the three groups in turn so a mixed audience meets a mixed rail.
   for(let round=0,i=0;round<Math.max(...crowd.map(list=>list.length));round++) for(const list of crowd){
     const person=list[round];
@@ -33,8 +33,13 @@ function demoPeople(destination){
     curated.push(placed(person,cityId+"~"+person.key,cityId,city,i%5===1 || i%5===3));
     i++;
   }
-  generated.set(cityId,curated);
+  generated.set(kept,curated);
   return curated;
+}
+// People from further away, who only join a city when you ask to see its visitors.
+function demoGuests(destination){
+  const usual=new Set(demoPeople(destination,false).map(person=>person.id));
+  return demoPeople(destination,true).filter(person=>!usual.has(person.id));
 }
 // What someone says about themselves, the same in every city.
 function told(person){
@@ -591,8 +596,8 @@ function sendChatMessage(id,entry){
   match.lastChatActivity = Date.now();
   if(entry.text?.trim()) (match.spoken ||= {}).me=true;
   match.messages.push({...entry,side:"me",sentAt:Date.now()});
-  const special = entry.nudge ? {side:"bot",nudge:true} : entry.balloon ? {side:"bot",balloon:true} : entry.keepsake ? demoKeepsakeReply(entry.keepsake) : entry.prompt ? {prompt:entry.prompt,side:"bot"} : null;
-  if(special) enqueueBotReply(match,{due:Date.now()+(entry.balloon && state.chatEffects && !motion.matches ? 3000 : 1650),entry:special});
+  const special = entry.keepsake ? demoKeepsakeReply(entry.keepsake) : entry.prompt ? {prompt:entry.prompt,side:"bot"} : null;
+  if(special) enqueueBotReply(match,{due:Date.now()+1650,entry:special});
   else window.PullzyTalk.answer(id,match,entry);
   if(match.messages.length>90) match.messages.splice(0,match.messages.length-90);
   persist();

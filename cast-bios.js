@@ -113,6 +113,18 @@ bot-5|Dövme sanatçısı|Tattoo artist|art games|Dövmecilik on yıl oldu. İlk
 studio-5|Heykeltıraş|Sculptor|art travel|Atölyem soğuk, çayım sıcak. Taş oyuyorum, sabrım oradan.|Cold studio, hot tea. I carve stone, that’s where the patience comes from.
 atelier-2|Oyun yazarı|Playwright|art music|Glasgow. Diyalog yazıyorum, o yüzden konuşmanı çalabilirim ✍️|Glasgow. I write dialogue, so I might steal your lines ✍️
 blond-5|Bahçıvan|Gardener|outdoors art|Cornwall. Tırnaklarımın arası hep toprak, cebimde hep tohum var 🌱|Cornwall. Soil under my nails, seeds in my pockets 🌱
+w101|Eczacı|Pharmacist|outdoors coffee|İşim ilaç, hobim sahil yürüyüşü. İkisi de iyi geliyor.|I sell medicine and walk by the sea. Both help.
+w102|Editör|Editor|art outdoors|Başkasının cümlesini düzeltirim, kendiminkini üç kere silerim 📖|I fix other people’s sentences and delete my own three times 📖
+w104|Peyzaj mimarı|Landscape architect|outdoors coffee|Balkonumda on dört saksı var. Birine senin adını verebilirim 🌿|Fourteen plants on my balcony. One of them could be named after you 🌿
+w107|Beden eğitimi öğretmeni|PE teacher|outdoors travel|Vapuru koşarak yakalarım. Seni de beklerim ama iki dakika.|I run for the ferry and catch it. I’d wait for you too, two minutes.
+w110|Çocuk doktoru|Paediatrician|travel coffee|Gün boyu çizgi film karakteri taklidi yapıyorum. Akşamları sessiz bir çay iyi gider.|I do cartoon voices all day at work. Quiet tea in the evening sounds good.
+w111|Restoran işletmecisi|Restaurant manager|coffee outdoors|Kırk beşimdeyim, ne istediğimi biliyorum: iyi yemek, kısa cümle.|I’m forty-five and I know what I want: good food, short sentences.
+m101|Deniz biyoloğu|Marine biologist|outdoors coffee|Ahtapotların üç kalbi var. Benim tek, ama düzgün çalışıyor 🐙|An octopus has three hearts. I have one, but it works fine 🐙
+m102|Aşçı|Cook|coffee travel|Pazarda domates seçmem yarım saat sürer. İnsan konusunda daha hızlıyım.|I take half an hour to pick tomatoes. I’m quicker with people.
+m103|Grafik tasarımcı|Graphic designer|music art|Yazı tipi seçemediğim için geç kalıyorum. Plak konusunda netim 🎶|I’m late because I couldn’t pick a font. About records I’m sure 🎶
+m104|Marangoz|Carpenter|outdoors games|Masa yapıyorum. Karşısına kimin oturacağını hâlâ bilmiyorum.|I build tables. Still no idea who will sit across from me.
+m105|Tarih öğretmeni|History teacher|art outdoors|Müzede yavaş yürürüm, rüzgârda hızlı. İkisine de ayak uydurursan süper.|Slow in museums, fast in the wind. Keep up with both and we’re good.
+m106|Ses teknisyeni|Sound engineer|music games|Konserde en arkada duran kişi benim, çünkü en iyi ses orada 🎧|I’m the one at the back of the concert, that’s where the sound is best 🎧
 `.trim().split("\n").map(row=>{
   const [key,workTr,workEn,likes,...bio]=row.split("|");
   return [key,{work:[workTr,workEn],interests:likes.split(" "),bio}];

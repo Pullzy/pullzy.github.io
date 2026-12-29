@@ -16,8 +16,8 @@ globalThis.PullzyArrivalCore=(()=>{
     const {from,to,at}=words[index];
     return {index,at,shown:soft(part(time,from,from+.55))*(1-soft(part(time,to-.45,to))),drift:part(time,from,to)};
   }
-  // Out of the dark, and a blink of it at the two cuts.
-  const dark=time=>Math.max(1-soft(part(time,.1,.9)),clamp(1-Math.abs(time-cut.turn)/.12),clamp(1-Math.abs(time-cut.fall)/.1));
+  // Out of the dark, and a blink of it at the two cuts. Without the footage the first two lines stand on the dark, then the picture appears.
+  const dark=(time,still=false)=>still ? 1-soft(part(time,cut.fall,cut.fall+1.1)) : Math.max(1-soft(part(time,.1,.9)),clamp(1-Math.abs(time-cut.turn)/.12),clamp(1-Math.abs(time-cut.fall)/.1));
   // The top darkens before the last line and stays so for the logo.
   const shade=time=>soft(part(time,5.95,6.75));
   // A tall screen is filled; on a wide one the picture keeps its height and fades out at its sides.

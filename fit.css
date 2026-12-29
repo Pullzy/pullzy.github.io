@@ -171,9 +171,15 @@ body dialog h2 {margin:0;padding-right:48px;font-size:clamp(1.45rem,6.6vw,2rem);
 #inbox[data-view="hearts"] .story-card>:is(#inbox-list,#inbox-list+.fit-pager) {display:none}
 #inbox .incoming-panel :is(h2,p) {margin:0 0 .5rem}
 #inbox #inbox-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;margin:0}
+/* Rows keep their height however many there are; what does not fit goes to the next page. */
+.fit-list {grid-auto-rows:max-content}
 #inbox #inbox-list>p {grid-column:1/-1}
+#inbox #inbox-list .match-entry {overflow:visible}
 #inbox .match-entry {position:relative;margin:0;padding:0;border:0;background:none;min-width:0}
-#inbox .match-entry .match-row {position:relative;box-sizing:border-box;width:100%;height:clamp(150px,calc((100dvh - 262px)/2),300px);margin:0;padding:0;display:block;overflow:hidden;border-radius:18px}
+#inbox .match-entry .match-row {position:relative;box-sizing:border-box;width:100%;height:clamp(130px,calc((100dvh - 294px)/2),300px);margin:0;padding:0;display:block;overflow:hidden;border-radius:18px}
+@media(min-width:700px){#inbox #inbox-list:has(+.fit-pager:not([hidden])) .match-row {height:clamp(104px,calc((100dvh - 376px)/2),300px)!important}}
+/* The page buttons take their share, so two rows still fit above them. */
+#inbox #inbox-list:has(+.fit-pager:not([hidden])) .match-row {height:clamp(104px,calc((100dvh - 336px)/2),300px)}
 #inbox .match-row img {width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:0;margin:0;display:block}
 #inbox .match-row>span {
   position:absolute;inset:auto 0 0;padding:26px 12px 10px;display:grid;gap:1px;text-align:left;background:linear-gradient(180deg,transparent,#1a0710d9 48%,#1a0710f2);

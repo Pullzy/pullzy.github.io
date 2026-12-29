@@ -3,7 +3,7 @@
 // Who the demo people are, free of DOM. A face is always one person, so nobody meets the same portrait under two names.
 globalThis.PullzyCastCore=(()=>{
   const words=text=>text.split(" ");
-  // Fifty women and fifty men (and ten people outside those two): key, name, age, home country, nature, photos.
+  // Fifty-six women and fifty-six men (and ten people outside those two): key, name, age, home country, nature, photos.
   // Each letter is one photo: a portrait, c café, s street, g evening out, l books or gallery, h coast, y dinner,
   // t bar or stage, b sunset, k candlelight, p park, d hills, e home, m market. The first two follow their interests.
   // After + come the photos that only turn up in a chat. Files come from araclar/kadro.
@@ -21,7 +21,9 @@ globalThis.PullzyCastCore=(()=>{
       "ada Ada 28 TR warm stk","maia Maia 30 GB playful sk+y","rina Rina 29 JP witty bwk","bot-0 Eylül 29 TR coy jmk",
       "bot-3 Alba 31 ES coy ok+e","atelier-0 Yasemin 30 TR warm dfk","atelier-3 Ceren 33 TR playful slk","studio-0 Simge 32 TR witty rk+t",
       "studio-3 Kiara 29 US coy pfk","blond-0 Greta 34 DE dreamy bmk","blond-3 Lina 30 FR bold sk+c","candid-0 Damla 31 TR bold k+jr",
-      "candid-6 Nehir 29 TR witty k+sg","turkish-pair-0 Elif 32 TR coy k+sl"
+      "candid-6 Nehir 29 TR witty k+sg","turkish-pair-0 Elif 32 TR coy k+sl",
+      "w101 Zeynep 33 TR warm ah+ke","w102 Melike 29 TR witty al+kp","w104 Sude 31 TR dreamy ab+kc","w107 Ebru 35 TR bold ap+ke",
+      "w110 Nihal 36 TR coy ah+kc","w111 Handan 45 TR playful ay+kp"
     ],
     man:[
       "m2 Kerem 34 TR bold ahtk","m9 Mert 31 TR coy ask+w","m46 Luca 29 IT warm ak+pr","m42 Can 33 TR playful ahk+r",
@@ -36,7 +38,9 @@ globalThis.PullzyCastCore=(()=>{
       "emir Emir 31 TR bold hlk","atlas Atlas 30 TR coy rgk","samir Samir 31 FR warm sk+f","mateo Mateo 32 MX playful hwk",
       "bot-1 Noah 30 US bold bmk","bot-4 Ravi 29 IN bold pk+w","atelier-1 Ozan 35 TR coy dck","atelier-4 Kenji 31 JP warm ryk",
       "studio-1 Anton 33 DE playful jk+t","studio-4 Amir 32 GB witty dlk","blond-1 Theo 36 GB coy ogk","blond-4 Oliver 34 GB dreamy hk+f",
-      "candid-2 Tuna 30 TR warm k+pe","turkish-pair-2 Jun 29 KR playful k+ow"
+      "candid-2 Tuna 30 TR warm k+pe","turkish-pair-2 Jun 29 KR playful k+ow",
+      "m101 Kaan 33 TR warm ah+kc","m102 Serkan 41 TR witty am+ke","m103 Berk 29 TR dreamy as+kb","m104 Yusuf 36 TR playful ap+ke",
+      "m105 Tolga 38 TR coy al+kd","m106 Okan 31 TR bold at+ke"
     ],
     nonbinary:[
       "candid-4 Deniz 29 TR coy k+sy","bot-2 Avery 30 US dreamy sck","atelier-5 Remy 31 FR bold bfk","studio-2 Sasha 33 DE bold sk+t",
@@ -68,10 +72,10 @@ globalThis.PullzyCastCore=(()=>{
   // People of the country come first. Where it has enough people of its own, someone from elsewhere is a rare guest:
   // one for every twelve, and the others belong to their own cities. Where it hasn't, the rest of the roster follows.
   const enough=10,rare=12;
-  function settle(list,distance){
+  function settle(list,distance,all=false){
     const ranked=list.map((person,index)=>({person,index,far:distance(person.home)})).sort((a,b)=>a.far-b.far || a.index-b.index);
     const locals=ranked.filter(row=>!row.far),others=ranked.filter(row=>row.far),order=[];
-    const rest=locals.length<enough ? others : others.slice(0,Math.floor(locals.length/rare));
+    const rest=all || locals.length<enough ? others : others.slice(0,Math.floor(locals.length/rare));
     while(locals.length || rest.length){order.push(...locals.splice(0,rare));if(rest.length) order.push(...rest.splice(0,locals.length ? 1 : rest.length));}
     return order.map(row=>row.person);
   }

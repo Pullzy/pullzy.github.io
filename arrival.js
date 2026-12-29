@@ -14,10 +14,8 @@ for(const [locale,copy] of Object.entries({
 })) if(window.ZippySocial[locale]) Object.assign(window.ZippySocial[locale],copy);
 
 window.PullzyArrival=(()=>{
-  const core=window.PullzyArrivalCore,{cut,mix,soft,part}=core,entry=el("entry"),film=el("arrival"),line=el("arrival-line"),cover=el("arrival-cover"),seenKey="pullzy-arrival",home="assets/opening/",stamp="?v=1";
+  const core=window.PullzyArrivalCore,{cut,mix,soft,part}=core,entry=el("entry"),film=el("arrival"),line=el("arrival-line"),cover=el("arrival-cover"),home="assets/opening/",stamp="?v=2";
   let set=null,frame=0,mode="waiting",began=0,progress=0,held=null,turn=0;
-  const seen=()=>{try{return Boolean(localStorage.getItem(seenKey));}catch{return false;}};
-  const remember=()=>{try{localStorage.setItem(seenKey,"1");}catch{}};
   const here=()=>activeScreen==="entry" && !document.hidden;
   const soon=(promise,limit)=>Promise.race([promise,new Promise((_,late)=>setTimeout(()=>late(new Error("late")),limit))]);
   const picture=async name=>{const made=new Image();made.alt="";made.decoding="async";made.src=home+name+".webp"+stamp;await made.decode();return made;};
@@ -76,10 +74,10 @@ window.PullzyArrival=(()=>{
     const text=t("arWords")[now.index],plain=text.replaceAll("*","");
     // The part between stars is set in italics.
     if(line.textContent!==plain) line.replaceChildren(...text.split("*").map((part,index)=>{if(index%2===0) return part;const em=document.createElement("em");em.textContent=part;return em;}));
-    line.dataset.line=now.index;line.style.top=now.at*100+"%";line.style.letterSpacing=mix(now.index===2 ? .012 : .045,0,soft(now.drift))+"em";line.style.filter=now.shown<1 ? "blur("+((1-now.shown)*7).toFixed(1)+"px)" : "";
+    line.dataset.line=now.index;line.style.top=now.at*100+"%";line.style.letterSpacing=mix(.02,0,soft(now.drift))+"em";line.style.filter=now.shown<1 ? "blur("+((1-now.shown)*7).toFixed(1)+"px)" : "";
   }
   function show(time){
-    cover.style.opacity=mode==="film" ? core.dark(time) : 0;words(time);
+    cover.style.opacity=mode==="film" ? core.dark(time,!set?.video) : 0;words(time);
     entry.style.setProperty("--shade",core.shade(time).toFixed(3));
     entry.style.setProperty("--arrived",soft(part(time,cut.logo-.1,cut.end)).toFixed(3));
   }
@@ -89,12 +87,13 @@ window.PullzyArrival=(()=>{
     frame=0;
     if(!set || held!==null || !here()) return;
     let time=clock();
-    if(mode==="film"){
+    if(mode==="film" && !set.video){if(time>=cut.live) settle(cut.live);}
+    else if(mode==="film"){
       time=set.video.currentTime;
       if(time!==seenTime){seenTime=time;seenAt=now;}
-      // Footage that gets stuck is not waited for.
+      // Footage that gets stuck is not waited for: the lines go on without it.
       if(set.video.ended || time>=cut.live-.04){settle(cut.live);time=clock();}
-      else if(now-seenAt>2500){skip();return;}
+      else if(now-seenAt>2500){unreel();began=now-time*1000;}
     }
     show(time);
     if(mode==="film" || time<cut.end+.2) frame=requestAnimationFrame(tick);
@@ -102,7 +101,7 @@ window.PullzyArrival=(()=>{
   const run=()=>{if(!frame && set && held===null && here()) frame=requestAnimationFrame(tick);};
   // From here on the zipper is yours; the last line fades above it on its own.
   function settle(from){
-    mode="live";began=performance.now()-from*1000;film.classList.add("is-over");remember();entry.classList.remove("is-arriving","is-filming");entry.classList.add("is-arrived");
+    mode="live";began=performance.now()-from*1000;film.classList.add("is-over");entry.classList.remove("is-arriving","is-filming");entry.classList.add("is-arrived");
     set.box.classList.add("is-still");const {video}=set;if(video) setTimeout(()=>{if(set?.video===video){video.pause();video.remove();}},600);
     window.ZippyBrandIntro?.start();set.collect();
   }
@@ -112,6 +111,7 @@ window.PullzyArrival=(()=>{
     const land=()=>{if(!set) return;settle(cut.end+.02);show(clock());dark?.cancel();cover.animate?.([{opacity:1},{opacity:0}],{duration:520,easing:"ease-out"});run();};
     mode="skipping";if(dark) dark.onfinish=land;else land();
   }
+  function unreel(){const video=set?.video;if(video){set.video=null;video.pause();video.remove();}}
   // The drawn zipper takes over.
   function giveUp(){
     cancelAnimationFrame(frame);frame=0;mode="off";film.hidden=true;entry.classList.remove("is-arriving","is-arrived","is-filming");for(const name of ["--arrived","--shade"]) entry.style.removeProperty(name);
@@ -129,19 +129,21 @@ window.PullzyArrival=(()=>{
     set=build(rest);progress=entryProgress;held=null;
     try{
       if(motion.matches) throw null;
-      const [video]=await soon(Promise.all([set.footage(),document.fonts?.load("40px 'Imperial Script'","aİ").catch(()=>{}),...["","italic "].map(style=>document.fonts?.load(style+"500 40px 'Playfair Display'","aş").catch(()=>{}))]),7000);
+      const [video]=await soon(Promise.all([set.footage(),...["","italic "].map(style=>document.fonts?.load(style+"500 40px 'Playfair Display'","aş").catch(()=>{}))]),7000);
       if(gone()) return;
-      if(seen()) video.currentTime=cut.fall+.02;
       await soon(video.play(),2500);
       if(gone()) return;
     }catch{
-      // No film (saving power, a slow line, less motion wanted): the picture itself appears.
       if(gone()) return;
-      set.video?.remove();settle(cut.end+.02);show(clock());cover.animate?.([{opacity:1},{opacity:0}],{duration:motion.matches ? 1 : 900,easing:"ease-out"});run();return;
+      unreel();
+      // Less motion wanted: the picture itself appears.
+      if(motion.matches){settle(cut.end+.02);show(clock());cover.animate?.([{opacity:1},{opacity:0}],{duration:motion.matches ? 1 : 900,easing:"ease-out"});run();return;}
+      // No film (saving power, a slow line): the three lines are still told, on the dark and then on the picture.
+      began=performance.now();
     }
     mode="film";seenTime=-1;seenAt=performance.now();entry.classList.add("is-filming");
     el("arrival-skip").textContent=t("arSkip");film.classList.remove("is-over");film.hidden=false;
-    show(set.video.currentTime);run();
+    show(set.video ? set.video.currentTime : clock());run();
   }
   function stop(){
     turn++;cancelAnimationFrame(frame);frame=0;film.hidden=true;held=null;
@@ -154,7 +156,7 @@ window.PullzyArrival=(()=>{
   // Leaving the page pauses the film.
   document.addEventListener("visibilitychange",()=>{
     if(mode!=="film" || !set?.video) {run();return;}
-    if(document.hidden) set.video.pause();else{seenAt=performance.now();set.video.play().catch(skip);run();}
+    if(document.hidden) set.video.pause();else{seenAt=performance.now();set.video.play().catch(()=>{const time=set?.video?.currentTime || 0;unreel();began=performance.now()-time*1000;run();});run();}
   });
   // The pull ends at entryThreshold, where the clasp has gone all its way.
   const share=value=>core.clamp(value/entryThreshold);
