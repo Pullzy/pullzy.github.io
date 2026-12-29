@@ -26,7 +26,7 @@ window.ZippySocial = {
     reminder:name=>name+" ile sohbeti başlatmak için bir kıvılcım gönder.", reminderTitle:"İlk mesaj seni bekliyor",
     remaining:(h,m)=>h+" sa "+m+" dk kaldı", reminderDone:"24 saatlik hatırlatma tamamlandı.", conversationStarted:"Sohbet başladı.",
     demoFooter:"PULLZY · PROTOTİP · ETİKETLİ DEMO BOTLARI", emptyFiltered:"Tercihlerine uyan başka profil kalmadı.",
-    emptyAll:"Bugünkü profiller bitti. Başka bir şehir seçebilir veya hazır yedeklerine bakabilirsin.",
+    emptyAll:"Bu şehirdeki herkesi gördün. Geçtiklerine yeniden bakabilir veya başka bir şehir seçebilirsin.",deckAgain:"Geçtiklerime yeniden bak",
     resetAll:"Her şeyi sıfırla", startOverTitle:"Profilin ve bu cihazdaki deneme sohbetlerin silinsin mi?",
     cityTemplateBio:"Yeni bir tanışma ve güzel bir sohbet için buradayım."
   },
@@ -55,7 +55,7 @@ window.ZippySocial = {
     reminder:name=>"Send a spark to "+name+" to get the conversation going.", reminderTitle:"Your first message is waiting",
     remaining:(h,m)=>h+" hr "+m+" min left", reminderDone:"The 24-hour reminder window has ended.", conversationStarted:"Conversation started.",
     demoFooter:"PULLZY · PROTOTYPE · LABELLED DEMO BOTS", emptyFiltered:"No other profiles match your preferences.",
-    emptyAll:"You’ve seen today’s profiles. Try another city or check the profiles you saved.",
+    emptyAll:"You’ve seen everyone in this city. Look again at the ones you passed, or pick another city.",deckAgain:"See the ones I passed",
     resetAll:"Reset everything", startOverTitle:"Clear your profile and demo conversations on this device?",
     cityTemplateBio:"Here for a new connection and a good conversation."
   }

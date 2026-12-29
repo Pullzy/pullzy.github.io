@@ -390,7 +390,9 @@ function renderDeck() {
   const filteredOut = !available.length && countDiscoveryFilters()>0 &&
     audience.some(profile=>canShowProfile(profile.id,now));
   empty.querySelector("p").textContent = filteredOut ? t("filterEmpty") : visible.length ? t("emptyAll") : t("emptyFiltered");
-  const emptyAction = empty.querySelector("button");
+  const again = el("deck-again");
+  again.hidden = filteredOut || Boolean(available.length) || !visible.some(person=>state.passed[person.id]);
+  const emptyAction = empty.querySelector("button:not(#deck-again)");
   emptyAction.dataset.nav = filteredOut ? "discovery-filter-menu" : "travel";
   emptyAction.textContent = t(filteredOut ? "discoveryFilters" : "pickCity");
   const profile = available.find(entry=>entry.id === currentId) || available[0];
@@ -407,6 +409,11 @@ function renderDeck() {
   window.PullzyFirst?.paint();
   redrawZipper();
 }
+el("deck-again").addEventListener("click",()=>{
+  for(const person of demoPeople(state.city)) delete state.passed[person.id];
+  lastSeen = [];
+  persist();renderDeck();
+});
 function paintDeckProfile(profile){
   el("profile-return").hidden = !isIncomingReady(profile.id) || !state.revealedLikes[profile.id];
   const origin=document.createElement("span");
@@ -416,6 +423,8 @@ function paintDeckProfile(profile){
   el("bot-invite").textContent = localChoice("signals",botSignal(profile));
   renderProfileNoteButtons(profile.id);
   el("profile-name").textContent = profile.name+", "+profile.age;
+  window.PullzyRuby?.mark("deck-ruby",profile);
+  window.PullzyHello?.deal(profile);
   const words = window.PullzyVoices.bio(profile);
   el("profile-bio").textContent = words.text;
   el("profile-bio").lang = words.tongue;
@@ -772,6 +781,7 @@ function renderChat(){
   renderSplashControl(match);
   el("chat-questions").hidden = match.answers.length>=3;
   el("chat-name").textContent = person.name;
+  window.PullzyRuby?.mark("chat-ruby",person);
   const near=canChatWith(sessionMatch),unlocked=window.PullzyFace.mayTalk(sessionMatch);
   el("chat-locked").hidden=near;
   el("chat-face").hidden=!near || unlocked;

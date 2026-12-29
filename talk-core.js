@@ -68,27 +68,41 @@ globalThis.PullzyTalkCore=(()=>{
     ["work",word("ne is yap|isin ne|meslegin|ne is\\b|calisiyor musun|what do you do|your job|work as"),{work:true,back:[["Sen ne iş yapıyorsun?","What do you do?"],["Peki sen, gün boyu neyle uğraşıyorsun?","And you, what fills your days?"]],chips:[["Öğrenciyim","I’m a student"],["Ofiste çalışıyorum","I work in an office"],["Kendi işim var","I run my own thing"]],asks:"work"}],
     ["where",word("nerede yasiyor|nerelisin|nerdesin|neredesin|hangi sehir|where do you live|where are you"),{city:true,back:[["Sen şehirde en çok nerede vakit geçiriyorsun?","Where do you spend most of your time?"]],chips:[["Sahilde","By the water"],["Merkezde","Downtown"],["Evde","At home"]],asks:"place"}],
     ["roots",word("buyudum|dogdum|memleketim|tasindim|grew up|born in|moved (here|to)"),{say:[["Orada büyümek nasıldı? Bir gün bana sevdiğin sokağı gösterirsin.","What was growing up there like? Show me your favourite street one day."],["İnsan geldiği yeri biraz yanında taşıyor. Sende bunu görmek isterim.","We all carry where we’re from. I’d like to see that in you."]]}],
-    ["age",word("kac yas|yasin kac|how old"),{age:true}],
+    ["age",word("kac yas|yasin kac|how old"),{age:true,asks:"age"}],
     ["seeking",word("ne ariyorsun|ciddi (bir )?(iliski|misin)|iliski mi|what are you looking for|looking for something"),{say:[["Acele etmeden tanımak istiyorum. İyi giderse adını sonra koyarız.","I want to take my time. If it goes well, we’ll name it later."],["Güldüğüm ve rahat konuştuğum birini arıyorum. Gerisi kendiliğinden gelir.","Someone I laugh and talk easily with. The rest follows."]],back:[["Sen ne arıyorsun?","And you?"]],chips:[["Ciddi bir şey","Something serious"],["Bakalım, akışına","Let’s see"],["Önce arkadaşlık","Friends first"]],asks:"seeking"}],
     ["joke",word("saka yap|fikra|guldur|espri|tell me a joke|make me laugh"),{say:[["Fermuar fermuara ne demiş? “Seninle bir araya gelince kapanıyor konu.”","What did one zip say to the other? “We just clicked.”"],["İlk buluşmaya erken gittim, garsonla arkadaş oldum. Şimdi iki kişilik indirim var.","I got to a date so early I befriended the waiter. We get a discount now."]],gif:"laugh"}],
-    ["bored",word("sikildim|canim sikil|bored"),{say:[["O zaman hızlı bir oyun: iki seçenek, düşünmeden cevap.","Quick game then: two options, no thinking."],["Sıkılmana izin veremem, hemen soruyorum.","I can’t allow that. Here’s a question."]],question:1}],
-    ["compliment",word("guzelsin|cok guzel|cok hos|tatlisin|yakisikli|harikasin|gozlerin|gulusun|beautiful|gorgeous|cute\\b|handsome|pretty\\b|your (eyes|smile)"),{say:[["Teşekkür ederim, yüzüm kızardı.","Thank you, I’m blushing."],["Güzel söyledin. Şimdi sıra bende: yazış tarzın hoşuma gidiyor.","That’s sweet. My turn: I like the way you write."],["Bunu kopyalayıp kötü günler için saklıyorum.","I’m saving that for a bad day."]],gif:"shy"}],
+    ["single",word("evli misin|sevgilin (var|yok)|bekar misin|iliskin var|are you (single|married|seeing)|(have|got) a (boyfriend|girlfriend|partner)"),{say:[["Bekârım. Yoksa burada olmazdım.","I’m single. I wouldn’t be here otherwise."],["Hayatımda biri yok, gönül rahatlığıyla yazabilirsin.","There’s no one in my life, so write away."]]}],
+    ["kids",word("cocugun var|cocuk var mi|cocuk ister|do you have (kids|children)|want (kids|children)"),{say:[["Çocuğum yok. O konuyu tanıdıkça konuşmayı severim.","I don’t have kids. That’s a talk for when we know each other better."]]}],
+    ["job",word("(yazilimci|ogretmen|muhendis|doktor|hemsire|avukat|mimar|ogrenci|memur|garson|kuafor|asci|polis|psikolog|tasarimci|muhasebeci|satisci|esnaf|sofor|gazeteci|fizyoterapist|eczaci|disci|veteriner|akademisyen)y?[iu]m\\b|(kendi isim|kendi yerim) var|i'm an? (teacher|engineer|doctor|nurse|lawyer|architect|student|designer|developer|writer|chef|driver)|i work (as|in)\\b"),{say:[["İlginçmiş. En sevdiğin yanı ne peki?","Interesting. What’s your favourite part?"],["Zor yanları vardır ama anlatışın güzel.","It must have its hard days, but I like how you tell it."]],thread:"work"}],
+    ["shotwhere",word("nerede cek|nerede bu|burasi nere|bu nerede|where (was|is) (this|that|it)"),{say:[["Buraya çok uzak değil. Bir gün gösteririm.","Not far from here. I’ll show you one day."]]}],
+    ["unsure",/^((ya |valla |hic )?(bilmem|bilmiyorum|bilemedim|emin degilim|karar veremedim|fikrim yok)|no idea|not sure|(i )?(don't|dont) know|idk)( ki| ya)?[ .!,]*$/,{say:[["Olsun, hemen cevap şart değil.","That’s fine, no need to know right away."],["Düşün, ben beklerim.","Think about it, I can wait."]],question:.7}],
+    ["bored",word("sikildim|canim sikil|bored"),{say:[["O zaman hızlı bir soru, düşünmeden cevapla.","Quick question then, answer without thinking."],["Sıkılmana izin veremem, hemen soruyorum.","I can’t allow that. Here’s a question."]],question:1}],
+    ["compliment",word("guzelsin|cok guzel(sin| gorun| cik)|cok guzel[.! ]*$|cok hos(sun)?\\b|tatlisin|yakisikli|harikasin|gozlerin|gulusun|beautiful|gorgeous|cute\\b|handsome|pretty\\b|your (eyes|smile)"),{say:[["Teşekkür ederim, yüzüm kızardı.","Thank you, I’m blushing."],["Güzel söyledin. Şimdi sıra bende: yazış tarzın hoşuma gidiyor.","That’s sweet. My turn: I like the way you write."],["Bunu kopyalayıp kötü günler için saklıyorum.","I’m saving that for a bad day."]],gif:"shy"}],
     ["love",word("seni sev|senden hoslan|asik ol|ozledim|love you|i like you|miss you|crush"),{say:[["Biraz erken belki ama gülümsettin.","Maybe a little early, but you made me smile."],["Böyle yazınca ne diyeceğimi şaşırıyorum.","You leave me lost for words."]],gif:"shy",question:.5}],
     ["night",word("iyi geceler|uyuyacagim|uykum|yatiyorum|good night|goodnight|going to bed"),{say:[["İyi geceler, güzel uyu. Yarın kaldığımız yerden devam ederiz.","Good night, sleep well. We’ll pick this up tomorrow."],["Tatlı rüyalar. Sabah ilk mesaj kimden gelecek bakalım.","Sweet dreams. Let’s see who texts first in the morning."]],gif:"sleepy"}],
     ["bye",word("gorusuruz|hadi ben|kacmam lazim|cikmam lazim|bye\\b|talk later|gotta go|see you"),{say:[["Görüşürüz! Aklımda yarım kalan bir soru var, sonra sorarım.","See you! I have one question left, I’ll save it."],["Tamam, kendine iyi bak. Yine yaz.","Okay, take care. Write again."]]}],
-    ["morning",word("gunaydin|good morning"),{say:[["Günaydın! Kahven yanında mı?","Good morning! Got your coffee?"],["Günaydın, güne seninle başlamak iyi oldu.","Morning! Nice way to start the day."]],chips:[["Evet, hazır","Yes, ready"],["Daha uyanmadım","Not awake yet"]],asks:"coffee"}],
+    ["morning",word("gunaydin|good morning"),{say:[["Günaydın! Kahven yanında mı?","Good morning! Got your coffee?"],["Günaydın, güne seninle başlamak iyi oldu.","Morning! Nice way to start the day."]],chips:[["Evet, hazır","Yes, ready"],["Daha uyanmadım","Not awake yet"]],asks:"morning"}],
     ["thanks",word("tesekkur|sag ol|sagol|eyvallah|thank|thx\\b"),{say:[["Rica ederim.","You’re welcome."],["Ne demek, keyifle.","Any time."]],question:.5}],
     ["laugh",/(haha|hehe|ahah|sjsj|asdf|:d\b|😂|🤣|\blol\b|cok komik|that's funny)/,{say:[["Güldürebildiysem bugünlük görevim tamam.","If I made you laugh, my work here is done."],["Gülüşünü duyar gibi oldum.","I could almost hear that laugh."]],question:.7}],
     ["sorry",word("pardon|ozur|kusura bakma|gec yaz|sorry"),{say:[["Sorun değil, hiç dert etme.","No worries at all."],["Önemli değil, buradayım.","It’s fine, I’m here."]],question:.6}],
     ["hello",word("selam|merhaba|slm\\b|mrb\\b|hey\\b|heyy|hi\\b|hello|hola|bonjour|hallo"),{say:[["Selam! Yazmana sevindim.","Hey! Glad you wrote."],["Merhaba! Ben de tam ne yazsam diye düşünüyordum.","Hi! I was just wondering what to write."]],question:1}]
   ];
   // Subjects nobody jumps away from.
-  const heavy=["mood","ill","breakup"];
+  const heavy=["mood","ill","breakup","trouble"];
   const yes=word("evet|olur\\b|tabii|tabi\\b|kesinlikle|aynen|tamam|anlastik|yes\\b|yeah|yep|sure|ok\\b|okay|of course|absolutely|deal"),no=word("hayir|yok\\b|degil|sevmem|sevmiyorum|no\\b|nope|not really|don't");
-  const youToo=/(^|[ ,.!?])(peki |ya )*(sen|sen ne dersin|sen nasil(sin)?|sence|once sen|sen basla|(and |what about |how about )?you|you first|you go first)\s*[?!. ]*$/;
+  const youToo=/(^|[ ,.!?])(peki |ya |hadi )*(sen|sen anlat(sana)?|sen soyle(sene)?|senden( naber)?|sen ne dersin|sen nasil(sin)?|sence|once sen|sen basla|(and |what about |how about )?you|you first|you go first)\s*[?!. ]*$/;
   const mirrored={mood:"howareyou",doing:"doing",work:"work",place:"where",seeking:"seeking"};
+  // How someone says they are. "Not good" has to be heard before "good".
+  function feeling(said){
+    if(/fena degil|kotu degil|not (too )?bad|soyle boyle|idare|so-? ?so\b|^eh+\b[.! ]*$|^meh\b/.test(said)) return "soso";
+    if(word("(cok |pek |hic )?iyi (degil|hisset?miyor)|kotu|berbat|fena|rezalet|bombok|bok gibi|keyifsiz|mutsuz|sikkin|canim sikk|moral\\w* (cok )?(bozuk|yok|sifir|kotu)|uzgun|uzuld|stres|bunald|tukend|not (so |very |really |feeling )?(good|great|well|okay|ok)\\b|bad\\b|awful|terrible|horrible|rough|stressed|sad\\b|down\\b").test(said)) return "bad";
+    if(word("yorgun|yorucu|yoruld|yogun(du| gec)|kosturmaca|bitkin|tired|tiring|exhausted|long day|busy day").test(said)) return "tired";
+    if(word("iyi|super|harika|guzel|bomba|sahane|mukemmel|good|great|better|fine|amazing|perfect").test(said)) return "good";
+    return null;
+  }
   const answers={
-    mood:{good:[["Buna sevindim, enerjin geçti bana da.","Glad to hear it. It’s contagious."]],bad:[["Anlıyorum. Bu akşam sadece sana iyi gelen bir şey yap.","I get it. Do one thing tonight that’s just for you."]],any:[["Anlattığın iyi oldu, dinliyorum.","I’m glad you told me. I’m listening."]]},
+    mood:{tired:[["Uzun bir gün olmuş. Şimdi biraz dinlenebiliyor musun?","That was a long day. Are you getting some rest now?"],["Yorulmuşsun. Bari akşamı sakin geçir.","You sound worn out. At least take the evening slow."]],soso:[["Şöyle böyle günler de oluyor. Bugünü biraz toparlayalım mı?","Some days are just so-so. Shall we fix this one a little?"],["Hmm, tam iyi değilsin sanki. Bir şey mi oldu?","Hmm, sounds like you’re not quite okay. Did something happen?"]],good:[["Buna sevindim, enerjin geçti bana da.","Glad to hear it. It’s contagious."]],bad:[["Üzüldüm. Ne oldu, anlatmak ister misin?","I’m sorry. What happened, do you want to talk about it?"],["Canın sıkkın belli. Buradayım, istersen anlat.","I can tell it’s been rough. I’m here if you want to talk."],["Anlıyorum. Bu akşam sadece sana iyi gelen bir şey yap.","I get it. Do one thing tonight that’s just for you."]],any:[["Anlattığın iyi oldu, dinliyorum.","I’m glad you told me. I’m listening."]]},
+    morning:{any:[["Yavaş yavaş uyan, acelemiz yok.","Wake up slowly, we’re in no rush."]]},
     doing:{any:[["Güzelmiş, seni orada hayal ettim.","Nice, I can picture it."],["Rahatını bozma, buradan devam ederiz.","Don’t move, we can talk right here."]]},
     work:{any:[["İlginçmiş. En sevdiğin yanı ne peki?","Interesting. What’s your favourite part?"],["Zor yanları vardır ama anlatışın güzel.","It must have its hard days, but I like how you tell it."]]},
     place:{any:[["Orayı ben de severim, belki yan masadaydık.","I like it there too. Maybe we sat a table apart."]]},
@@ -101,6 +115,13 @@ globalThis.PullzyTalkCore=(()=>{
     question:[["Güzel soru. Üzerine biraz düşüneyim, ama önce seni duymak isterim.","Good question. Let me think, but I’d like to hear yours first."],["Buna kısa cevap veremem, karşılıklı anlatmak lazım.","That one needs a table and two chairs."],["Bilmem, sen sorunca aklıma takıldı şimdi.","Hm, now you’ve got me wondering."]],
     tell:[["Bunu biraz daha anlat, merak ettim.","Tell me more, I’m curious."],["Anlatış biçimin hoşuma gitti.","I like how you put that."],["Hmm, bunu senden beklemiyordum. İyi anlamda.","Didn’t expect that from you. In a good way."],["Seni yavaş yavaş gözümde canlandırıyorum.","I’m slowly getting a picture of you."],["Not aldım, sonra soracağım.","Noted. I’ll come back to that."]]
   };
+  // A word or two gets a short answer; praise for how it was told would sound like nobody read it.
+  const brief=[["Biraz açsana, merak ettim.","Tell me a bit more, I’m curious."],["Nasıl yani, biraz aç.","How do you mean? Tell me more."],["Hmm, devamı var mı bunun?","Hmm, is there more to that?"],["Kısa kestin, kalanını da isterim.","That was short. I want the rest too."]];
+  // For someone who takes up the offer to talk, and for someone who would rather not.
+  const listening=[["Dinliyorum, acele etme.","I’m listening, take your time."]],lighter=[["Tamam, hafif bir şeyle başlıyorum.","Okay, something light."]];
+  const ages=[["Güzel yaş. Rakamlara pek takılmam zaten.","Good age. I don’t care much about numbers anyway."]];
+  // They have already said hello and you say it back.
+  const greeted=[["Nasılsın, günün nasıl geçiyor?","How are you, how’s your day going?"],["Yazmana sevindim. Keyifler nasıl?","Glad you wrote back. How are you feeling today?"]];
   // What a GIF or sticker means, what they say to it and what they may send back.
   const moods={
     hello:["hello",[["Sana da selam! Bu el sallama samimiydi.","Hello to you too! That was a sincere wave."]]],
@@ -191,7 +212,7 @@ globalThis.PullzyTalkCore=(()=>{
     // Carries on with the current subject. Only when it has run its course do they change it, and they say so.
     const forward=()=>{
       if(!thread) return next();
-      if(depth<5 || heavy.includes(thread)) return on(thread);
+      if(depth<5 || heavy.includes(thread) && depth<8) return on(thread);
       const fresh=next();
       if(!fresh) return null;
       room=3;lines.push(pick(threads.bridge.react));
@@ -201,6 +222,7 @@ globalThis.PullzyTalkCore=(()=>{
       const plan=intents.find(([key])=>key===name)[2];
       if(plan.work) return person.work ? ["Kartvizitimde “"+person.work[0]+"” yazıyor, severek yapıyorum.","My business card says “"+person.work[1]+"”, and I enjoy it."] : ["Şu ara kendi projelerimle uğraşıyorum.","I’m busy with my own projects these days."];
       if(plan.city) return ["Şu an "+(person.city || "şehir")+" çevresindeyim, yürüyerek gezmeyi seviyorum.","I’m around "+(person.city || "the city")+" and I like exploring on foot."];
+      if(plan.thread){thread=plan.thread;depth=1;}
       if(plan.speak){
         spoke=/turk/.test(said) ? "tr" : "en";
         if(spoke==="tr" && person.turkish===false){spoke="en";return pick(threads.noturkish.react);}
@@ -209,20 +231,22 @@ globalThis.PullzyTalkCore=(()=>{
       if(plan.age) return [(person.age || 28)+" yaşındayım, ruhum bazen beş yaş büyük.","I’m "+(person.age || 28)+", sometimes five years older at heart."];
       return pick(plan.say);
     };
-    const done=()=>({messages:lines.filter(Boolean).slice(0,room),gif,asked,chips,...(spoke ? {spoke} : {}),
+    // "Go on" and a new question do not belong in one breath.
+    const waitingLines=threads.keep.react.filter((_,index)=>index!==1).map(line=>line[0]);
+    const done=()=>({messages:lines.filter((line,index)=>line && !(waitingLines.includes(line[0]) && lines.slice(index+1).some(Boolean))).slice(0,room),gif,asked,chips,...(spoke ? {spoke} : {}),
       memory:{turn,used:used.slice(-120),asked,thread,depth,chips:chips.map(chip=>chip.map(plain)).flat()}});
     // What they say once their own question is answered.
     const heard=()=>{
-      const last=memory.asked,question=used.at(-1),row=[...openers,...Object.values(topics).flatMap(entry=>entry.ask)].find(entry=>entry[0][0]===question);
+      const last=memory.asked==="mood" && thread!=="mood" && !feeling(said) ? thread || "keep" : memory.asked,question=used.at(-1),row=[...openers,...Object.values(topics).flatMap(entry=>entry.ask)].find(entry=>entry[0][0]===question);
       // A few words of their own are worth repeating; a tapped answer already has its line.
-      if(!quick && !memory.chips?.length && said.length>3 && said.length<22 && !yes.test(said) && !no.test(said) && often(.6,6)){
+      if(!quick && !memory.chips?.length && said.length>3 && said.length<22 && said.split(/\s+/).length<3 && !["mood","day","keep","evening","date","morning"].includes(last) && !yes.test(said) && !no.test(said) && often(.6,6)){
         const own=String(text).trim().replace(/[.!…]+$/,""),line=threads.echo.react.find(row=>!used.includes(row[0]));
         if(line){used.push(line[0]);return line.map(part=>part.replace("{}",own));}
       }
       if(row && (quick || !threads[last])) return row[2];
       const kind=answers[last];
       if(!kind) return react(last);
-      const tone=last!=="mood" ? null : word("iyi|super|harika|guzel|good|great|better|fine").test(said) ? "good" : word("kotu|yor|fena|bad|tir|meh").test(said) ? "bad" : null;
+      const tone=last!=="mood" ? null : feeling(said);
       if(tone==="good"){thread="day";depth=1;}
       return pick(kind[tone] || kind.any);
     };
@@ -239,19 +263,34 @@ globalThis.PullzyTalkCore=(()=>{
     const asks=/\?|(^|\s)(mi|mu|misin|musun|ne|neden|nasil|hangi|kim|what|why|how|which|who|do you|are you)(\s|$)/.test(said);
     // Their question comes back to them.
     if(/(iyi|fena degil|idare|good|fine|okay|not bad)\w*[ ,.]+(ya )?(sen|you|and you|u)\b/.test(said) && memory.asked!=="mood"){lines.push(about("howareyou"));return done();}
+    if(youToo.test(said) && /nasil|how are you/.test(said) && (memory.asked!=="mood" || !feeling(said))){lines.push(about("howareyou"));return done();}
     if(youToo.test(said) && !intents.some(([name,pattern])=>name!=="howareyou" && pattern.test(said))){
       if(mirrored[memory.asked]){
         if(said.split(/\s+/).length>1 && answers[memory.asked].good) lines.push(heard());
         lines.push(about(mirrored[memory.asked]));
-        thread=memory.asked;depth=Math.max(1,depth);
+        if(memory.asked!=="mood" || !thread){thread=memory.asked==="mood" ? "day" : memory.asked;depth=1;}
       }else{
         const topic=topics[memory.asked] ? memory.asked : topics[thread] ? thread : (person.interests || []).find(key=>topics[key]) || "coffee";
         lines.push(pick(topics[topic].say),often(.6) ? on(topic) : null);
       }
       return done();
     }
-    if(quick && /^(kafami dagit|distract me)$/.test(said)){lines.push(["Tamam, hafif bir şeyle başlıyorum.","Okay, something light."],next());return done();}
-    const intent=!quick && intents.find(([,pattern])=>pattern.test(said)),spotted=!quick && events.find(([,entry])=>entry.match.test(said))?.[0],event=heavy.includes(spotted) || !thread || depth>3 && !heavy.includes(thread) || thread===spotted ? spotted : spotted==="good" && !heavy.includes(thread) ? spotted : null,topic=Object.keys(topics).find(key=>topics[key].match.test(said));
+    if(quick && /^(kafami dagit|distract me)$/.test(said)){thread=null;lines.push(pick(lighter),next());return done();}
+    // "Do you want to talk about it?" is answered by listening, or by dropping it.
+    if(memory.asked==="mood" && thread==="mood" && !asks && said.length<22){
+      if(/anlatayim|tell you/.test(said) || yes.test(said) && !feeling(said)){lines.push(pick(listening));asked="mood";return done();}
+      if(no.test(said) && !feeling(said) || /istemiyorum|bosver|rather not|never mind/.test(said)){thread=null;lines.push(pick(lighter),next());return done();}
+    }
+    if(memory.asked==="age" && /^\D{0,8}\d{2}\D{0,12}$/.test(said)){thread=null;lines.push(pick(ages),next());return done();}
+    // "Meh, bad" is news about them, whether or not they were asked.
+    const mood=(!quick || memory.asked==="mood") && !asks && said.split(/\s+/).length<6 && !events.some(([,entry])=>entry.match.test(said)) && !Object.values(topics).some(entry=>entry.match.test(said)) ? feeling(said) : null;
+    if((mood==="bad" || mood==="tired" || mood==="soso" && memory.asked==="mood") && !(thread==="mood" ? depth>2 : heavy.includes(thread))){
+      lines.push(pick(answers.mood[mood]));
+      chips=thread==="mood" || mood==="tired" ? [] : intents.find(([name])=>name==="down")[2].chips;
+      asked="mood";thread="mood";depth=1;
+      return done();
+    }
+    const intent=!quick && intents.find(([,pattern])=>pattern.test(said)),spotted=!quick && events.find(([,entry])=>entry.match.test(said))?.[0],event=heavy.includes(spotted) || !thread || ["day","evening","self","keep","date"].includes(thread) || depth>3 && !heavy.includes(thread) || thread===spotted ? spotted : spotted==="good" && !heavy.includes(thread) ? spotted : null,topic=Object.keys(topics).find(key=>topics[key].match.test(said));
     const light=["hello","thanks","laugh","sorry","love","compliment"];
     // News about their life matters more than small talk; "down" already listens.
     if(event && !(intent && !light.includes(intent[0]) && intent[0]!=="hello") && !(asks && topic)){
@@ -264,11 +303,15 @@ globalThis.PullzyTalkCore=(()=>{
     }
     if(intent && !(topic && light.includes(intent[0]) && said.length>18)){
       const [name,,plan]=intent;
+      if(name==="hello" && memory.met){
+        lines.push(pick(greeted));asked="mood";thread="day";depth=0;chips=intents.find(([key])=>key==="howareyou")[2].chips;
+        return done();
+      }
       lines.push(about(name));
       if(plan.gif && often(.6,1)) gif=plan.gif;
       if(plan.back) lines.push(pick(plan.back));
-      if(plan.asks){asked=plan.asks;chips=plan.chips || [];thread=plan.asks;depth=1;}
-      else if(name==="bored") lines.push(next());
+      if(plan.asks){asked=plan.asks;chips=plan.chips || [];thread=plan.asks==="mood" && name!=="down" ? "day" : /^(age|morning)$/.test(plan.asks) ? thread : plan.asks;depth=1;}
+      else if(name==="bored" || name==="unsure" && !heavy.includes(thread)) lines.push(next());
       else if(plan.question && often(plan.question,4)) lines.push(forward());
       return done();
     }
@@ -277,7 +320,7 @@ globalThis.PullzyTalkCore=(()=>{
       const line=heard();
       if(line){
         lines.push(line);
-        if(!line[0].endsWith("?") && often(.65)) lines.push(forward());
+        if(!line[0].endsWith("?") && often(.8)) lines.push(forward());
         return done();
       }
     }
@@ -297,12 +340,14 @@ globalThis.PullzyTalkCore=(()=>{
       return done();
     }
     if(thread && (depth<5 || heavy.includes(thread))){
-      lines.push(heavy.includes(thread) ? react(thread) : yes.test(said) ? pick(generic.yes) : no.test(said) ? pick(generic.no) : react(thread));
-      if(often(.6)) lines.push(on(thread) || on("keep"));
+      lines.push(heavy.includes(thread) ? react(thread) : yes.test(said) ? pick(generic.yes) : react(thread));
+      if(often(.8)) lines.push(on(thread) || (said.split(/\s+/).length>3 ? on("keep") : heavy.includes(thread) ? null : next()));
       if(asked==="keep") thread=memory.thread;
       return done();
     }
     const short=yes.test(said) ? generic.yes : no.test(said) ? generic.no : null;
+    // A word or two with no subject: ask what they mean, and leave it at that.
+    if(!short && !thread && said.length<16){lines.push(pick(brief));thread="keep";depth=1;return done();}
     lines.push(pick(short || (thread ? generic.tell : generic.tell.concat(person.tells || []))));
     if(!lines[0][0].startsWith("Bunu biraz daha anlat")){
       // Something told in their own words is followed up; after bare yes and no it is time for something new.
@@ -333,5 +378,5 @@ globalThis.PullzyTalkCore=(()=>{
     if(!calm && turn>1 && after>1 && roll(2)<.22) return {kind:"slow",read:Math.round(12000+roll(3)*20000)};
     return {kind:"here",read:Math.round(900+roll(4)*3800)};
   }
-  return {plain,topics,openers,generic,intents,moods,answers,moodOf,english,nudges,reply,hello,typing,pace,questions};
+  return {plain,topics,openers,generic,brief,greeted,listening,lighter,ages,feeling,intents,moods,answers,moodOf,english,nudges,reply,hello,typing,pace,questions};
 })();

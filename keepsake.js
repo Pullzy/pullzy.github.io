@@ -150,6 +150,7 @@ function openProfileDetails(id=currentId){
     return label;
   }));
   window.PullzyHello?.offer(person);
+  window.PullzyRuby?.mark("view-ruby",person);
   renderExpandedProfile(el("view-expanded-profile"),person);
   renderCommonGround(el("view-common-ground"),person);
   paintProfilePhoto();

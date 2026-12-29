@@ -1,6 +1,6 @@
 # Pullzy
 
-Birlikte karar verin, masanız hazır olsun. Fermuarla çalışan tanışma uygulamasının deneme sürümü.
+Birlikte karar verin, masada buluşun. Fermuarla çalışan tanışma uygulamasının deneme sürümü.
 
 Aç: https://pullzy.github.io/
 

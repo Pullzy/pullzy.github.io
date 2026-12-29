@@ -1,20 +1,20 @@
 "use strict";
 
 // Face check: swiping and matching are open to everyone, reading and writing messages wait for a short selfie video.
-// This demo opens the camera and shows the steps, but analyses nothing, records nothing and never calls anyone verified.
+// This demo opens the camera and shows the steps, but analyses nothing and records nothing. The ruby it gives says "demo".
 for(const [locale,copy] of Object.entries({
   tr:{fcTitle:"Yüz doğrulama",fcOpen:"Yüzümü doğrula",fcProfile:"Yüz doğrulama",fcWaits:"Mesajlar için yüz doğrulama gerekiyor",fcDone:"Yüz doğrulama demosu tamam",
     fcLockTitle:(name,count)=>count ? name+" sana yazdı" : name+" ile eşleştiniz",fcLockCopy:count=>(count>1 ? count+" mesaj bekliyor. " : count ? "Mesajın bekliyor. " : "")+"Okumak ve yazmak için bir kez yüzünü doğrula. Kaydırmak ve eşleşmek her zaman açık.",fcRow:"Yeni mesaj · kilitli",
     fcWhy:[["Neden?","Karşındaki kişinin fotoğraflardaki kişi olduğundan herkes emin olsun diye."],["Nasıl?","Kısa bir selfie videosu, birkaç saniye. Başını çevirip gülümsemen istenir."]],
     fcDemo:"Bu bir demo: görüntü incelenmez, kaydedilmez ve hiçbir yere gönderilmez. Gerçek doğrulama yapılmaz.",fcStart:"Kamerayı aç",fcSkip:"Demo · kamerasız geç",
     fcSteps:["Yüzünü çerçeveye al","Başını yavaşça sağa çevir","Şimdi gülümse"],fcNoCamera:"Kamera açılamadı. Demoyu kamerasız geçebilirsin.",
-    fcEnd:"Sohbetlerin açıldı.",fcEndCopy:"Demo adımları bitti. Gerçek bir doğrulama yapılmadı, bu yüzden profiline rozet eklenmedi.",fcGo:"Devam et"},
+    fcEnd:"Sohbetlerin açıldı.",fcEndCopy:"Demo adımları bitti. Gerçek bir doğrulama yapılmadı, bu yüzden profilindeki Yakut’un üstünde “demo” yazar.",fcGo:"Devam et"},
   en:{fcTitle:"Face check",fcOpen:"Check my face",fcProfile:"Face check",fcWaits:"Messages need a face check",fcDone:"Face check demo completed",
     fcLockTitle:(name,count)=>count ? name+" wrote to you" : "You matched with "+name,fcLockCopy:count=>(count>1 ? count+" messages are waiting. " : count ? "Your message is waiting. " : "")+"Check your face once to read and write. Swiping and matching are always open.",fcRow:"New message · locked",
     fcWhy:[["Why?","So everyone can be sure the person they talk to is the one in the photos."],["How?","A short selfie video, a few seconds. You’ll be asked to turn your head and smile."]],
     fcDemo:"This is a demo: the picture is not analysed, saved or sent anywhere. No real check takes place.",fcStart:"Open the camera",fcSkip:"Demo · pass without a camera",
     fcSteps:["Bring your face into the frame","Slowly turn your head to the right","Now smile"],fcNoCamera:"The camera couldn’t be opened. You can pass the demo without it.",
-    fcEnd:"Your chats are open.",fcEndCopy:"The demo steps are done. No real check took place, so no badge was added to your profile.",fcGo:"Continue"}
+    fcEnd:"Your chats are open.",fcEndCopy:"The demo steps are done. No real check took place, so the ruby on your profile says “demo”.",fcGo:"Continue"}
 })) Object.assign(window.ZippySocial[locale],copy);
 
 window.PullzyFace=(()=>{
@@ -68,9 +68,8 @@ window.PullzyFace=(()=>{
     if(activeScreen==="conversations") renderConversationList();
     profile();
   }
-  function profile(){el("face-open").textContent=t("fcProfile");el("profile-trust-status").textContent=t(checked() ? "fcDone" : "fcWaits");}
+  function profile(){window.PullzyRuby?.paint();el("profile-trust-status").textContent=checked() ? "" : t("fcWaits");}
   dialog.addEventListener("close",()=>{stop();const next=after;after=null;if(checked()) next?.();});
-  el("face-open").addEventListener("click",()=>open());
   el("chat-face-open").addEventListener("click",()=>open());
 
   // Behind the door only the number of messages is shown; their words are not put on the page at all.

@@ -38,16 +38,18 @@ globalThis.PullzyVenueCore=(()=>{
   function weekOf(when){const date=new Date(when);date.setHours(0,0,0,0);date.setDate(date.getDate()-(date.getDay()+6)%7);return date.getTime();}
 
   // ── The couple's pass ─────────────────────────────────────────────────────
-  // `book` is every pass so far. A place in the weekly quota is held as soon as both approve, so nobody arrives to a "full".
-  const live=pass=>pass.state!=="cancelled" && pass.state!=="expired";
-  const perMonth=4,again=30*day,early=30*60e3;
+  // `book` is every pass so far. A pass is an intention: the venue sets nothing aside and waits for nobody.
+  // Only couples who came and joined their code count against the weekly number and the monthly limits.
+  const came=pass=>pass.state==="ready" || pass.state==="used";
+  const perMonth=4,again=30*day;
+  const full=(book,key,when,weekly)=>book.filter(pass=>came(pass) && pass.venue===key && weekOf(pass.when)===weekOf(when)).length>=weekly;
   function refusal(book,{venue,when,couple,person="me"},now){
     if(!(when>now)) return "past";
     if(!covers(venue.offer,when)) return "closed";
-    const held=book.filter(live);
+    const held=book.filter(came);
     if(held.some(pass=>pass.couple===couple && pass.venue===venue.key && Math.abs(pass.when-when)<again)) return "again";
     if(held.filter(pass=>pass.person===person && Math.abs(pass.when-when)<again).length>=perMonth) return "month";
-    if(held.filter(pass=>pass.venue===venue.key && weekOf(pass.when)===weekOf(when)).length>=venue.offer.weekly) return "full";
+    if(full(book,venue.key,when,venue.offer.weekly)) return "full";
     return null;
   }
   const letters="23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // without 0 O 1 I L
@@ -59,19 +61,21 @@ globalThis.PullzyVenueCore=(()=>{
     const {venue,when,couple,person="me"}=wish;
     let halves;
     do halves={me:half(random),bot:half(random)}; while(book.some(pass=>pass.halves.me+pass.halves.bot===halves.me+halves.bot));
-    const pass={couple,person,venue:venue.key,name:venue.name,offer:structuredClone(venue.offer),when,from:when-early,until:Math.max(when+hour,at(when,venue.offer.to)),halves,here:{},joined:false,state:"waiting",usedAt:null};
+    const pass={couple,person,venue:venue.key,name:venue.name,offer:structuredClone(venue.offer),when,from:at(when,venue.offer.from),until:Math.max(when+hour,at(when,venue.offer.to)),halves,here:{},joined:false,state:"waiting",usedAt:null};
     book.push(pass);
     return {pass};
   }
   function settle(pass,now){if(["waiting","ready"].includes(pass.state) && now>pass.until) pass.state="expired";return pass.state;}
-  // Both say they are at the table; only then can the halves be joined, once, by hand.
+  // Any time within the offer's hours that day is fine. Both say they are at the table; only then can the halves be joined, once, by hand.
   function arrive(pass,side,now){
     if(settle(pass,now)!=="waiting" || now<pass.from || pass.here[side]) return false;
     pass.here[side]=now;
     return true;
   }
-  function join(pass,now){
+  // The weekly number is looked at here, before anything is ordered.
+  function join(pass,now,book=[]){
     if(settle(pass,now)!=="waiting" || !pass.here.me || !pass.here.bot) return false;
+    if(full(book,pass.venue,pass.when,pass.offer.weekly)){pass.full=true;return false;}
     pass.joined=true;pass.state="ready";
     return true;
   }

@@ -154,27 +154,6 @@ body.entry-open {background:#160c17}
 #entry.zip-diving .entry-brand,#entry.zip-diving .entry-gesture {
   opacity:0;transition:opacity .26s ease-out;
 }
-#zip-portal-glow {display:none}
-body:has(#entry.zip-diving) #zip-portal-glow {
-  display:block;position:fixed;z-index:61;pointer-events:none;
-  width:min(72vw,380px);height:min(58vh,380px);
-  background:radial-gradient(ellipse,#ffc38563 0%,#eea26a29 32%,#d86e5a16 50%,transparent 72%);
-}
-#zip-portal-glow span {
-  position:absolute;left:50%;top:50%;color:#ffdcc1;
-  line-height:1;text-shadow:0 0 8px #ffab84;
-}
-
-#intro.zip-destination:not([hidden]) {
-  position:fixed;inset:0;z-index:60;pointer-events:none;animation:none;overflow:hidden;
-  min-height:100dvh;align-content:start;
-  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 55%,#000e 69%,#0008 82%,#0002 93%,transparent);
-  mask-image:radial-gradient(ellipse closest-side,#000 55%,#000e 69%,#0008 82%,#0002 93%,transparent);
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-}
-#intro:not([hidden]) {align-content:start}
-body:has(#intro.zip-diving) #zip-portal-glow {display:block}
-#intro.zip-diving {pointer-events:none}
 
 #ready:not([hidden]) {
   position:relative;isolation:isolate;overflow:hidden;align-items:end;

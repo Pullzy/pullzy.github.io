@@ -302,7 +302,7 @@ function sparkEntry(progress,amount){
     const heart=!contact && i%6===0;
     const side=i%12===0 ? -1 : 1;
     entrySparkDots.push({
-      y:.83-.64*progress-(contact ? .008 : (i%5)*.026),
+      y:(window.PullzyArrival?.on ? .77 : .83)-.64*progress-(contact ? .008 : (i%5)*.026),
       offset:(Math.random()-.5)*(contact ? 9 : heart ? 12 : 42),heart,
       edge:heart ? .5+side*(.32+Math.random()*.1) : null,
       dx:contact ? (i%2 ? -1 : 1)*(40+Math.random()*87) : heart ? side*(7+Math.random()*10) : (Math.random()-.5)*260,
@@ -325,7 +325,7 @@ function paintEntry(progress){
   el("entry-zip").style.setProperty("--entry-travel",(83-64*progress)+"%");
   el("entry-zip").style.setProperty("--heart-opening",Math.max(.12,1-progress));
   const zoom = entryZoom(progress);
-  entryZipper.draw(progress,"match",performance.now()/1000,{macro:true,scale:zoom,reducedMotion:motion.matches});
+  if(!window.PullzyArrival?.paint(progress)) entryZipper.draw(progress,"match",performance.now()/1000,{macro:true,scale:zoom,reducedMotion:motion.matches});
   sparkEntry(progress,progress>.12 ? travel*2.15 : travel);
 }
 function finishEntry(){
@@ -337,7 +337,7 @@ function finishEntry(){
     entryOpening=false;
     if(activeScreen!=="entry") return;
     if(motion.matches || !window.ZippyJourney) show("intro");
-    else window.ZippyJourney.enter(entryProgress);
+    else window.ZippyJourney.enter();
   };
   if(initial>=entryThreshold || motion.matches){open();return;}
   const paint=now=>{

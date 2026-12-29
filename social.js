@@ -51,9 +51,12 @@ function findDemoPerson(id){
   if(base) return demoPeople({id:base.cityId,name:base.city}).find(person=>person.id===id);
   const [key] = id.split("~");
   const city = key.startsWith("x-") ? {id:null,name:state.matches[id]?.cityName || state.incoming[id]?.cityName || state.heldCities[id] || key.slice(2)} : {id:Number(key)};
-  const found=demoPeople(city).find(person=>person.id===id),old=id.split("~")[1];
-  if(found || !/^\d+$/.test(old || "")) return found;
-  const cityId=city.id ?? key;
+  const found=demoPeople(city).find(person=>person.id===id),old=id.split("~")[1],cityId=city.id ?? key;
+  if(found) return found;
+  // Someone met before this city became more local is still the same person.
+  const kept=Object.values(window.PullzyCastCore.people).flat().find(person=>person.key===old);
+  if(kept) return placed(kept,id,cityId,citiesById.get(cityLevelId(cityId))?.[1] || city.name || "İzmir",true);
+  if(!/^\d+$/.test(old || "")) return found;
   return placed(window.PullzyCastCore.legacy(Number(old),profiles.some(profile=>profile.cityId===cityId)),id,cityId,
     citiesById.get(cityLevelId(cityId))?.[1] || city.name || "İzmir",true);
 }

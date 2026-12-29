@@ -89,7 +89,7 @@
       {src:profile.lockedPhoto,caption:t("introHiddenPhoto")}
     ].filter(photo=>photo.src?.startsWith("data:image/jpeg;base64,"));
     if(!gallery.length){openSetup("profile-page",0,"photos");return;}
-    window.PullzyHello?.offer(null);
+    window.PullzyHello?.offerOwn();el("view-ruby").hidden=true;
     galleryProfileId="own-preview";
     galleryOwner=null;
     imageIndex=0;

@@ -124,8 +124,8 @@ function updatePremiumAccount(){
 }
 document.querySelectorAll("[data-premium-open]").forEach(button=>button.addEventListener("click",()=>{
   const price=new Intl.NumberFormat(state.locale,{style:"currency",currency:"TRY"});
-  el("premium-monthly-price").textContent=price.format(199.90);
-  el("premium-annual-price").textContent=price.format(1499.90);
+  el("premium-monthly-price").textContent=price.format(399.80);
+  el("premium-annual-price").textContent=price.format(2999.80);
   for(const addon of Object.values(premiumAddons)) el(addon.priceId).textContent=price.format(addon.price);
   el("premium-addon-status").hidden=true;
   const active=hasPremiumAccess();

@@ -92,8 +92,8 @@
     routing=true;
     try{nativeShow(name,focus);}
     finally{routing=false;}
-    if(before!==activeScreen && before==="entry") window.ZippyBrandIntro?.stop();
-    if(before!==activeScreen && activeScreen==="entry") window.ZippyBrandIntro?.start();
+    if(before!==activeScreen && before==="entry"){window.ZippyBrandIntro?.stop();window.PullzyArrival?.stop();}
+    if(before!==activeScreen && activeScreen==="entry"){window.PullzyArrival?.start();window.ZippyBrandIntro?.start();}
     if(before===activeScreen || motion.matches) return;
     depthFlight?.cancel();
     if(activeScreen==="entry" || activeScreen==="intro") return;
@@ -111,112 +111,57 @@
     depthFlight.onfinish=()=>surface.style.removeProperty("transform-origin");
   };
 
-  function enter(progress){
-    const stage=el("entry-zip");
-    const {left,top,width,height}=stage.getBoundingClientRect();
-    const opening=window.ZippyZipper.openingGeometry(width,height,progress,entryZoom(progress));
-    reveal("entry","intro",stage,{...opening,viewportX:left+opening.x,viewportY:top+opening.y});
-  }
   function openQuick(){
-    if(activeScreen!=="intro" || el("intro").classList.contains("zip-diving")) return;
-    const stage=el("intro").querySelector(".intro-inner");
-    const button=el("intro-next").getBoundingClientRect();
-    const rect=stage.getBoundingClientRect();
-    const viewportX=button.left+button.width/2;
-    const viewportY=button.top+button.height/2;
-    scatter(el("intro"));
-    reveal("intro","quick",stage,{x:viewportX-rect.left,y:viewportY-rect.top,viewportX,viewportY,rx:24,ry:18});
+    if(activeScreen==="intro") reveal("intro","quick");
   }
-  function reveal(from,to,stage,opening){
-    const source=el(from);
+  // The velvet rises like a curtain and the next page is already lying behind it, in its final place.
+  function reveal(from,to){
+    const core=window.PullzyPartingCore,source=el(from),destination=el(to);
     if(activeScreen!==from || source.classList.contains("zip-diving")) return;
-    const destination=el(to);
-    if(motion.matches || typeof destination.animate!=="function"){nativeShow(to);return;}
-    const originX=opening.viewportX;
-    const originY=opening.viewportY;
-    const {width,height}=stage.getBoundingClientRect();
-    const centerX=document.documentElement.clientWidth/2;
-    const centerY=innerHeight/2;
-    const dx=centerX-originX;
-    const dy=centerY-originY;
-    // The mask is fully opaque through 55% of its radius.
-    const fullRadius=Math.hypot(centerX,centerY)*2.1;
-    const glow=el("zip-portal-glow");
-    const card=destination.querySelector(".quick-card,.intro-inner");
-
+    if(motion.matches || !source.animate){show(to);return;}
     depthFlight?.cancel();
-    stage.style.transformOrigin=opening.x+"px "+opening.y+"px";
-    source.classList.add("zip-diving");
-    glow.style.left=originX+"px";
-    glow.style.top=originY+"px";
-    destination.inert=true;
-    destination.classList.add("zip-destination");
-    destination.hidden=false;
-
-    const timing={duration:720,easing:"cubic-bezier(.32,.05,.18,1)",fill:"both"};
-    const maskFrames=[
-      [0,0,opening.rx*1.4,opening.ry*1.3,.82],
-      [.24,.28,fullRadius*.19,fullRadius*.16,1],
-      [.58,.74,fullRadius*.61,fullRadius*.62,1],
-      [1,1,fullRadius,fullRadius,1]
-    ].map(([offset,aim,rx,ry,opacity])=>{
-      const position=(originX+dx*aim-rx)+"px "+(originY+dy*aim-ry)+"px";
-      const size=2*rx+"px "+2*ry+"px";
-      return {offset,maskPosition:position,maskSize:size,webkitMaskPosition:position,webkitMaskSize:size,opacity};
-    });
-
-    const flights=[
-      destination.animate(maskFrames,timing),
-      stage.animate([
-        {transform:"translate(0,0) scale(1)",opacity:1},
-        {offset:.45,transform:`translate(${dx*.61}px,${dy*.61}px) scale(${from==="entry" ? 2.65 : 1.12}) rotate(-2deg)`,opacity:.44},
-        {transform:`translate(${dx}px,${dy}px) scale(${from==="entry" ? 4.4 : 1.20}) rotate(-3deg)`,opacity:0}
-      ],timing),
-      card.animate([
-        {transform:`translate(${-dx*.80}px,${-dy*.80}px) scale(.28)`,opacity:.40},
-        {offset:.50,transform:`translate(${-dx*.12}px,${-dy*.12}px) scale(.78)`,opacity:.88},
-        {transform:"translate(0,0) scale(1)",opacity:1}
-      ],timing),
-      glow.animate([
-        {transform:"translate(-50%,-50%) scale(.35)",opacity:.12},
-        {offset:.32,transform:`translate(-50%,-50%) translate(${dx*.38}px,${dy*.38}px) scale(1.65)`,opacity:.85},
-        {transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(3.45)`,opacity:0}
-      ],timing)
-    ];
-    const heartPaths=[
-      [-.39,-.23,13], [.42,-.13,18], [-.29,.13,18], [.33,.21,11],
-      [-.47,.04,9], [.49,.02,11], [-.18,-.27,9], [.18,-.30,14]
-    ];
-    heartPaths.forEach(([side,rise,size],index)=>{
-      const heart=document.createElement("span");
-      heart.textContent=index%3===0 ? "♥" : "♡";
-      heart.style.fontSize=size+"px";
-      glow.append(heart);
-      const flight=heart.animate([
-        {transform:"translate(-50%,-50%) scale(.55)",opacity:0},
-        {offset:.43,transform:`translate(${side*width*.18}px,${rise*height*.12}px) scale(1)`,opacity:.78},
-        {transform:`translate(${side*width*.65}px,${rise*height*.43}px) scale(.72)`,opacity:0}
-      ],{duration:420,delay:65+index*20,fill:"both",easing:"cubic-bezier(.2,.56,.32,1)"});
-      flights.push(flight);
-    });
-
+    // Measured where it will stay, so nothing jumps when the curtain is gone.
+    // The page on top steps out of the flow instead of being hidden: hiding would replay its entrance.
+    source.style.setProperty("position","absolute","important");destination.style.setProperty("animation","none");destination.hidden=false;
+    const place=destination.getBoundingClientRect();
+    for(const [key,value] of [["left",place.left],["top",place.top],["width",place.width],["height",place.height]]) destination.style[key]=value+"px";
+    destination.inert=true;destination.classList.add("is-under");
+    source.classList.add("zip-diving","is-parting");source.style.removeProperty("position");destination.style.removeProperty("animation");
+    const box=source.getBoundingClientRect(),size={width:innerWidth,height:innerHeight},far=Math.max(innerWidth,innerHeight)*2;
+    const edge=document.createElementNS("http://www.w3.org/2000/svg","svg"),lines=[0,1,2,3].map(()=>document.createElementNS(edge.namespaceURI,"path"));
+    edge.id="parting-edge";edge.setAttribute("aria-hidden","true");edge.append(...lines);document.body.append(edge);
+    // The zipper earns the full moment; a button is answered sooner.
+    const pace=from==="entry" ? 1 : 1.4,easing="cubic-bezier(.2,.7,.2,1)",rising=[...destination.querySelectorAll(to==="intro" ? "#intro-title,.first-steps>li,#intro-next,.first-note" : ".quick-card")];
+    const scene=destination.querySelector(".first-scene img");
+    scene?.animate([{transform:"scale(1.09)"},{transform:"none"}],{duration:core.total+500,easing,fill:"both"});
+    rising.forEach((node,index)=>node.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}],{duration:560/pace,delay:(260+index*70)/pace,easing,fill:"both"}));
+    const began=performance.now();
+    function paint(now){
+      const time=Math.max(0,now-began)*pace;
+      if(activeScreen!==from || time>=core.total){finish();return;}
+      const gone=core.travel(time,size),hem=core.hem(time,size);
+      source.style.translate="0 "+(-gone).toFixed(1)+"px";
+      const cloth=[[-far,-far],[far,-far],[far,hem.at(-1)[1]-box.top+gone],...hem.map(([x,y])=>[x-box.left,y-box.top+gone]).reverse(),[-far,hem[0][1]-box.top+gone]];
+      source.style.clipPath="polygon("+cloth.map(([x,y])=>x.toFixed(1)+"px "+y.toFixed(1)+"px").join(",")+")";
+      const line="M"+hem.map(point=>point.map(value=>value.toFixed(1)).join(" ")).join("L");
+      for(const node of lines) node.setAttribute("d",line);
+      edge.style.opacity=core.edge(time);
+      requestAnimationFrame(paint);
+    }
     function finish(){
       const arrived=activeScreen===from;
-      source.classList.remove("zip-diving");
-      stage.style.removeProperty("transform-origin");
-      destination.classList.remove("zip-destination");
-      destination.inert=false;
-      glow.replaceChildren();
-      glow.removeAttribute("style");
-      if(arrived){
-        if(from==="entry") window.ZippyBrandIntro?.stop();
-        nativeShow(to);
-      }
-      flights.forEach(flight=>flight.cancel());
+      edge.remove();
+      if(arrived && from==="entry") window.PullzyArrival?.stop();
+      source.classList.remove("zip-diving","is-parting");source.style.removeProperty("clip-path");source.style.removeProperty("translate");
+      destination.classList.remove("is-under");destination.inert=false;
+      for(const key of ["left","top","width","height"]) destination.style.removeProperty(key);
+      if(!arrived){destination.hidden=activeScreen!==to;return;}
+      if(from==="entry") window.ZippyBrandIntro?.stop();
+      nativeShow(to);
     }
-    flights[0].onfinish=finish;
+    paint(began);
   }
-  window.ZippyJourney={enter,openQuick,scatter};
+  window.ZippyJourney={enter:()=>reveal("entry","intro"),openQuick,scatter};
 
   const galleryPhoto=el("profile-view-photo");
   for(const id of ["gallery-prev","gallery-next"]){

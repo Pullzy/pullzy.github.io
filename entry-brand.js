@@ -33,7 +33,7 @@
     gleam.style.opacity=Math.sin(Math.PI*pose.gleam)*.8;
   }
   function stop(){cancelAnimationFrame(frame);frame=0;}
-  const visible=()=>activeScreen==="entry" && !el("entry").classList.contains("zip-diving");
+  const visible=()=>activeScreen==="entry" && !["zip-diving","is-arriving"].some(name=>el("entry").classList.contains(name));
   function start(){
     stop();
     if(!visible()) return;

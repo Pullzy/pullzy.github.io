@@ -530,6 +530,6 @@ window.PullzyPlan=(()=>{
     resetForm();
     if(id) schedulePartner(id);
   });
-  return {strip:renderStrip,tick,eventNode,eventText,open,offered,areasIn,areaLabel,dayLabel,city:planCity,
+  return {strip:renderStrip,tick,eventNode,eventText,open,offered,cancel:id=>act(id,"me","cancel"),areasIn,areaLabel,dayLabel,city:planCity,
     areas:id=>isOverseasProfile(id) ? [] : areasIn(planCity(id)).filter(area=>!anyCityAreas[area])};
 })();

@@ -1,0 +1,9 @@
+/* The page behind the curtain. It lies exactly where it will stay; only the velvet in front of it goes up. */
+.is-parting {pointer-events:none}
+#main>section.is-parting:not([hidden]) {position:relative;z-index:61;background-color:#160c17;will-change:clip-path,translate}
+#main>section.is-under:not([hidden]) {position:fixed;z-index:60;box-sizing:border-box;margin:0;max-width:none;min-height:0;pointer-events:none;animation:none}
+#parting-edge {position:fixed;inset:0;z-index:62;width:100%;height:100%;pointer-events:none;overflow:visible}
+#parting-edge path {fill:none;stroke:#ffd9b4;stroke-width:1.5}
+#parting-edge path:first-child {stroke:#0d0308;stroke-width:54;opacity:.5;transform:translateY(24px);filter:blur(14px)}
+#parting-edge path:nth-child(2) {stroke:#d9546a;stroke-width:12;opacity:.22}
+#parting-edge path:nth-child(3) {stroke:#ffb48f;stroke-width:4;opacity:.4}

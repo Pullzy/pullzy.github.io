@@ -14,7 +14,15 @@ window.PullzyTalk=(()=>{
   // Write in a language they know and they follow you there, and stay in it.
   function follow(id,text){
     const match=state.matches[id],person=getProfile(id),used=core.english(text) ? "en" : voices.detect(text);
-    if(match && used && voices.speaks(places.place(person),used)) match.speaks=used;
+    if(!match || !used) return;
+    match.mine=used;
+    if(/^(tr|en)$/.test(used) && used!==state.locale && state.me && !state.me.writes?.includes(used)) state.me.writes=[...(state.me.writes || []),used];
+    if(voices.speaks(places.place(person),used)) match.speaks=used;
+  }
+  // Quick answers are written in the language you are using in this chat.
+  function offerIndex(match,person){
+    const mine=match.mine || (places.tongue(person)==="tr" && places.knows().includes("tr") ? "tr" : null);
+    return mine==="tr" ? 0 : mine==="en" ? 1 : langIndex();
   }
   function voice(person,line,{turn=0,laugh}={}){
     const tongue=places.tongue(person),nature=person.nature;
@@ -70,6 +78,12 @@ window.PullzyTalk=(()=>{
   function answer(id,match,entry){
     const person=getProfile(id);
     if(!person) return;
+    // You wrote before their opening was finished: the rest of it would only talk past you.
+    const opening=(match.replies || []).some(reply=>reply.opening);
+    if(opening){
+      match.replies=match.replies.filter(reply=>!reply.opening);
+      match.talk={...match.talk,asked:null,chips:[]};
+    }
     // Writing again before they answer: they reply to the newest message, once.
     const waiting=(match.replies || []).filter(reply=>reply.talk);
     if(waiting.length){
@@ -92,7 +106,7 @@ window.PullzyTalk=(()=>{
     const unread=waiting.length && !entry.media && !entry.photo ? match.unheard || [] : [],all=[...unread,text].filter(Boolean).slice(-3);
     match.unheard=all;
     const heard=all.flatMap(said=>[said,voices.understand(said)]).filter(Boolean).join(" ");
-    const who=persona(person),memory=match.talk || {};
+    const who=persona(person),memory={...match.talk,met:match.messages.some(message=>message.side==="bot" && message.reply)};
     // An invitation is answered as one: which day, what time, and then the shared plan.
     const invited=!entry.media && !entry.photo && window.PullzyInviteCore.reply({text:heard,memory,nature:person.nature,areas:window.PullzyPlan.areas(id),seed:seedOf(id)});
     const reply=invited || flirt.reply({text:heard,media:entry.media,photo:entry.photo,person:who,memory,seed:seedOf(id)});
@@ -122,6 +136,8 @@ window.PullzyTalk=(()=>{
     const begin=voices.start({person:who,seed,kind,shared:sharedInterests(person),looked:match.secondLook,country:places.accent(person),
       me:{name:/^(misafir|guest)$/i.test(state.me?.name || "") ? "" : state.me?.name,interests:state.me?.interests,bio:state.me?.bio,photo:state.me?.drawn ? "" : mine[0]}});
     match.firstMove=begin.kind;
+    // They keep to the language they start in; only you can change it.
+    match.speaks ||= places.tongue(person);
     // A heart left on one of their scenes comes first, whatever way they usually start.
     const scene=!kind && window.PullzyScene.liked(person);
     if(scene){
@@ -132,13 +148,13 @@ window.PullzyTalk=(()=>{
       words.lines.forEach((line,index)=>{
         const typingFrom=Math.round(due),{after,...said}=voice(person,line,{turn:index,laugh:0});
         due+=core.typing(said.reply[0],seed%100/100);
-        enqueueBotReply(match,{due:Math.round(due),typingFrom,entry:{side:"bot",...said}});
+        enqueueBotReply(match,{due:Math.round(due),typingFrom,opening:true,entry:{side:"bot",...said}});
         due+=900;
       });
       waitFor(id,match,{...person,...who},due);
       return;
     }
-    match.talk={turn:0,used:begin.items.flatMap(item=>item.line ? [item.line[0]] : []),asked:null,chips:[]};
+    match.talk={turn:0,used:begin.items.flatMap(item=>item.line ? [item.line[0]] : []),asked:begin.asked,thread:begin.asked,depth:0,chips:[]};
     // Ideas for a first message, unless they already asked or said something about you.
     match.quick=["profile","photo","snap"].includes(begin.kind) ? [] : voices.firstWords(who);
     match.openers=voices.firstWords(who);
@@ -157,7 +173,7 @@ window.PullzyTalk=(()=>{
       }else entry={side:"bot",...said};
       const typingFrom=Math.round(due);
       due+=entry.nudge || entry.media ? 700 : entry.balloon ? 1100 : entry.photo ? 5200 : core.typing(entry.reply[0],seed%100/100);
-      enqueueBotReply(match,{due:Math.round(due),typingFrom,entry});
+      enqueueBotReply(match,{due:Math.round(due),typingFrom,opening:true,entry});
       if(entry.balloon) due+=3200;
     });
     const {after,...later}=voice(person,begin.later.line || core.nudges[seed%core.nudges.length]);
@@ -189,8 +205,9 @@ window.PullzyTalk=(()=>{
       bar.addEventListener("click",()=>{const open=state.matches[sessionMatch];open.glossed=!open.glossed;persist();renderChat();el("chat-tongue").focus({preventScroll:true});});
       el("chat-log").before(bar);extra.observe(bar);
     }
-    bar.hidden=!foreign;
-    if(!foreign) return;
+    // You are writing in it yourself, so there is nothing to translate.
+    bar.hidden=!foreign || match.mine===foreign.tongue;
+    if(bar.hidden) return;
     bar.firstChild.textContent=t("sayWrites")(person.name,displayLanguage(foreign.tongue));
     bar.lastChild.textContent=t(match.glossed ? "sayHide" : "sayShow");
     bar.setAttribute("aria-pressed",String(Boolean(match.glossed)));
@@ -260,7 +277,7 @@ window.PullzyTalk=(()=>{
     el("chat-quick").hidden=!offers.length;
     el("chat-quick").replaceChildren(...offers.map(offer=>{
       const button=document.createElement("button");
-      button.type="button";button.textContent=offer[langIndex()];
+      button.type="button";button.textContent=offer[offerIndex(match,person)];
       button.addEventListener("click",()=>{sendChatMessage(sessionMatch,{text:button.textContent,...takeChatReply()});el("message").focus({preventScroll:true});});
       return button;
     }));

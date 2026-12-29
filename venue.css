@@ -71,6 +71,11 @@
 .code-small {text-align:center;font-size:.84rem;line-height:1.45;color:#dcb5aa;text-wrap:balance}
 .code-text {font:700 1.55rem/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;color:#fff0df}
 #table-pass-body>:is(.primary,.secondary) {width:100%;min-height:50px}
+.table-drop {display:grid;grid-template-columns:1fr 1fr;gap:.55rem;width:100%}
+.table-drop>.quiet {grid-column:1/-1;margin:0 auto}
+.table-drop p {grid-column:1/-1;margin:0;text-align:center;font-size:.92rem;line-height:1.45;color:#ffe3d2;text-wrap:balance}
+.table-drop .secondary {min-height:46px;margin:0;padding:.3rem .5rem;font-size:.92rem}
+.desk-ease {margin:.5rem 0 0;font-size:.86rem;line-height:1.45;color:#ecd2ca}
 .code-done {display:grid;gap:.2rem;justify-self:start}
 .code-done b {font:400 1.7rem/1.15 "Playfair Display",Georgia,serif;color:#ffe3ca}
 .code-done span {font-size:.92rem;color:#ecd2ca}
@@ -173,3 +178,5 @@
 .not-yet {margin-top:1.2rem}
 .not-yet h2 {margin:0 0 .6rem;font-size:1rem;font-family:inherit;font-weight:700;color:#ffe5d1}
 @media(max-height:640px){#venue-desk[data-view="check"]:has(#desk-result button) .desk-demo {display:none} #venue-desk[data-view="check"] .plan-field {margin-bottom:.5rem} #venue-desk .desk-result {margin-top:.6rem;padding:.65rem .9rem} #venue-desk .desk-result strong {font-size:1.4rem}}
+@media(max-height:640px){#table-pass[open] {padding-block:14px 10px} .code-pair {--size:min(132px,24dvh);margin:.2rem 0 1.5rem} #table-pass-body {gap:.4rem} #table-pass-body>:is(.primary,.secondary) {min-height:44px} .code-small {font-size:.8rem} .table-drop p {font-size:.86rem}}
+@media(max-height:640px){#tables:has(#tables-next:not([hidden])) .tables-lead {display:none}}

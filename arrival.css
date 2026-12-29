@@ -1,0 +1,22 @@
+/* The opening film and the 3D zipper it leaves behind. Until it starts the screen stays dark; if it never does, the drawn zipper appears. */
+@font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1EFF}
+@font-face {font-family:'Imperial Script';font-display:block;src:url(assets/imperial-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+#entry {--arrived:0}
+#arrival-canvas {position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
+#entry.is-arriving {background:#050103}
+#entry.is-arriving>:is(.entry-light,.entry-brand,.entry-zip,.entry-gesture) {opacity:0;animation:arrival-late 0s 12s forwards}
+@keyframes arrival-late {to{opacity:1}}
+#entry.is-arrived>.entry-light,#entry.is-arrived #entry-canvas,#entry.is-arrived .zip-inner-hearts,#entry.is-arrived .entry-zip::before {display:none}
+/* The logo rests on the dark that gathers at the top. */
+#entry.is-arrived:not(.zip-diving)::after {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--arrived);background:linear-gradient(#0d0308 3%,#0d0308d9 11%,#0d030800 27%),radial-gradient(ellipse 75% 62% at 50% 52%,#0d030800 55%,#0d0308b3)}
+#entry.is-arrived>.entry-zip {position:relative;z-index:1}
+#entry.is-arrived:not(.zip-diving)>.entry-brand {opacity:var(--arrived)}
+#entry.is-arrived:not(.zip-diving)>.entry-gesture {z-index:2;opacity:var(--arrived);background:#2a0a18b8;border-color:#e9a58a66;color:#ffe9d6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#arrival {position:absolute;inset:0;z-index:3;overflow:hidden;cursor:pointer}
+#arrival[hidden],#arrival.is-over #arrival-skip {display:none}
+#arrival.is-over {pointer-events:none}
+#entry #arrival-line {position:absolute;left:0;right:0;margin:0;padding:0 5vw;text-align:center;opacity:0;font:400 clamp(2.7rem,min(15.5vw,8.4svh),6rem)/1.05 'Imperial Script','Playfair Display',cursive;color:#ffe4cf;text-shadow:0 0 26px #ff5f8a80,0 2px 22px #1b0410cc;pointer-events:none;text-wrap:balance}
+/* The last line stands between the two open rows. */
+#entry #arrival-line[data-line="2"] {width:min(50vw,25svh);margin-inline:auto;padding:0}
+#arrival-cover {position:absolute;inset:0;z-index:2;background:#050103;opacity:0;pointer-events:none}
+#arrival-skip {position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-width:56px;min-height:44px;padding:.3rem .9rem;border:0;border-radius:30px;background:none;color:#f3d3c4b8;font-size:.92rem}

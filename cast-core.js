@@ -65,11 +65,14 @@ globalThis.PullzyCastCore=(()=>{
     const list=people[identity].filter(person=>!exclude.includes(person.key)),from=seed%list.length;
     return list.slice(from).concat(list.slice(0,from));
   }
-  // People of the country come first. After every eight of them someone from elsewhere who lives there turns up.
+  // People of the country come first. Where it has enough people of its own, someone from elsewhere is a rare guest:
+  // one for every twelve, and the others belong to their own cities. Where it hasn't, the rest of the roster follows.
+  const enough=10,rare=12;
   function settle(list,distance){
     const ranked=list.map((person,index)=>({person,index,far:distance(person.home)})).sort((a,b)=>a.far-b.far || a.index-b.index);
-    const locals=ranked.filter(row=>!row.far),rest=ranked.filter(row=>row.far),order=[];
-    while(locals.length || rest.length){order.push(...locals.splice(0,8));if(rest.length) order.push(...rest.splice(0,locals.length ? 1 : rest.length));}
+    const locals=ranked.filter(row=>!row.far),others=ranked.filter(row=>row.far),order=[];
+    const rest=locals.length<enough ? others : others.slice(0,Math.floor(locals.length/rare));
+    while(locals.length || rest.length){order.push(...locals.splice(0,rare));if(rest.length) order.push(...rest.splice(0,locals.length ? 1 : rest.length));}
     return order.map(row=>row.person);
   }
   // Conversations saved before the roster existed point to a number. They keep the gender they had.

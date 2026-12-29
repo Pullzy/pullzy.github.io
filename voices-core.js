@@ -17,9 +17,11 @@ globalThis.PullzyVoicesCore=(()=>{
   // Someone who shares your language uses it. Everyone else writes the language of the city they live in;
   // where there is no full set of lines for it, they write English with a word of their own.
   // `seed` gives everyone a habit: with someone from another country many start in English, whoever lives abroad even more so.
-  function tongueOf({home,country}={},locale="tr",seed=null){
+  // `knows` lists the other languages you are known to read; someone who shares one of them simply uses it.
+  function tongueOf({home,country}={},locale="tr",seed=null,knows=[]){
     const mother=native[home],local=native[country] || "en",habit=seed===null ? 1 : hash("habit"+seed)%100/100;
     if(mother===locale) return locale;
+    if(knows.includes(mother)) return mother;
     if(home===country || mother===local) return local!==locale && habit<.45 ? "en" : local;
     return local===locale || habit>=.6 ? local : "en";
   }
@@ -33,10 +35,15 @@ globalThis.PullzyVoicesCore=(()=>{
     it:"il sono sei che non ma anche io tu ciao oggi bene molto con per come cosa perche",
     pt:"voce nao sim eu uma mas tambem oi hoje bem muito com para obrigado obrigada tudo estou"
   }).map(([tongue,words])=>[tongue,new Set(words.split(" "))]));
-  // The language of a message, when two of its everyday words leave no doubt.
+  // One of these is enough on its own: nobody writes them in another language.
+  const sure=Object.fromEntries(Object.entries({
+    tr:"selam merhaba slm mrb naber nbr nasilsin iyiyim kotu kotuyum fena evet hayir gunaydin tesekkurler sagol canim guzelim tatlim yorgunum sikildim napiyorsun olur tamam",
+    de:"hallo danke schlecht",fr:"bonjour salut coucou merci",es:"hola gracias buenas",it:"grazie",pt:"obrigado obrigada tudo"
+  }).map(([tongue,words])=>[tongue,new Set(words.split(" "))]));
+  // The language of a message, when two of its everyday words, or one that belongs to that language alone, leave no doubt.
   function detect(text){
     const said=String(text).toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").split(/[^a-z]+/).filter(Boolean);
-    const [first,second]=Object.entries(small).map(([tongue,words])=>[said.filter(word=>words.has(word)).length,tongue]).sort((a,b)=>b[0]-a[0]);
+    const [first,second]=Object.entries(small).map(([tongue,words])=>[said.filter(word=>words.has(word)).length+2*said.filter(word=>sure[tongue]?.has(word)).length,tongue]).sort((a,b)=>b[0]-a[0]);
     return first[0]>=2 && first[0]>second[0] || /[ğış]/i.test(text) && first[1]==="tr" && first[0] ? first[1] : null;
   }
   const lookup=new Map(),patterns=[];
@@ -206,7 +213,11 @@ globalThis.PullzyVoicesCore=(()=>{
     const fill=line=>{const hey=heyOf(country,random)+(me.name && random()<.45 ? " "+me.name : "");return line.map(text=>text.replace("{}",hey));};
     const comment=()=>topic ? pick(starts.profile[topic]) : pick(me.bio ? starts.bio : starts.plain);
     const items=[];let later=null,asked=null;
-    if(kind==="hello") items.push({line:fill(pick(looked ? starts.looked : starts.hello))});
+    if(kind==="hello"){
+      const line=pick(looked ? starts.looked : starts.hello);
+      items.push({line:fill(line)});
+      if(!looked && line[0].endsWith("?")) asked="mood";
+    }
     if(kind==="profile"){if(random()<.4) items.push({line:fill(["{}","{}"])});items.push({line:comment()});asked=topic || null;}
     if(kind==="photo") items.push({photoNote:pick(starts.photo)});
     if(kind==="nudge" || kind==="nudgeLine") items.push({nudge:true});

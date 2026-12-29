@@ -4,8 +4,11 @@
 window.PullzyVoices=(()=>{
   const core=window.PullzyVoicesCore;
   const place=person=>({home:person.home,country:citiesById.get(cityLevelId(person.cityId))?.[2]});
+  // Languages you read besides the one the app is shown in: from the phone's list, its time zone and what you have written so far.
+  const phone=[...(navigator.languages || []).map(name=>name.slice(0,2)),Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Istanbul" ? "tr" : ""];
+  const knows=()=>[...phone,...(state.me?.writes || [])];
   // Once you two have settled on a language in the chat, that is the one.
-  const tongue=person=>state.matches[person.id]?.speaks || core.tongueOf(place(person),state.locale,seedOf(person.id));
+  const tongue=person=>state.matches[person.id]?.speaks || core.tongueOf(place(person),state.locale,seedOf(person.id),knows());
   // Greetings and laughs follow where the language comes from.
   function accent(person,used=tongue(person)){
     const {home,country}=place(person);
@@ -43,7 +46,7 @@ window.PullzyVoices=(()=>{
     button.onclick=()=>{open=!open;paint();};
     paint();
   }
-  return {place,tongue,accent,seedOf,bio,from,short,put};
+  return {place,knows,tongue,accent,seedOf,bio,from,short,put};
 })();
 for(const [locale,copy] of Object.entries({
   tr:{sayTranslate:"Çevir",sayOriginal:"Aslını göster",sayWrites:(name,tongue)=>name+" "+tongue+" yazıyor",sayShow:"Çeviriyi göster",sayHide:"Çeviriyi gizle",chatWaits:name=>name+" ilk adımı sana bıraktı.",chatWaitsHint:"Aşağıdan bir başlangıç seçebilir ya da kendin yazabilirsin."},

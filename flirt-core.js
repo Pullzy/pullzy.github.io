@@ -59,7 +59,7 @@ globalThis.PullzyFlirtCore=(()=>{
   const asksPhoto=/(at\b|atsana|atar misin|atabilir|atman|yolla|gonder|goster|gorebilir|gormek|gorsem|cek\b|ceksene|ceker misin|istiyorum|isterim|var mi|alabilir|bekliyorum|iste\b|send|show|see|take|share|want|can i|may i|got any)/;
   const nude=word("ciplak|nude|nudes|naked|soyun|ic camasir|lingerie|topless|undress|strip");
   const steamy=word("seks|sevis|sexy|seksi|atesli|azdim|tahrik|yatak|yatagim|opsem|opmek|oper misin|opeyim|opucuk|dudak|boynun|kucag|tenin|soyun|dokunmak|dokunsam|sarilsam|koynun|bu gece benimle|yanimda ol|sex\\b|horny|turn(ed)? (me )?on|in bed|my bed|kiss you|kiss me|your lips|your neck|touch you|hot for|make out|spend the night");
-  const sweet=word("guzelsin|cok guzel|cok hos|hos cikmis|tatlisin|yakisikli|harikasin|gozlerin|gulusun|cekici|etkileyici|hosuma gidiyorsun|senden hoslan|ozledim|aklimdasin|beautiful|lovely|gorgeous|cute|handsome|your (eyes|smile)|attractive|miss you|like you|thinking of you");
+  const sweet=word("guzelsin|cok guzel(sin| gorun| cik| bir (yuz|kadin|adam))|cok guzel[.! ]*$|cok hos|hos cikmis|tatlisin|yakisikli|harikasin|gozlerin|gulusun|cekici|etkileyici|hosuma gidiyorsun|senden hoslan|ozledim|aklimdasin|beautiful|lovely|gorgeous|cute|handsome|your (eyes|smile)|attractive|miss you|like you|thinking of you");
   const slow=word("yavas(la)?|dur\\b|dursana|fazla oldu|rahatsiz oldum|cok hizli|slow down|too (much|fast)|stop\\b|easy\\b");
   const agree=word("evet|olur|tabii|tabi\\b|isterim|kesinlikle|aynen|tamam|hadi|yes|yeah|sure|ok\\b|okay|please|let's"),refuse=word("hayir|yok\\b|istemem|istemiyorum|gerek yok|yavas|no\\b|nope|not now|rather not");
   const cold=word("aptal|salak|gerizekali|serefsiz|orospu|siktir|amk\\b|idiot|stupid|bitch|fuck you|shut up");

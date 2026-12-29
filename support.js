@@ -21,7 +21,7 @@ const supportCopy = {
   },
   en:{
     connectionHub:"Connections",connectionNav:"Connect",profileNav:"Profile",supportNav:"Support",supportTitle:"Relationship support",
-    keepZipping:"Keep zipping",oneMoreChance:"One more chance",sealHelp:"How does Love Seal work?",
+    keepZipping:"Keep zipping",oneMoreChance:"Once more",sealHelp:"How does Love Seal work?",
     supportIntro:"Pick what’s going on and we’ll look at it together. You get a message draft; sending it is up to you. It doesn’t replace professional therapy.",
     supportBook:"Book support",supportMode:"Attend",soloSupport:"On my own",coupleSupport:"Together",
     supportPartner:"Your match",supportTopic:"What would you like to discuss?",topicTalk:"Communication",topicTrust:"Trust",topicBounds:"Boundaries",
